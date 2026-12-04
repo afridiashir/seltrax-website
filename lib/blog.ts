@@ -40,7 +40,9 @@ const summary = `
 
 const POSTS_QUERY = defineQuery(`*[${visible}] | order(publishedAt desc) { ${summary} }`);
 
-const POST_QUERY = defineQuery(`*[${visible} && slug.current == $slug][0] {
+/* Editors sometimes type the slug as "/my-post". The URL can't carry that
+   slash (/blog//my-post collapses to /blog/my-post), so match both forms. */
+const POST_QUERY = defineQuery(`*[${visible} && slug.current in [$slug, "/" + $slug, $slug + "/", "/" + $slug + "/"]][0] {
   ${summary},
   seoTitle,
   seoDescription,
@@ -58,14 +60,21 @@ async function fetchTagged<T>(query: string, params: Record<string, string>, tag
   }
 }
 
-const withMinutes = <T extends PostSummary>(p: T): T => ({ ...p, readMinutes: Math.max(1, p.readMinutes ?? 1) });
+export const cleanSlug = (slug: string) => slug.trim().replace(/^\/+|\/+$/g, "");
+
+const tidy = <T extends PostSummary>(p: T): T => ({
+  ...p,
+  slug: cleanSlug(p.slug),
+  readMinutes: Math.max(1, p.readMinutes ?? 1),
+});
 
 export async function getPosts(): Promise<PostSummary[]> {
   const posts = await fetchTagged<PostSummary[]>(POSTS_QUERY, {}, ["post", "author"], []);
-  return posts.map(withMinutes);
+  return posts.map(tidy);
 }
 
 export async function getPost(slug: string): Promise<Post | null> {
+  slug = cleanSlug(slug);
   const post = await fetchTagged<Post | null>(POST_QUERY, { slug }, [`post:${slug}`, "author"], null);
-  return post && withMinutes(post);
+  return post && tidy(post);
 }
