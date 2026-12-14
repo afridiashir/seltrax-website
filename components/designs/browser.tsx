@@ -5,11 +5,11 @@ import Image from "next/image"
 import Link from "next/link"
 import { AnimatePresence, motion } from "framer-motion"
 import { ArrowUpRight, Bell, Eye, ImageOff, Rocket } from "lucide-react"
-import { cn } from "@/lib/utils"
 import { REGISTER_URL } from "@/lib/config"
 import { HomeNavbar } from "@/components/home/navbar"
 import { ACCENT, Container, Reveal, Serif } from "@/components/home/ui"
 import type { PublicTemplate } from "@/lib/templates-api"
+import { CategorySelect } from "./category-select"
 import { ALL, allCategory, buildCategories, categorySlug, templatesFor, type Category } from "./data"
 
 const DEMO_URL = "https://calendar.app.google/gBGzD46JoktRZFa78"
@@ -76,64 +76,34 @@ export function DesignsBrowser({ templates, apiCategories, failed }: Props) {
             </header>
 
             <Container className="py-8 lg:py-12">
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-[220px_minmax(0,1fr)] lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-10">
-                    {/* Category rail — horizontal chips on phones, sticky list from md up */}
-                    <nav aria-label="Design categories" className="md:sticky md:top-6 md:self-start">
-                        <p className="hidden px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8A8E84] md:block">Categories</p>
-                        <ul className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-col md:gap-0.5 md:overflow-visible md:px-0 md:pb-0">
-                            {rail.map((c) => {
-                                const on = c.slug === slug
-                                const count = templatesFor(templates, c.slug).length
-                                return (
-                                    <li key={c.slug} className="shrink-0">
-                                        <button
-                                            type="button"
-                                            aria-current={on ? "page" : undefined}
-                                            onClick={() => select(c.slug)}
-                                            className={cn(
-                                                "flex w-full items-center gap-2.5 whitespace-nowrap rounded-full px-3 py-2 text-left text-[12px] font-medium transition-colors md:rounded-xl md:text-[13px]",
-                                                on ? "bg-[#171717] text-white" : "bg-[#F3F4F0] text-[#5C6058] hover:bg-[#E6E8E2] hover:text-[#171717] md:bg-transparent",
-                                            )}
-                                        >
-                                            <c.icon className="h-4 w-4 shrink-0" />
-                                            <span className="flex-1">{c.name}</span>
-                                            <span className={cn("hidden text-[10px] tabular-nums md:inline", on ? "text-white/60" : "text-[#8A8E84]")}>{count}</span>
-                                        </button>
-                                    </li>
-                                )
-                            })}
-                        </ul>
-                    </nav>
-
-                    {/* Results */}
-                    <section aria-live="polite">
-                        <AnimatePresence mode="wait" initial={false}>
-                            <motion.div key={slug} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.22, ease }}>
-                                <div className="flex flex-wrap items-end justify-between gap-3">
-                                    <div>
-                                        <h2 className="text-[22px] font-semibold tracking-[-0.02em] lg:text-[28px]">{current.name}</h2>
-                                        <p className="mt-1 max-w-[520px] text-[11px] text-[#6B6F66] lg:text-[13px]">{current.blurb}</p>
-                                    </div>
-                                    <p className="text-[11px] text-[#8A8E84] lg:text-[12px]">
-                                        {items.length} {items.length === 1 ? "design" : "designs"}
-                                    </p>
-                                </div>
-
-                                {items.length > 0 ? (
-                                    <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                                        {items.map((d) => (
-                                            <li key={d.slug}>
-                                                <DesignCard design={d} categoryName={rail.find((c) => c.slug === categorySlug(d))?.name} />
-                                            </li>
-                                        ))}
-                                    </ul>
-                                ) : (
-                                    <EmptyState category={current} failed={failed} />
-                                )}
-                            </motion.div>
-                        </AnimatePresence>
-                    </section>
+                {/* Heading with the category filter beside it, so the designs get the full width. */}
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
+                    <div aria-live="polite" className="min-w-0">
+                        <h2 className="text-[22px] font-semibold tracking-[-0.02em] lg:text-[28px]">{current.name}</h2>
+                        <p className="mt-1 max-w-[420px] text-[12px] text-[#6B6F66] lg:text-[13px]">{current.blurb}</p>
+                    </div>
+                    <CategorySelect
+                        options={rail.map((c) => ({ ...c, count: templatesFor(templates, c.slug).length }))}
+                        value={slug}
+                        onChange={select}
+                    />
                 </div>
+
+                <AnimatePresence mode="wait" initial={false}>
+                    <motion.div key={slug} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.22, ease }}>
+                        {items.length > 0 ? (
+                            <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-6">
+                                {items.map((d) => (
+                                    <li key={d.slug}>
+                                        <DesignCard design={d} categoryName={rail.find((c) => c.slug === categorySlug(d))?.name} />
+                                    </li>
+                                ))}
+                            </ul>
+                        ) : (
+                            <EmptyState category={current} failed={failed} />
+                        )}
+                    </motion.div>
+                </AnimatePresence>
             </Container>
         </>
     )
@@ -147,10 +117,10 @@ function DesignCard({ design, categoryName }: { design: PublicTemplate; category
     ].filter(Boolean)
     return (
         <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E4E6DF] bg-white transition-shadow hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.25)]">
-            {/* Previews are portrait 1920x2480 (24:31); cropping from the top keeps the header and hero. */}
-            <Link href={`/designs/${design.slug}`} aria-label={`${design.name} design details`} className="relative block aspect-[24/31] overflow-hidden bg-[#F3F4F0]">
+            {/* Main previews are 1920x1080. Older tall screenshots are cropped from the top, keeping the header and hero. */}
+            <Link href={`/designs/${design.slug}`} aria-label={`${design.name} design details`} className="relative block aspect-video overflow-hidden bg-[#F3F4F0]">
                 {image ? (
-                    <Image src={image} alt={`${design.name} store design`} fill sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 400px" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+                    <Image src={image} alt={`${design.name} store design`} fill sizes="(max-width: 640px) 100vw, (max-width: 1200px) 50vw, 560px" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
                 ) : (
                     <div className="grid h-full w-full place-items-center text-[#B5B9AD]">
                         <ImageOff className="h-8 w-8" aria-label="No preview available" />

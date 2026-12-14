@@ -37,6 +37,7 @@ const known: Record<string, Pick<Category, "blurb" | "icon">> = {
     fashion: { blurb: "Lookbook-style grids for kurtas, abayas, lawn and everyday wear.", icon: Shirt },
     footwear: { blurb: "Bold, high-contrast layouts built around size and colour variants.", icon: Footprints },
     jewellery: { blurb: "Minimal, luxurious designs with generous whitespace and detail shots.", icon: Gem },
+    jewelry: { blurb: "Minimal, luxurious designs with generous whitespace and detail shots.", icon: Gem },
     electronics: { blurb: "Spec-friendly layouts with comparison tables and clear pricing.", icon: Smartphone },
     beauty: { blurb: "Soft palettes, ingredient callouts and routine-style bundles.", icon: Sparkles },
     "beauty-skincare": { blurb: "Soft palettes, ingredient callouts and routine-style bundles.", icon: Sparkles },

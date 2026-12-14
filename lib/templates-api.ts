@@ -8,7 +8,7 @@ export type PublicTemplate = {
     name: string
     category: string | null
     description: string | null
-    /* Portrait 1920 x 2480 (24:31) screenshots, first is the main image. */
+    /* First is the main image, 1920 x 1080. The rest, and older main images, can be tall screenshots. */
     previewImages: string[]
     demoUrl: string | null
     pages: string[]

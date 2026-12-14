@@ -79,7 +79,10 @@ export function TopLoader() {
             if (url.pathname === window.location.pathname) return // same page (hash / query only)
             start()
         }
-        const onPop = () => start()
+        // Hash links fire popstate too, without changing the route.
+        const onPop = () => {
+            if (window.location.pathname !== lastPath.current) start()
+        }
         document.addEventListener("click", onClick, true)
         window.addEventListener("popstate", onPop)
         return () => {

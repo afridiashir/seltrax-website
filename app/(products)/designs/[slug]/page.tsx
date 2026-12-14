@@ -28,7 +28,12 @@ export default async function DesignPage({ params }: Props) {
   const design = await getTemplate(slug);
   if (!design) notFound();
   const { templates } = await getTemplates();
-  const related = templates.filter((t) => t.slug !== design.slug && t.category === design.category).slice(0, 3);
+  // Same category first, then the rest, so a small category still fills the grid.
+  const others = templates.filter((t) => t.slug !== design.slug);
+  const related = [
+    ...others.filter((t) => t.category === design.category),
+    ...others.filter((t) => t.category !== design.category),
+  ].slice(0, 4);
   return (
     <main className="min-h-screen bg-white text-[#171717]">
       <DesignDetail design={design} related={related} />
