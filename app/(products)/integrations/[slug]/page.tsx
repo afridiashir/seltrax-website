@@ -29,7 +29,7 @@ export default async function IntegrationPage({ params }: Props) {
   const { slug } = await params;
   if (!bySlug(slug)) notFound();
   return (
-    <main className="min-h-screen bg-white text-[#171717]">
+    <main className="min-h-screen bg-canvas text-ink">
       <IntegrationDetail slug={slug} />
       <CTAFooter />
     </main>

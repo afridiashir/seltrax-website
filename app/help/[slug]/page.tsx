@@ -27,7 +27,7 @@ export default async function HelpArticlePage({ params }: Props) {
   const { slug } = await params;
   if (!bySlug(slug)) notFound();
   return (
-    <main className="min-h-screen bg-white text-[#171717]">
+    <main className="min-h-screen bg-canvas text-ink">
       <HelpArticle slug={slug} />
       <CTAFooter />
     </main>

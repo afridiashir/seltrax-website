@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function CashOnDeliveryPage() {
   return (
-    <main className="min-h-screen bg-white text-[#171717]">
+    <main className="min-h-screen bg-canvas text-ink">
       <CODHero />
       <WhyCOD />
       <Flow />

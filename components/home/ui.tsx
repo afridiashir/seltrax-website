@@ -1,64 +1,114 @@
-"use client"
-
-import type { CSSProperties, ReactNode } from "react"
+import type { ReactNode } from "react"
 import Image from "next/image"
-import { motion } from "framer-motion"
-import { Zap } from "lucide-react"
+import Link from "next/link"
+import { ChevronRight, Zap, type LucideIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
+
+export { Reveal } from "./reveal"
 
 /* Seltrax brand blue — same value as --primary in globals.css. */
 export const ACCENT = "#2B7FFF"
-export const ACCENT_SOFT = "#5B9CFF"
 
-/* Instrument Serif italic — the display accent used in every heading. */
-export function Serif({ children, className }: { children: ReactNode; className?: string }) {
+/* Type sizes shared by the homepage and the inner pages. The title follows the
+   screen up to 1244px, so the set line breaks still fit. */
+export const titleClass = "text-[clamp(26px,8vw,42px)] leading-[1.05] text-ink lg:text-[clamp(42px,4.1vw,51px)]"
+export const h2Class = cn("text-center", titleClass)
+export const leadClass = "text-[18px] leading-[1.35] text-lead lg:text-[22px]"
+
+/* Vertical room around a homepage section. */
+export const sectionClass = "py-14 sm:py-20 lg:py-[117px]"
+
+const buttonBase =
+    "inline-flex h-10 items-center justify-center gap-1 whitespace-nowrap rounded-[11px] px-4 text-[14px] font-medium transition-colors lg:h-[33px] lg:px-3.5 lg:text-[13px]"
+export const primaryButton = cn(buttonBase, "bg-ink text-white shadow-button hover:bg-black")
+export const secondaryButton = cn(buttonBase, "border border-line bg-white text-ink shadow-key hover:bg-surface")
+
+export function ButtonLink({
+    href,
+    light,
+    arrow = true,
+    external,
+    className,
+    children,
+}: {
+    href: string
+    light?: boolean
+    arrow?: boolean
+    external?: boolean
+    className?: string
+    children: ReactNode
+}) {
     return (
-        <span
-            className={cn("font-normal italic", className)}
-            style={{ fontFamily: "var(--font-home-serif), Georgia, serif" }}
+        <Link
+            href={href}
+            {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+            className={cn(light ? secondaryButton : primaryButton, className)}
         >
+            {children}
+            {arrow && <ChevronRight className="-mr-1 h-3.5 w-3.5 opacity-70" strokeWidth={2.5} aria-hidden />}
+        </Link>
+    )
+}
+
+/* Small bordered label above a heading. */
+export function Badge({ children, className }: { children: ReactNode; className?: string }) {
+    return (
+        <span className={cn("inline-flex h-[30px] items-center gap-1.5 rounded-lg border border-line bg-white px-3 text-[13px] font-medium", className)}>
             {children}
         </span>
     )
 }
 
-/* Centered content column. The hero and the CTA/footer card skip this and run full-width. */
-export function Container({ children, className }: { children: ReactNode; className?: string }) {
-    return <div className={cn("mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8", className)}>{children}</div>
-}
-
-/* Fade-up on scroll. Reduced-motion users get the opacity fade only (see MotionProvider). */
-export function Reveal({
-    children,
-    className,
-    delay = 0,
-    style,
-}: {
-    children: ReactNode
-    className?: string
-    delay?: number
-    style?: CSSProperties
-}) {
+/* The same label, centred, as the inner pages use it. */
+export function SectionBadge({ icon: Icon, children }: { icon?: LucideIcon; children: ReactNode }) {
     return (
-        <motion.div
-            className={className}
-            style={style}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
-        >
-            {children}
-        </motion.div>
+        <p className="mb-5 flex justify-center">
+            <Badge>
+                {Icon && <Icon className="h-3.5 w-3.5 text-ink-subtle" />}
+                {children}
+            </Badge>
+        </p>
     )
 }
 
-export const h2Class = "text-center text-[26px] leading-[1.15] tracking-[-0.02em] sm:text-[34px] lg:text-[42px]"
+/* Heading style for text outside h1–h3, such as large figures. */
+export function Display({ children, className }: { children: ReactNode; className?: string }) {
+    return <span className={cn("font-heading", className)}>{children}</span>
+}
+
+/* Hero background of the inner pages: a faint dot grid that fades into the page. */
+export function HeroBackdrop() {
+    return (
+        <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,#000,transparent_85%)]"
+            style={{ backgroundImage: "radial-gradient(#d9dce1 1px, transparent 1px)", backgroundSize: "22px 22px" }}
+        />
+    )
+}
+
+/* Centered content column: 1178px of content on desktop. */
+export function Container({ children, className }: { children: ReactNode; className?: string }) {
+    return <div className={cn("mx-auto w-full max-w-[1242px] px-4 sm:px-6 lg:px-8", className)}>{children}</div>
+}
+
+/* A photo that fills its (relative) parent, with a faint print texture. The 4px
+   tile lands on whole pixels at every common screen scale, so it never shows as
+   a grid. `wash` fades the photo back so a window can sit on top. */
+export function Photo({ src, sizes, wash, priority, className }: { src: string; sizes: string; wash?: boolean; priority?: boolean; className?: string }) {
+    return (
+        <span aria-hidden className="absolute inset-0 overflow-hidden rounded-[inherit]">
+            <Image src={src} alt="" fill sizes={sizes} priority={priority} className={cn("object-cover", wash && "grayscale-[0.6]", className)} />
+            {wash && <span className="absolute inset-0 bg-[#d6d7d2]/70" />}
+            <span className="absolute inset-0 bg-[repeating-conic-gradient(rgba(0,0,0,0.045)_0_25%,rgba(255,255,255,0.025)_0_50%)] [background-size:4px_4px]" />
+        </span>
+    )
+}
 
 export function Logo({ className }: { className?: string }) {
     return (
-        <span className={cn("inline-flex items-center gap-1.5 text-[15px] font-semibold lg:text-[17px]", className)}>
-            <Zap className="h-5 w-5 lg:h-6 lg:w-6" color={ACCENT} fill={ACCENT} />
+        <span className={cn("inline-flex items-center gap-1 font-heading text-[22px] leading-none lg:text-[25px]", className)}>
+            <Zap className="h-[0.92em] w-[0.92em]" color={ACCENT} fill={ACCENT} aria-hidden />
             Seltrax
         </span>
     )
@@ -67,7 +117,7 @@ export function Logo({ className }: { className?: string }) {
 /* Round SVG flag — emoji flags don't render on Windows. */
 export function Flag({ code, size = 14, className }: { code: "pk"; size?: number; className?: string }) {
     return (
-        <svg viewBox="0 0 24 24" width={size} height={size} className={cn("inline-block shrink-0 rounded-full", className)} aria-hidden>
+        <svg viewBox="0 0 24 24" width={size} height={size} className={cn("inline-block shrink-0 rounded-full ring-1 ring-line", className)} aria-hidden>
             <clipPath id={`flag-${code}`}>
                 <circle cx="12" cy="12" r="12" />
             </clipPath>
@@ -96,14 +146,4 @@ export function Face({ src, size = 20, alt = "", className }: { src: string; siz
     )
 }
 
-/* Small "avatar" disc used in stacks. */
-export function Avatar({ color, size = 20, className }: { color: string; size?: number; className?: string }) {
-    return (
-        <span
-            className={cn("inline-block rounded-full ring-2 ring-white", className)}
-            style={{ width: size, height: size, background: color }}
-        />
-    )
-}
-
-export const shadow = "shadow-[0_12px_40px_-12px_rgba(0,0,0,0.3)]"
+export const shadow = "shadow-card"

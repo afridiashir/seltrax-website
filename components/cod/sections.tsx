@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { AnimatePresence, motion } from "framer-motion"
 import {
@@ -29,7 +28,7 @@ import {
 import { cn } from "@/lib/utils"
 import { REGISTER_URL } from "@/lib/config"
 import { HomeNavbar } from "@/components/home/navbar"
-import { ACCENT, Container, Flag, Reveal, Serif, h2Class, shadow } from "@/components/home/ui"
+import { HeroBackdrop, ACCENT, Container, Flag, Reveal, Display, h2Class, shadow, SectionBadge } from "@/components/home/ui"
 
 const DEMO_URL = "https://calendar.app.google/gBGzD46JoktRZFa78"
 const ease = [0.22, 1, 0.36, 1] as const
@@ -53,42 +52,34 @@ const stages = [
 export function CODHero() {
     return (
         <section className="relative">
-            <Image src="/landing/mist.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[center_40%]" />
-            <div className="absolute inset-x-0 top-0 h-[45%] bg-gradient-to-b from-white/70 to-transparent" />
-            <div
-                className="absolute inset-x-0 bottom-0 h-[55%]"
-                style={{
-                    background:
-                        "linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.12) 20%, rgba(255,255,255,0.38) 40%, rgba(255,255,255,0.68) 58%, rgba(255,255,255,0.9) 74%, #fff 88%, #fff 100%)",
-                }}
-            />
-            <div className="relative z-10">
+            <HeroBackdrop />
+            <div className="relative z-30">
                 <HomeNavbar />
                 <Container className="grid grid-cols-1 items-center gap-10 pb-12 pt-10 md:grid-cols-2 md:gap-8 lg:pb-20 lg:pt-16">
                     <div className="text-center md:text-left">
-                        <motion.span {...float(0)} className="inline-flex items-center gap-1.5 rounded-full bg-[#171717] px-3 py-1 text-[11px] font-medium text-white lg:text-[12px]">
+                        <motion.span {...float(0)} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-[11px] font-medium text-ink-soft lg:text-[12px]">
                             <Banknote className="h-3 w-3" style={{ color: ACCENT }} />
                             Cash on Delivery
                         </motion.span>
-                        <motion.h1 {...float(0.05)} className="mt-4 text-[36px] font-semibold leading-[1.02] tracking-[-0.03em] sm:text-[50px] lg:text-[62px]">
+                        <motion.h1 {...float(0.05)} className="mt-4 text-[36px] font-semibold leading-[1.08] tracking-[-0.01em] sm:text-[50px] lg:text-[62px]">
                             Cash on Delivery,
                             <br />
-                            <Serif>Done Properly</Serif>
+                            <Display>done properly</Display>
                         </motion.h1>
-                        <motion.p {...float(0.1)} className="mx-auto mt-4 max-w-[440px] text-[12px] leading-relaxed text-[#3A3D37] md:mx-0 lg:text-[15px]">
+                        <motion.p {...float(0.1)} className="mx-auto mt-4 max-w-[440px] text-[14px] leading-relaxed text-ink-soft md:mx-0 lg:text-[15px]">
                             In Pakistan the order isn&apos;t done when it&apos;s placed — it&apos;s done when the cash is in your account.
                             Seltrax runs the whole journey: confirmation, courier booking, tracking, delivery, returns and the
                             remittance that finally pays you. Built in, not bolted on.
                         </motion.p>
                         <motion.div {...float(0.15)} className="mt-6 flex flex-wrap items-center justify-center gap-2 md:justify-start">
-                            <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-full bg-[#171717] px-5 py-2.5 text-[12px] font-medium text-white transition-colors hover:bg-black lg:text-[14px]">
-                                Start Free Trial <ArrowUpRight className="h-3.5 w-3.5" />
+                            <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-lg bg-ink px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-black shadow-button">
+                                Start free trial <ArrowUpRight className="h-3.5 w-3.5" />
                             </Link>
-                            <a href="#reconcile" className="inline-flex items-center gap-1 rounded-full bg-white/70 px-4 py-2.5 text-[12px] font-medium backdrop-blur transition-colors hover:bg-white lg:px-5 lg:text-[14px]">
+                            <a href="#reconcile" className="inline-flex items-center gap-1 rounded-lg border border-line-strong bg-white px-4 py-2.5 text-[14px] font-medium transition-colors hover:bg-surface lg:px-5">
                                 See the reconciliation
                             </a>
                         </motion.div>
-                        <motion.ul {...float(0.2)} className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-1.5 text-[10px] text-[#5C6058] md:justify-start lg:text-[12px]">
+                        <motion.ul {...float(0.2)} className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-1.5 text-[10px] text-ink-muted md:justify-start lg:text-[12px]">
                             {["COD selected by default", "TCS · Leopards · M&P booking", "Tracking on every order", "Remittance matched automatically"].map((t) => (
                                 <li key={t} className="inline-flex items-center gap-1">
                                     <Check className="h-3 w-3" style={{ color: ACCENT }} /> {t}
@@ -120,7 +111,7 @@ function Lifecycle() {
         <div className={`mx-auto w-full max-w-[460px] rounded-2xl bg-white p-4 lg:p-5 ${shadow}`}>
             <div className="flex items-center justify-between">
                 <p className="text-[11px] font-semibold lg:text-[13px]">One COD order, start to finish</p>
-                <button type="button" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause" : "Play"} className="grid h-7 w-7 place-items-center rounded-full border border-[#D9DCD3] transition-colors hover:bg-[#F3F4F0]">
+                <button type="button" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause" : "Play"} className="grid h-7 w-7 place-items-center rounded-full border border-line-strong transition-colors hover:bg-sunken">
                     {playing ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
                 </button>
             </div>
@@ -137,14 +128,14 @@ function Lifecycle() {
                                 onClick={() => { setI(k); setPlaying(false) }}
                                 aria-current={on ? "step" : undefined}
                                 aria-label={st.label}
-                                className={cn("grid h-8 w-8 shrink-0 place-items-center rounded-full border transition-colors", on ? "border-transparent text-white" : done ? "border-transparent bg-[#171717] text-white" : "border-[#D9DCD3] bg-white text-[#8A8E84]")}
+                                className={cn("grid h-8 w-8 shrink-0 place-items-center rounded-full border transition-colors", on ? "border-transparent text-white" : done ? "border-transparent bg-ink text-white" : "border-line-strong bg-white text-ink-subtle")}
                                 style={on ? { background: ACCENT } : undefined}
                             >
                                 {done ? <Check className="h-3.5 w-3.5" /> : <st.icon className="h-3.5 w-3.5" />}
                             </button>
                             {k < stages.length - 1 && (
-                                <div className="mx-1 h-[2px] flex-1 overflow-hidden rounded-full bg-[#EEF0EA]">
-                                    <motion.div className="h-full bg-[#171717]" initial={false} animate={{ width: k < i ? "100%" : "0%" }} transition={{ duration: 0.4, ease }} />
+                                <div className="mx-1 h-[2px] flex-1 overflow-hidden rounded-full bg-line-soft">
+                                    <motion.div className="h-full bg-ink" initial={false} animate={{ width: k < i ? "100%" : "0%" }} transition={{ duration: 0.4, ease }} />
                                 </div>
                             )}
                         </li>
@@ -154,26 +145,26 @@ function Lifecycle() {
 
             {/* Order card */}
             <AnimatePresence mode="wait" initial={false}>
-                <motion.div key={s.key} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25, ease }} className="mt-4 rounded-xl border border-[#EEF0EA] bg-[#F8F9F6] p-3.5">
+                <motion.div key={s.key} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25, ease }} className="mt-4 rounded-xl border border-line-soft bg-surface p-3.5">
                     <div className="flex items-start justify-between gap-3">
                         <div className="flex items-center gap-2.5">
                             <Flag code="pk" size={26} />
                             <div className="text-[10px] leading-tight lg:text-[12px]">
                                 <p className="font-semibold">Order-0032 · Hira Malik</p>
-                                <p className="text-[#8A8E84]">Cotton Kurta — Navy · Lahore</p>
+                                <p className="text-ink-subtle">Cotton Kurta — Navy · Lahore</p>
                             </div>
                         </div>
                         <span className="shrink-0 rounded-full px-2 py-0.5 text-[9px] font-semibold text-white lg:text-[10px]" style={{ background: i === stages.length - 1 ? "#0F9D58" : ACCENT }}>
                             {s.status}
                         </span>
                     </div>
-                    <p className="mt-3 text-[10.5px] leading-relaxed text-[#3A3D37] lg:text-[12px]">{s.note}</p>
-                    <div className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-white px-2.5 py-1.5 text-[10px] font-medium ring-1 ring-[#E4E6DF] lg:text-[11px]">
+                    <p className="mt-3 text-[14px] leading-relaxed text-ink-soft lg:text-[15px]">{s.note}</p>
+                    <div className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-white px-2.5 py-1.5 text-[10px] font-medium ring-1 ring-line lg:text-[11px]">
                         <s.icon className="h-3 w-3" style={{ color: ACCENT }} /> {s.pill}
                     </div>
                 </motion.div>
             </AnimatePresence>
-            <p className="mt-2.5 text-center text-[9px] text-[#8A8E84] lg:text-[10px]">
+            <p className="mt-2.5 text-center text-[9px] text-ink-subtle lg:text-[10px]">
                 Step {i + 1} of {stages.length} · {s.label}
             </p>
         </div>
@@ -187,11 +178,9 @@ export function WhyCOD() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">Built for how Pakistan buys</Serif>
-                        <span className="block font-semibold">COD Is the Default, Not an Add-on</span>
-                    </h2>
-                    <p className="mx-auto mt-4 max-w-[640px] text-center text-[12px] leading-relaxed text-[#6B6F66] lg:text-[14px]">
+                    <SectionBadge>Built for how Pakistan buys</SectionBadge>
+                    <h2 className={h2Class}>COD is the default, not an add-on</h2>
+                    <p className="mx-auto mt-4 max-w-[640px] text-center text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">
                         The overwhelming majority of online orders in Pakistan are paid at the door. Platforms built for card
                         payments treat that as an edge case — a &ldquo;manual payment method&rdquo; with no courier, no tracking, no
                         idea when the cash actually arrives. Seltrax starts from the door and works backwards.
@@ -204,9 +193,9 @@ export function WhyCOD() {
                         { n: "100%", l: "of orders tracked from checkout to remittance" },
                     ].map((p, k) => (
                         <Reveal key={p.l} delay={k * 0.08}>
-                            <div className="h-full rounded-2xl border border-[#E4E6DF] bg-[#F6F7F3] p-6 text-center lg:p-8">
-                                <Serif className="block text-[56px] leading-none tracking-[-0.02em] lg:text-[72px]">{p.n}</Serif>
-                                <p className="mt-3 text-[12px] leading-relaxed text-[#3A3D37] lg:text-[14px]">{p.l}</p>
+                            <div className="h-full rounded-2xl border border-line bg-white p-6 text-center lg:p-8">
+                                <Display className="block text-[56px] leading-none tracking-[-0.02em] lg:text-[72px]">{p.n}</Display>
+                                <p className="mt-3 text-[14px] leading-relaxed text-ink-soft lg:text-[15px]">{p.l}</p>
                             </div>
                         </Reveal>
                     ))}
@@ -307,27 +296,25 @@ export function Flow() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">The whole journey</Serif>
-                        <span className="block font-semibold">From Checkout to Cash in the Bank</span>
-                    </h2>
+                    <SectionBadge>The whole journey</SectionBadge>
+                    <h2 className={h2Class}>From checkout to cash in the bank</h2>
                 </Reveal>
                 <div className="mt-10 space-y-6 lg:mt-14 lg:space-y-8">
                     {flow.map((d, i) => (
                         <Reveal key={d.title} delay={0.04}>
-                            <article className={cn("grid grid-cols-1 gap-6 rounded-2xl border border-[#E4E6DF] bg-[#F6F7F3] p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-10 lg:p-8", i % 2 === 1 && "md:[&>*:first-child]:order-2")}>
+                            <article className={cn("grid grid-cols-1 gap-6 rounded-2xl border border-line bg-white p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-10 lg:p-8", i % 2 === 1 && "md:[&>*:first-child]:order-2")}>
                                 <div>
-                                    <span className="grid h-9 w-9 place-items-center rounded-lg bg-[#171717] text-white">
+                                    <span className="grid h-9 w-9 place-items-center rounded-lg bg-ink text-white">
                                         <d.icon className="h-4 w-4" />
                                     </span>
-                                    <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8A8E84]">{d.kicker}</p>
+                                    <p className="mt-4 text-[13px] font-semibold text-ink-subtle">{d.kicker}</p>
                                     <h3 className="mt-1 text-[20px] font-semibold leading-tight tracking-[-0.02em] lg:text-[26px]">{d.title}</h3>
-                                    <p className="mt-3 text-[11px] leading-relaxed text-[#6B6F66] lg:text-[13.5px]">{d.intro}</p>
+                                    <p className="mt-3 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">{d.intro}</p>
                                 </div>
                                 <dl className="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
                                     {d.specs.map((s) => (
-                                        <div key={s.k} className="flex items-baseline justify-between gap-3 border-b border-[#E4E6DF] py-2.5 text-[11px] lg:text-[12.5px]">
-                                            <dt className="shrink-0 text-[#8A8E84]">{s.k}</dt>
+                                        <div key={s.k} className="flex items-baseline justify-between gap-3 border-b border-line py-2.5 text-[11px] lg:text-[12.5px]">
+                                            <dt className="shrink-0 text-ink-subtle">{s.k}</dt>
                                             <dd className="text-right font-medium">{s.v}</dd>
                                         </div>
                                     ))}
@@ -357,23 +344,21 @@ export function Defences() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">The COD tax</Serif>
-                        <span className="block font-semibold">Fewer Fake Orders, Fewer Returns</span>
-                    </h2>
-                    <p className="mx-auto mt-4 max-w-[560px] text-center text-[12px] leading-relaxed text-[#6B6F66] lg:text-[14px]">
+                    <SectionBadge>The COD tax</SectionBadge>
+                    <h2 className={h2Class}>Fewer fake orders, fewer returns</h2>
+                    <p className="mx-auto mt-4 max-w-[560px] text-center text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">
                         Every refused parcel costs you the delivery both ways. These are the tools that keep that number down.
                     </p>
                 </Reveal>
                 <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-4">
                     {defences.map((f, i) => (
                         <Reveal key={f.title} delay={i * 0.05}>
-                            <div className="h-full rounded-2xl border border-[#E4E6DF] bg-white p-5 transition-colors hover:bg-[#F6F7F3]">
-                                <span className="grid h-9 w-9 place-items-center rounded-lg bg-[#171717] text-white">
+                            <div className="h-full rounded-2xl border border-line bg-white p-5 transition-colors hover:bg-surface">
+                                <span className="grid h-9 w-9 place-items-center rounded-lg bg-ink text-white">
                                     <f.icon className="h-4 w-4" />
                                 </span>
                                 <p className="mt-4 text-[13px] font-semibold lg:text-[15px]">{f.title}</p>
-                                <p className="mt-1 text-[10.5px] leading-relaxed text-[#6B6F66] lg:text-[13px]">{f.desc}</p>
+                                <p className="mt-1 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">{f.desc}</p>
                             </div>
                         </Reveal>
                     ))}
@@ -397,7 +382,7 @@ const orders: Row[] = [
     { id: "0035", customer: "Omar Farooq", city: "Peshawar", courier: "Leopards", amount: 1500, stage: "Dispatched" },
 ]
 const stageStyle: Record<Row["stage"], string> = {
-    Dispatched: "bg-[#F3F4F0] text-[#5C6058]",
+    Dispatched: "bg-sunken text-ink-muted",
     Delivered: "bg-[#E8F0FF] text-[#1D5FCC]",
     Remitted: "bg-[#E6F4EC] text-[#0F7A44]",
     Returned: "bg-[#FDECEC] text-[#B42318]",
@@ -417,28 +402,26 @@ export function Reconciliation() {
         <Container>
             <section id="reconcile" className="scroll-mt-6 pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">Where&apos;s my money?</Serif>
-                        <span className="block font-semibold">The Reconciliation Board</span>
-                    </h2>
-                    <p className="mx-auto mt-4 max-w-[560px] text-center text-[12px] leading-relaxed text-[#6B6F66] lg:text-[14px]">
+                    <SectionBadge>Where&apos;s my money?</SectionBadge>
+                    <h2 className={h2Class}>The reconciliation board</h2>
+                    <p className="mx-auto mt-4 max-w-[560px] text-center text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">
                         Every COD order in one place, with the cash&apos;s real location: still with the parcel, collected at the door, or paid out
                         to you. Filter by courier to see what each one still owes.
                     </p>
                 </Reveal>
 
                 <Reveal className="mt-8 lg:mt-12">
-                    <div className="rounded-2xl border border-[#E4E6DF] bg-[#F6F7F3] p-3 lg:p-4">
+                    <div className="rounded-2xl border border-line bg-white p-3 lg:p-4">
                         <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-                            <div role="tablist" className="flex rounded-full bg-white p-1 ring-1 ring-[#E4E6DF]">
+                            <div role="tablist" className="flex rounded-full bg-white p-1 ring-1 ring-line">
                                 {(["All", ...couriers] as const).map((c) => (
-                                    <button key={c} role="tab" aria-selected={courier === c} onClick={() => setCourier(c)} className={cn("relative rounded-full px-3 py-1 text-[10px] font-medium lg:text-[12px]", courier === c ? "text-white" : "text-[#5C6058] hover:text-[#171717]")}>
-                                        {courier === c && <motion.span layoutId="courier-pill" className="absolute inset-0 rounded-full bg-[#171717]" transition={{ duration: 0.2, ease }} />}
+                                    <button key={c} role="tab" aria-selected={courier === c} onClick={() => setCourier(c)} className={cn("relative rounded-full px-3 py-1 text-[10px] font-medium lg:text-[12px]", courier === c ? "text-white" : "text-ink-muted hover:text-ink")}>
+                                        {courier === c && <motion.span layoutId="courier-pill" className="absolute inset-0 rounded-lg bg-ink" transition={{ duration: 0.2, ease }} />}
                                         <span className="relative">{c}</span>
                                     </button>
                                 ))}
                             </div>
-                            <p className="text-[10px] text-[#8A8E84] lg:text-[12px]">{rows.length} orders · this week</p>
+                            <p className="text-[10px] text-ink-subtle lg:text-[12px]">{rows.length} orders · this week</p>
                         </div>
 
                         <div className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-3">
@@ -449,13 +432,13 @@ export function Reconciliation() {
                                 { l: "Returned (RTO)", v: String(returned), sub: "parcels back, restocked" },
                             ].map((s) => (
                                 <div key={s.l} className={cn("rounded-xl p-3 lg:p-4", s.hot ? "text-white" : "bg-white")} style={s.hot ? { background: ACCENT } : undefined}>
-                                    <p className={cn("text-[9px] lg:text-[11px]", s.hot ? "text-white/70" : "text-[#8A8E84]")}>{s.l}</p>
+                                    <p className={cn("text-[9px] lg:text-[11px]", s.hot ? "text-white/70" : "text-ink-subtle")}>{s.l}</p>
                                     <AnimatePresence mode="popLayout" initial={false}>
                                         <motion.p key={s.v} initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -5 }} transition={{ duration: 0.18 }} className="mt-0.5 text-[18px] font-semibold tabular-nums tracking-[-0.02em] lg:text-[24px]">
                                             {s.v}
                                         </motion.p>
                                     </AnimatePresence>
-                                    <p className={cn("text-[8.5px] lg:text-[10px]", s.hot ? "text-white/70" : "text-[#8A8E84]")}>{s.sub}</p>
+                                    <p className={cn("text-[8.5px] lg:text-[10px]", s.hot ? "text-white/70" : "text-ink-subtle")}>{s.sub}</p>
                                 </div>
                             ))}
                         </div>
@@ -463,7 +446,7 @@ export function Reconciliation() {
                         <div className="mt-3 overflow-x-auto rounded-xl bg-white">
                             <table className="w-full min-w-[560px] border-collapse text-[10.5px] lg:text-[12.5px]">
                                 <thead>
-                                    <tr className="border-b border-[#EEF0EA] text-left text-[#8A8E84]">
+                                    <tr className="border-b border-line-soft text-left text-ink-subtle">
                                         {["Order", "Customer", "City", "Courier", "COD amount", "Stage"].map((h) => (
                                             <th key={h} className="px-3 py-2.5 font-medium lg:px-4">{h}</th>
                                         ))}
@@ -472,10 +455,10 @@ export function Reconciliation() {
                                 <tbody>
                                     <AnimatePresence initial={false}>
                                         {rows.map((o) => (
-                                            <motion.tr key={o.id} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }} className="border-b border-[#EEF0EA] last:border-b-0">
+                                            <motion.tr key={o.id} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }} className="border-b border-line-soft last:border-b-0">
                                                 <td className="px-3 py-2.5 font-medium lg:px-4">#{o.id}</td>
                                                 <td className="px-3 py-2.5 lg:px-4">{o.customer}</td>
-                                                <td className="px-3 py-2.5 text-[#5C6058] lg:px-4">{o.city}</td>
+                                                <td className="px-3 py-2.5 text-ink-muted lg:px-4">{o.city}</td>
                                                 <td className="px-3 py-2.5 lg:px-4">{o.courier}</td>
                                                 <td className="px-3 py-2.5 tabular-nums lg:px-4">{rs(o.amount)}</td>
                                                 <td className="px-3 py-2.5 lg:px-4">
@@ -510,8 +493,8 @@ const compareRows: { row: string; s: Cell; sh: Cell; w: Cell }[] = [
 
 function CellIcon({ v }: { v: Cell }) {
     if (v === "yes") return <span className="inline-grid h-6 w-6 place-items-center rounded-full text-white" style={{ background: ACCENT }}><Check className="h-3.5 w-3.5" /></span>
-    if (v === "partial") return <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-[#E6E8E2] text-[#5C6058]"><Minus className="h-3.5 w-3.5" /></span>
-    return <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-[#F3F4F0] text-[#8A8E84]"><X className="h-3.5 w-3.5" /></span>
+    if (v === "partial") return <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-line text-ink-muted"><Minus className="h-3.5 w-3.5" /></span>
+    return <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-sunken text-ink-subtle"><X className="h-3.5 w-3.5" /></span>
 }
 
 export function CODComparison() {
@@ -519,29 +502,27 @@ export function CODComparison() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">Side by side</Serif>
-                        <span className="block font-semibold">COD on Seltrax vs Elsewhere</span>
-                    </h2>
+                    <SectionBadge>Side by side</SectionBadge>
+                    <h2 className={h2Class}>COD on Seltrax vs elsewhere</h2>
                 </Reveal>
                 <Reveal className="mt-8 lg:mt-12">
-                    <div className="overflow-x-auto rounded-2xl border border-[#E4E6DF]">
-                        <table className="w-full min-w-[560px] border-collapse text-[11px] lg:text-[13px]">
+                    <div className="overflow-x-auto rounded-2xl border border-line bg-white">
+                        <table className="w-full sm:min-w-[560px] border-collapse text-[11px] lg:text-[13px]">
                             <thead>
-                                <tr className="border-b border-[#E4E6DF] bg-[#F6F7F3]">
-                                    <th className="px-4 py-3 text-left font-medium text-[#8A8E84] lg:px-6">Cash on Delivery</th>
-                                    <th className="px-4 py-3 text-center font-semibold lg:px-6">Seltrax</th>
-                                    <th className="px-4 py-3 text-center font-medium text-[#8A8E84] lg:px-6">Shopify</th>
-                                    <th className="px-4 py-3 text-center font-medium text-[#8A8E84] lg:px-6">WooCommerce</th>
+                                <tr className="border-b border-line bg-surface">
+                                    <th className="py-3 pl-4 pr-1.5 text-left font-medium text-ink-subtle sm:px-4 lg:px-6">Cash on Delivery</th>
+                                    <th className="px-1.5 py-3 text-center font-semibold sm:px-4 lg:px-6">Seltrax</th>
+                                    <th className="px-1.5 py-3 text-center font-medium text-ink-subtle sm:px-4 lg:px-6">Shopify</th>
+                                    <th className="px-1.5 py-3 text-center font-medium text-ink-subtle sm:px-4 lg:px-6">WooCommerce</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {compareRows.map((r) => (
-                                    <tr key={r.row} className="border-b border-[#EEF0EA] last:border-b-0">
-                                        <td className="px-4 py-3 lg:px-6">{r.row}</td>
-                                        <td className="px-4 py-3 text-center lg:px-6"><CellIcon v={r.s} /></td>
-                                        <td className="px-4 py-3 text-center lg:px-6"><CellIcon v={r.sh} /></td>
-                                        <td className="px-4 py-3 text-center lg:px-6"><CellIcon v={r.w} /></td>
+                                    <tr key={r.row} className="border-b border-line-soft last:border-b-0">
+                                        <td className="py-3 pl-4 pr-1.5 sm:px-4 lg:px-6">{r.row}</td>
+                                        <td className="px-1.5 py-3 text-center sm:px-4 lg:px-6"><CellIcon v={r.s} /></td>
+                                        <td className="px-1.5 py-3 text-center sm:px-4 lg:px-6"><CellIcon v={r.sh} /></td>
+                                        <td className="px-1.5 py-3 text-center sm:px-4 lg:px-6"><CellIcon v={r.w} /></td>
                                     </tr>
                                 ))}
                             </tbody>
@@ -569,24 +550,21 @@ export function CODFAQ() {
         <Container>
             <section className="pb-16 pt-14 lg:pb-24 lg:pt-24">
                 <Reveal className="mx-auto max-w-[760px]">
-                    <h2 className={h2Class}>
-                        <Serif className="block">Questions</Serif>
-                        <span className="block font-semibold">About Cash on Delivery</span>
-                    </h2>
-                    <ul className="mt-8">
+                    <SectionBadge>FAQ</SectionBadge>
+                    <h2 className={h2Class}>Questions about Cash on Delivery</h2>
+                    <ul className="mt-8 rounded-2xl border border-line bg-white px-5 shadow-card lg:px-7">
                         {faqs.map((f, i) => {
                             const on = open === i
                             return (
-                                <li key={f.q} className={cn(i > 0 && "border-t border-[#EEF0EA]")}>
-                                    <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : i)} className="flex w-full items-start gap-3 py-3.5 text-left text-[12px] font-medium transition-colors hover:text-[#5C6058] lg:py-4 lg:text-[15px]">
-                                        <span className="w-4 shrink-0 tabular-nums lg:w-6">{i + 1}.</span>
+                                <li key={f.q} className={cn(i > 0 && "border-t border-line-soft")}>
+                                    <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : i)} className="flex w-full items-start gap-3 py-3.5 text-left text-[12px] font-medium transition-colors hover:text-ink-muted lg:py-4 lg:text-[15px]">
                                         <span className="flex-1">{f.q}</span>
-                                        <span className="mt-0.5 text-[14px] leading-none text-[#8A8E84] transition-transform lg:text-[18px]" style={{ transform: on ? "rotate(45deg)" : "none" }}>+</span>
+                                        <span className="mt-0.5 text-[14px] leading-none text-ink-subtle transition-transform lg:text-[18px]" style={{ transform: on ? "rotate(45deg)" : "none" }}>+</span>
                                     </button>
                                     <AnimatePresence initial={false}>
                                         {on && (
                                             <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25 }} className="overflow-hidden">
-                                                <p className="pb-4 pl-7 pr-6 text-[11px] leading-relaxed text-[#6B6F66] lg:pl-9 lg:text-[13px]">{f.a}</p>
+                                                <p className="pb-5 pr-6 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">{f.a}</p>
                                             </motion.div>
                                         )}
                                     </AnimatePresence>
@@ -595,13 +573,13 @@ export function CODFAQ() {
                         })}
                     </ul>
                     <div className="mt-8 flex flex-wrap justify-center gap-2">
-                        <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-full bg-[#171717] px-4 py-2 text-[12px] font-medium text-white transition-colors hover:bg-black">
+                        <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-lg bg-ink px-4 py-2 text-[14px] font-medium text-white transition-colors hover:bg-black shadow-button">
                             Start taking COD orders <ArrowUpRight className="h-3.5 w-3.5" />
                         </Link>
-                        <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full border border-[#D9DCD3] px-4 py-2 text-[12px] font-medium transition-colors hover:bg-[#F3F4F0]">
+                        <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-line-strong px-4 py-2 text-[14px] font-medium transition-colors hover:bg-sunken bg-white">
                             <Package className="h-3.5 w-3.5" /> Book a demo
                         </a>
-                        <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-[12px] font-medium text-[#5C6058] hover:text-[#171717]">
+                        <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-[12px] font-medium text-ink-muted hover:text-ink">
                             <RotateCcw className="h-3.5 w-3.5" /> Replay the order journey
                         </button>
                     </div>

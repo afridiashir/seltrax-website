@@ -28,7 +28,7 @@ export function Rich({ text }: { text: string }) {
             {text.split(INLINE).map((chunk, i) => {
                 if (chunk.startsWith("**") && chunk.endsWith("**")) {
                     return (
-                        <strong key={i} className="font-semibold text-[#171717]">
+                        <strong key={i} className="font-semibold text-ink">
                             {chunk.slice(2, -2)}
                         </strong>
                     )
@@ -58,8 +58,8 @@ export function RenderBlock({ block }: { block: Block }) {
     switch (block.type) {
         case "p":
             return (
-                <p className="mt-3 text-[13.5px] leading-[1.75] text-[#3A3D37] lg:text-[15px]">
-                    {block.lead && <strong className="font-semibold text-[#171717]">{block.lead} </strong>}
+                <p className="mt-3 text-[13.5px] leading-[1.75] text-ink-soft lg:text-[15px]">
+                    {block.lead && <strong className="font-semibold text-ink">{block.lead} </strong>}
                     <Rich text={block.text} />
                 </p>
             )
@@ -67,7 +67,7 @@ export function RenderBlock({ block }: { block: Block }) {
             return (
                 <ul className="mt-3 space-y-2">
                     {block.items.map((it) => (
-                        <li key={it} className="flex gap-2.5 text-[13.5px] leading-relaxed text-[#3A3D37] lg:text-[15px]">
+                        <li key={it} className="flex gap-2.5 text-[14px] leading-relaxed text-ink-soft lg:text-[15px]">
                             <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: ACCENT }} />
                             <span>
                                 <Rich text={it} />
@@ -81,10 +81,10 @@ export function RenderBlock({ block }: { block: Block }) {
                 <ol className="mt-4 space-y-3">
                     {block.items.map((it, i) => (
                         <li key={it} className="flex gap-3">
-                            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#171717] text-[11px] font-semibold text-white">
+                            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-ink text-[11px] font-semibold text-white">
                                 {i + 1}
                             </span>
-                            <p className="pt-0.5 text-[13.5px] leading-relaxed text-[#3A3D37] lg:text-[15px]">
+                            <p className="pt-0.5 text-[14px] leading-relaxed text-ink-soft lg:text-[15px]">
                                 <Rich text={it} />
                             </p>
                         </li>
@@ -99,7 +99,7 @@ export function RenderBlock({ block }: { block: Block }) {
                     className={`mt-5 flex gap-3 rounded-xl border p-4 ${warn ? "border-[#F5D9B0] bg-[#FFF8EE]" : "border-[#CFE0FF] bg-[#F5F9FF]"}`}
                 >
                     <Icon className="mt-0.5 h-4 w-4 shrink-0" style={{ color: warn ? "#B25E09" : ACCENT }} />
-                    <p className="text-[13px] leading-relaxed text-[#3A3D37] lg:text-[14px]">
+                    <p className="text-[14px] leading-relaxed text-ink-soft lg:text-[15px]">
                         <Rich text={block.text} />
                     </p>
                 </div>
@@ -107,14 +107,14 @@ export function RenderBlock({ block }: { block: Block }) {
         }
         case "table":
             return (
-                <div className="mt-4 overflow-x-auto rounded-xl border border-[#E4E6DF]">
+                <div className="mt-4 overflow-x-auto rounded-xl border border-line">
                     <table className="w-full min-w-[520px] border-collapse text-left">
                         <thead>
-                            <tr className="bg-[#F6F7F3]">
+                            <tr className="bg-surface">
                                 {block.head.map((h) => (
                                     <th
                                         key={h}
-                                        className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#5C6058]"
+                                        className="px-4 py-2.5 text-[13px] font-semibold text-ink-muted"
                                     >
                                         {h}
                                     </th>
@@ -123,14 +123,14 @@ export function RenderBlock({ block }: { block: Block }) {
                         </thead>
                         <tbody>
                             {block.rows.map((row) => (
-                                <tr key={row[0]} className="border-t border-[#EEF0EA] align-top">
+                                <tr key={row[0]} className="border-t border-line-soft align-top">
                                     {row.map((cell, i) => (
                                         <td
                                             key={cell}
                                             className={
                                                 i === 0
-                                                    ? "px-4 py-3 text-[12.5px] font-medium text-[#171717] lg:text-[13.5px]"
-                                                    : "px-4 py-3 text-[12.5px] leading-relaxed text-[#3A3D37] lg:text-[13.5px]"
+                                                    ? "px-4 py-3 text-[12.5px] font-medium text-ink lg:text-[13.5px]"
+                                                    : "px-4 py-3 text-[14px] leading-relaxed text-ink-soft lg:text-[15px]"
                                             }
                                         >
                                             {cell}

@@ -3,7 +3,7 @@ import Link from "next/link"
 import { PortableText, type PortableTextComponents } from "next-sanity"
 import { ArrowLeft, ChevronRight, Clock } from "lucide-react"
 import { HomeNavbar } from "@/components/home/navbar"
-import { ACCENT, Container } from "@/components/home/ui"
+import { HeroBackdrop, ACCENT, Container } from "@/components/home/ui"
 import type { Post } from "@/lib/blog"
 import { urlFor } from "@/lib/sanity/image"
 import { blogCategories } from "./blog-data"
@@ -11,7 +11,7 @@ import { blogCategories } from "./blog-data"
 const DEMO_URL = "https://calendar.app.google/gBGzD46JoktRZFa78"
 
 const fmtDate = (d: string) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
-const text = "text-[13.5px] leading-[1.75] text-[#3A3D37] lg:text-[15px]"
+const text = "text-[13.5px] leading-[1.75] text-ink-soft lg:text-[15px]"
 
 /* Same type scale as the help articles (components/help/article.tsx). */
 const components: PortableTextComponents = {
@@ -20,7 +20,7 @@ const components: PortableTextComponents = {
         h2: ({ children }) => <h2 className="mt-10 text-[19px] font-semibold tracking-[-0.01em] lg:text-[23px]">{children}</h2>,
         h3: ({ children }) => <h3 className="mt-7 text-[16px] font-semibold lg:text-[18px]">{children}</h3>,
         blockquote: ({ children }) => (
-            <blockquote className="mt-5 border-l-2 pl-4 text-[14px] italic leading-relaxed text-[#3A3D37] lg:text-[16px]" style={{ borderColor: ACCENT }}>
+            <blockquote className="mt-5 border-l-2 pl-4 text-[14px] italic leading-relaxed text-ink-soft lg:text-[16px]" style={{ borderColor: ACCENT }}>
                 {children}
             </blockquote>
         ),
@@ -44,7 +44,7 @@ const components: PortableTextComponents = {
                 </a>
             )
         },
-        code: ({ children }) => <code className="rounded bg-[#F3F4F0] px-1 py-0.5 text-[0.9em]">{children}</code>,
+        code: ({ children }) => <code className="rounded bg-sunken px-1 py-0.5 text-[0.9em]">{children}</code>,
     },
     types: {
         image: ({ value }) =>
@@ -56,9 +56,9 @@ const components: PortableTextComponents = {
                         width={1440}
                         height={810}
                         sizes="(max-width: 768px) 100vw, 720px"
-                        className="h-auto w-full rounded-xl border border-[#E4E6DF]"
+                        className="h-auto w-full rounded-xl border border-line"
                     />
-                    {value.caption && <figcaption className="mt-2 text-center text-[12px] text-[#8A8E84]">{value.caption}</figcaption>}
+                    {value.caption && <figcaption className="mt-2 text-center text-[12px] text-ink-subtle">{value.caption}</figcaption>}
                 </figure>
             ) : null,
         /* From @sanity/table in the Studio; the first row is the header. */
@@ -67,23 +67,23 @@ const components: PortableTextComponents = {
             if (!rows.length) return null
             const [head, ...body] = rows
             return (
-                <div className="mt-6 overflow-x-auto rounded-xl border border-[#E4E6DF]">
+                <div className="mt-6 overflow-x-auto rounded-xl border border-line">
                     <table className="w-full min-w-[480px] border-collapse text-left text-[12.5px] lg:text-[14px]">
-                        <thead className="bg-[#F6F7F3]">
+                        <thead className="bg-surface">
                             <tr>
                                 {head.cells.map((c, i) => (
-                                    <th key={i} scope="col" className="border-b border-[#E4E6DF] px-4 py-3 font-semibold">{c}</th>
+                                    <th key={i} scope="col" className="border-b border-line px-4 py-3 font-semibold">{c}</th>
                                 ))}
                             </tr>
                         </thead>
                         <tbody>
                             {body.map((r) => (
-                                <tr key={r._key} className="border-t border-[#EEF0EA] first:border-t-0">
+                                <tr key={r._key} className="border-t border-line-soft first:border-t-0">
                                     {r.cells.map((c, i) =>
                                         i === 0 ? (
-                                            <th key={i} scope="row" className="px-4 py-3 font-medium text-[#171717]">{c}</th>
+                                            <th key={i} scope="row" className="px-4 py-3 font-medium text-ink">{c}</th>
                                         ) : (
-                                            <td key={i} className="px-4 py-3 text-[#3A3D37]">{c}</td>
+                                            <td key={i} className="px-4 py-3 text-ink-soft">{c}</td>
                                         ),
                                     )}
                                 </tr>
@@ -102,24 +102,23 @@ export function BlogPost({ post }: { post: Post }) {
     return (
         <>
             <header className="relative">
-                <Image src="/landing/bluish.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[center_40%]" />
-                <div className="absolute inset-0 bg-gradient-to-b from-white/75 via-white/50 to-white" />
-                <div className="relative z-10">
+                <HeroBackdrop />
+                <div className="relative z-30">
                     <HomeNavbar />
                     <Container className="pb-8 pt-6 lg:pb-12 lg:pt-10">
                         <div className="mx-auto max-w-[720px]">
-                            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-[11.5px] text-[#5C6058] lg:text-[12px]">
-                                <Link href="/blog" className="hover:text-[#171717]">Blog</Link>
+                            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-[11.5px] text-ink-muted lg:text-[12px]">
+                                <Link href="/blog" className="hover:text-ink">Blog</Link>
                                 {category && (
                                     <>
                                         <ChevronRight className="h-3 w-3" />
-                                        <Link href={`/blog#${category.key}`} className="hover:text-[#171717]">{category.name}</Link>
+                                        <Link href={`/blog#${category.key}`} className="hover:text-ink">{category.name}</Link>
                                     </>
                                 )}
                             </nav>
                             <h1 className="mt-3 text-[28px] font-semibold leading-[1.15] tracking-[-0.02em] lg:text-[42px]">{post.title}</h1>
-                            {post.excerpt && <p className="mt-3 text-[14px] leading-relaxed text-[#3A3D37] lg:text-[17px]">{post.excerpt}</p>}
-                            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11.5px] text-[#5C6058] lg:text-[12.5px]">
+                            {post.excerpt && <p className="mt-3 text-[14px] leading-relaxed text-ink-soft lg:text-[17px]">{post.excerpt}</p>}
+                            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11.5px] text-ink-muted lg:text-[12.5px]">
                                 {post.author && (
                                     <span className="inline-flex items-center gap-2">
                                         {post.author.image && (
@@ -131,7 +130,7 @@ export function BlogPost({ post }: { post: Post }) {
                                                 className="rounded-full"
                                             />
                                         )}
-                                        <span className="font-medium text-[#171717]">{post.author.name}</span>
+                                        <span className="font-medium text-ink">{post.author.name}</span>
                                         {post.author.role && <span>· {post.author.role}</span>}
                                     </span>
                                 )}
@@ -153,7 +152,7 @@ export function BlogPost({ post }: { post: Post }) {
                             height={810}
                             priority
                             sizes="(max-width: 768px) 100vw, 720px"
-                            className="h-auto w-full rounded-2xl border border-[#E4E6DF]"
+                            className="h-auto w-full rounded-2xl border border-line"
                         />
                     )}
 
@@ -161,14 +160,14 @@ export function BlogPost({ post }: { post: Post }) {
                         <PortableText value={post.body ?? []} components={components} />
                     </div>
 
-                    <div className="mt-12 flex flex-col items-start justify-between gap-3 rounded-xl bg-[#171717] p-5 text-white sm:flex-row sm:items-center">
+                    <div className="mt-12 flex flex-col items-start justify-between gap-3 rounded-xl bg-ink p-5 text-white sm:flex-row sm:items-center">
                         <p className="text-[13px]">Ready to sell online? Launch your store for Rs 1,999/month, everything included.</p>
-                        <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-3.5 py-1.5 text-[12px] font-medium text-[#171717] hover:bg-[#F3F4F0]">
+                        <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white px-3.5 py-1.5 text-[12px] font-medium text-ink hover:bg-sunken">
                             Book a demo
                         </a>
                     </div>
 
-                    <Link href="/blog" className="mt-8 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#5C6058] hover:text-[#171717]">
+                    <Link href="/blog" className="mt-8 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-ink-muted hover:text-ink">
                         <ArrowLeft className="h-3.5 w-3.5" /> All articles
                     </Link>
                 </article>

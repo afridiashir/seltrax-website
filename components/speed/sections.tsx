@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { AnimatePresence, motion, useInView } from "framer-motion"
 import {
@@ -23,7 +22,7 @@ import {
 import { cn } from "@/lib/utils"
 import { REGISTER_URL } from "@/lib/config"
 import { HomeNavbar } from "@/components/home/navbar"
-import { ACCENT, Container, Reveal, Serif, h2Class } from "@/components/home/ui"
+import { HeroBackdrop, ACCENT, Container, Reveal, Display, h2Class, SectionBadge } from "@/components/home/ui"
 
 const DEMO_URL = "https://calendar.app.google/gBGzD46JoktRZFa78"
 const ease = [0.22, 1, 0.36, 1] as const
@@ -33,7 +32,7 @@ const float = (delay: number) => ({
     transition: { duration: 0.7, delay, ease },
 })
 
-/* Relative load times used across the site (see components/home/built-in.tsx):
+/* Relative load times used across the site:
    Seltrax 1x, Shopify ~2x, WooCommerce ~2.9x. The race shows them as seconds
    on a mid-range phone over 4G. */
 const racers = [
@@ -47,38 +46,30 @@ const racers = [
 export function SpeedHero() {
     return (
         <section className="relative">
-            <Image src="/landing/bluish.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[center_40%]" />
-            <div className="absolute inset-x-0 top-0 h-[45%] bg-gradient-to-b from-white/70 to-transparent" />
-            <div
-                className="absolute inset-x-0 bottom-0 h-[55%]"
-                style={{
-                    background:
-                        "linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.12) 20%, rgba(255,255,255,0.38) 40%, rgba(255,255,255,0.68) 58%, rgba(255,255,255,0.9) 74%, #fff 88%, #fff 100%)",
-                }}
-            />
-            <div className="relative z-10">
+            <HeroBackdrop />
+            <div className="relative z-30">
                 <HomeNavbar />
                 <Container className="grid grid-cols-1 items-center gap-10 pb-12 pt-10 md:grid-cols-2 md:gap-8 lg:pb-20 lg:pt-16">
                     <div className="text-center md:text-left">
-                        <motion.span {...float(0)} className="inline-flex items-center gap-1.5 rounded-full bg-[#171717] px-3 py-1 text-[11px] font-medium text-white lg:text-[12px]">
+                        <motion.span {...float(0)} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-[11px] font-medium text-ink-soft lg:text-[12px]">
                             <Zap className="h-3 w-3" fill="currentColor" style={{ color: ACCENT }} />
                             Page speed
                         </motion.span>
-                        <motion.h1 {...float(0.05)} className="mt-4 text-[36px] font-semibold leading-[1.02] tracking-[-0.03em] sm:text-[50px] lg:text-[64px]">
-                            Loads Before
+                        <motion.h1 {...float(0.05)} className="mt-4 text-[36px] font-semibold leading-[1.08] tracking-[-0.01em] sm:text-[50px] lg:text-[64px]">
+                            Loads before
                             <br />
-                            <Serif>They Blink</Serif>
+                            <Display>they blink</Display>
                         </motion.h1>
-                        <motion.p {...float(0.1)} className="mx-auto mt-4 max-w-[440px] text-[12px] leading-relaxed text-[#3A3D37] md:mx-0 lg:text-[15px]">
+                        <motion.p {...float(0.1)} className="mx-auto mt-4 max-w-[440px] text-[14px] leading-relaxed text-ink-soft md:mx-0 lg:text-[15px]">
                             Every Seltrax store runs on one theme, rendered from JSON — not a pile of theme code and plugin
                             scripts. That&apos;s why it opens about twice as fast as a Shopify store and nearly three times
                             faster than WooCommerce. And speed isn&apos;t a nice-to-have. It&apos;s sales.
                         </motion.p>
                         <motion.div {...float(0.15)} className="mt-6 flex flex-wrap items-center justify-center gap-2 md:justify-start">
-                            <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-full bg-[#171717] px-5 py-2.5 text-[12px] font-medium text-white transition-colors hover:bg-black lg:text-[14px]">
-                                Start Free Trial <ArrowUpRight className="h-3.5 w-3.5" />
+                            <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-lg bg-ink px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-black shadow-button">
+                                Start free trial <ArrowUpRight className="h-3.5 w-3.5" />
                             </Link>
-                            <a href="#calculator" className="inline-flex items-center gap-1 rounded-full bg-white/70 px-4 py-2.5 text-[12px] font-medium backdrop-blur transition-colors hover:bg-white lg:px-5 lg:text-[14px]">
+                            <a href="#calculator" className="inline-flex items-center gap-1 rounded-lg border border-line-strong bg-white px-4 py-2.5 text-[14px] font-medium transition-colors hover:bg-surface lg:px-5">
                                 What slow costs you
                             </a>
                         </motion.div>
@@ -89,8 +80,8 @@ export function SpeedHero() {
                                 ["1", "theme, tuned for years"],
                             ].map(([n, l]) => (
                                 <div key={l}>
-                                    <Serif className="block text-[34px] leading-none lg:text-[44px]">{n}</Serif>
-                                    <p className="mt-1 text-[10px] text-[#5C6058] lg:text-[12px]">{l}</p>
+                                    <Display className="block text-[34px] leading-none lg:text-[44px]">{n}</Display>
+                                    <p className="mt-1 text-[10px] text-ink-muted lg:text-[12px]">{l}</p>
                                 </div>
                             ))}
                         </motion.div>
@@ -130,7 +121,7 @@ function Race() {
         <div ref={ref} className="mx-auto w-full max-w-[460px] rounded-2xl bg-white p-4 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.3)] lg:p-5">
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1.5 text-[11px] font-semibold lg:text-[13px]">
-                    <span className="grid h-5 w-5 place-items-center rounded-full bg-[#171717] text-white">
+                    <span className="grid h-5 w-5 place-items-center rounded-full bg-ink text-white">
                         <Flag className="h-2.5 w-2.5" />
                     </span>
                     Same product page, mid-range phone, 4G
@@ -138,7 +129,7 @@ function Race() {
                 <button
                     type="button"
                     onClick={() => setRun((r) => r + 1)}
-                    className="inline-flex items-center gap-1 rounded-full border border-[#D9DCD3] px-2.5 py-1 text-[10px] font-medium transition-colors hover:bg-[#F3F4F0] lg:text-[11px]"
+                    className="inline-flex items-center gap-1 rounded-lg border border-line-strong px-2.5 py-1 text-[10px] font-medium transition-colors hover:bg-sunken lg:text-[11px]"
                 >
                     <RotateCcw className="h-3 w-3" /> Replay
                 </button>
@@ -151,16 +142,16 @@ function Race() {
                     return (
                         <div key={r.name}>
                             <div className="flex items-center justify-between text-[10px] lg:text-[12px]">
-                                <span className={cn("font-medium", r.hot ? "text-[#171717]" : "text-[#5C6058]")}>{r.name}</span>
-                                <span className={cn("tabular-nums", done ? "font-semibold" : "text-[#8A8E84]")} style={done && r.hot ? { color: ACCENT } : undefined}>
+                                <span className={cn("font-medium", r.hot ? "text-ink" : "text-ink-muted")}>{r.name}</span>
+                                <span className={cn("tabular-nums", done ? "font-semibold" : "text-ink-subtle")} style={done && r.hot ? { color: ACCENT } : undefined}>
                                     {done ? `${r.seconds.toFixed(1)}s` : `${Math.min(elapsed, r.seconds).toFixed(1)}s`}
                                     {done && r.hot && " · loaded"}
                                 </span>
                             </div>
-                            <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-[#F3F4F0]">
+                            <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-sunken">
                                 <div
                                     className="h-full rounded-full"
-                                    style={{ width: `${pct}%`, background: r.hot ? ACCENT : "#C9CDC3", transition: "width 60ms linear" }}
+                                    style={{ width: `${pct}%`, background: r.hot ? ACCENT : "#D6D6D6", transition: "width 60ms linear" }}
                                 />
                             </div>
                         </div>
@@ -174,7 +165,7 @@ function Race() {
                         initial={{ opacity: 0, y: 6 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0 }}
-                        className="mt-4 rounded-lg bg-[#F6F7F3] px-3 py-2 text-[10px] leading-snug text-[#3A3D37] lg:text-[12px]"
+                        className="mt-4 rounded-lg bg-surface px-3 py-2 text-[10px] leading-snug text-ink-soft lg:text-[12px]"
                     >
                         <span className="font-semibold">Seltrax is done.</span> The others are still loading — and that&apos;s the moment a customer
                         decides whether to wait.
@@ -201,11 +192,9 @@ export function WhyFaster() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">The unfair advantage</Serif>
-                        <span className="block font-semibold">One Theme. Rendered from JSON.</span>
-                    </h2>
-                    <p className="mx-auto mt-4 max-w-[640px] text-center text-[12px] leading-relaxed text-[#6B6F66] lg:text-[14px]">
+                    <SectionBadge>The unfair advantage</SectionBadge>
+                    <h2 className={h2Class}>One theme. Rendered from JSON.</h2>
+                    <p className="mx-auto mt-4 max-w-[640px] text-center text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">
                         On other platforms your store is a stack of code — a theme, then the apps you bolted on, each one
                         adding scripts the customer&apos;s phone has to download before anything shows. A Seltrax store is a JSON
                         document: your sections, colours, products and settings. One engine renders it. Nothing to bolt on,
@@ -215,8 +204,8 @@ export function WhyFaster() {
 
                 <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:mt-14 lg:gap-6">
                     <Reveal>
-                        <div className="h-full rounded-2xl border border-[#E4E6DF] bg-[#F6F7F3] p-5 lg:p-7">
-                            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8A8E84]">Everyone else</p>
+                        <div className="h-full rounded-2xl border border-line bg-white p-5 lg:p-7">
+                            <p className="text-[13px] font-semibold text-ink-subtle">Everyone else</p>
                             <p className="mt-1 text-[16px] font-semibold lg:text-[20px]">What the phone has to download first</p>
                             <div className="mt-5 space-y-1.5">
                                 {stackOthers.map((s, i) => (
@@ -228,12 +217,12 @@ export function WhyFaster() {
                                         transition={{ duration: 0.4, delay: i * 0.07, ease }}
                                         className="flex items-center gap-3"
                                     >
-                                        <div className="h-7 rounded-md bg-[#C9CDC3]" style={{ width: `${Math.min(100, 22 * s.size)}%` }} />
-                                        <span className="text-[10px] text-[#5C6058] lg:text-[12px]">{s.label}</span>
+                                        <div className="h-7 rounded-md bg-line-strong" style={{ width: `${Math.min(100, 22 * s.size)}%` }} />
+                                        <span className="text-[10px] text-ink-muted lg:text-[12px]">{s.label}</span>
                                     </motion.div>
                                 ))}
                             </div>
-                            <p className="mt-5 text-[11px] leading-relaxed text-[#6B6F66] lg:text-[13px]">
+                            <p className="mt-5 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">
                                 Each app you install adds its own JavaScript. Stores routinely end up shipping more script than
                                 content — and get slower every month they grow.
                             </p>
@@ -241,8 +230,8 @@ export function WhyFaster() {
                     </Reveal>
 
                     <Reveal delay={0.08}>
-                        <div className="h-full rounded-2xl bg-[#171717] p-5 text-white lg:p-7">
-                            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/50">Seltrax</p>
+                        <div className="h-full rounded-2xl bg-ink p-5 text-white lg:p-7">
+                            <p className="text-[13px] font-semibold text-white/50">Seltrax</p>
                             <p className="mt-1 text-[16px] font-semibold lg:text-[20px]">What the phone has to download first</p>
                             <div className="mt-5 space-y-1.5">
                                 <motion.div initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, ease }} className="flex items-center gap-3">
@@ -289,18 +278,15 @@ export function SpeedSells() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">Speed isn&apos;t a feature</Serif>
-                        <span className="block font-semibold">It&apos;s Revenue</span>
-                    </h2>
+                    <h2 className={h2Class}>Speed isn&apos;t a feature. It&apos;s revenue.</h2>
                 </Reveal>
                 <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:mt-14 lg:gap-6">
                     {proof.map((p, i) => (
                         <Reveal key={p.n} delay={i * 0.08}>
-                            <div className="h-full rounded-2xl border border-[#E4E6DF] bg-[#F6F7F3] p-6 text-center lg:p-8">
-                                <Serif className="block text-[56px] leading-none tracking-[-0.02em] lg:text-[72px]">{p.n}</Serif>
-                                <p className="mt-3 text-[12px] leading-relaxed text-[#3A3D37] lg:text-[14px]">{p.l}</p>
-                                <p className="mt-2 text-[9px] uppercase tracking-[0.12em] text-[#8A8E84] lg:text-[10px]">{p.src}</p>
+                            <div className="h-full rounded-2xl border border-line bg-white p-6 text-center lg:p-8">
+                                <Display className="block text-[56px] leading-none tracking-[-0.02em] lg:text-[72px]">{p.n}</Display>
+                                <p className="mt-3 text-[14px] leading-relaxed text-ink-soft lg:text-[15px]">{p.l}</p>
+                                <p className="mt-2 text-[13px] text-ink-subtle lg:text-[10px]">{p.src}</p>
                             </div>
                         </Reveal>
                     ))}
@@ -318,7 +304,7 @@ function Row({ label, value, min, max, step, set, display }: { label: string; va
     return (
         <label className="block">
             <span className="flex items-center justify-between text-[11px] lg:text-[13px]">
-                <span className="text-[#5C6058]">{label}</span>
+                <span className="text-ink-muted">{label}</span>
                 <span className="font-semibold tabular-nums">{display}</span>
             </span>
             <input
@@ -329,7 +315,7 @@ function Row({ label, value, min, max, step, set, display }: { label: string; va
                 value={value}
                 onChange={(e) => set(Number(e.target.value))}
                 className="mt-2 h-1.5 w-full cursor-pointer rounded-full"
-                style={{ accentColor: "#171717" }}
+                style={{ accentColor: "#242424" }}
             />
         </label>
     )
@@ -348,18 +334,16 @@ export function Calculator() {
         <Container>
             <section id="calculator" className="scroll-mt-6 pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">What slow is costing you</Serif>
-                        <span className="block font-semibold">Run Your Own Numbers</span>
-                    </h2>
+                    <SectionBadge>What slow is costing you</SectionBadge>
+                    <h2 className={h2Class}>Run your own numbers</h2>
                 </Reveal>
                 <Reveal className="mt-10 lg:mt-14">
-                    <div className="grid grid-cols-1 gap-4 rounded-2xl border border-[#E4E6DF] bg-[#F6F7F3] p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8 lg:p-8">
+                    <div className="grid grid-cols-1 gap-4 rounded-2xl border border-line bg-white p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8 lg:p-8">
                         <div className="space-y-5">
                             <Row label="Monthly visitors" value={visitors} min={1000} max={200000} step={1000} set={setVisitors} display={visitors.toLocaleString()} />
                             <Row label="Conversion rate" value={conv} min={0.5} max={6} step={0.1} set={setConv} display={`${conv.toFixed(1)}%`} />
                             <Row label="Average order" value={aov} min={500} max={20000} step={100} set={setAov} display={fmt(aov)} />
-                            <p className="text-[10px] leading-relaxed text-[#8A8E84] lg:text-[11px]">
+                            <p className="text-[14px] leading-relaxed text-ink-subtle lg:text-[15px]">
                                 Uses the widely cited figure of ~7% fewer conversions per extra second of load time, and the
                                 {" "}{(racers[1].seconds - racers[0].seconds).toFixed(1)}s a Seltrax store saves against a typical Shopify store on the race above.
                             </p>
@@ -380,13 +364,13 @@ export function Calculator() {
 function Stat({ label, value, sub, hot }: { label: string; value: string; sub?: string; hot?: boolean }) {
     return (
         <div className={cn("rounded-xl p-4 lg:p-5", hot ? "text-white" : "bg-white")} style={hot ? { background: ACCENT } : undefined}>
-            <p className={cn("text-[10px] lg:text-[11px]", hot ? "text-white/70" : "text-[#8A8E84]")}>{label}</p>
+            <p className={cn("text-[10px] lg:text-[11px]", hot ? "text-white/70" : "text-ink-subtle")}>{label}</p>
             <AnimatePresence mode="popLayout" initial={false}>
                 <motion.p key={value} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18 }} className="mt-1 text-[22px] font-semibold tabular-nums tracking-[-0.02em] lg:text-[28px]">
                     {value}
                 </motion.p>
             </AnimatePresence>
-            {sub && <p className={cn("mt-0.5 text-[9px] lg:text-[10px]", hot ? "text-white/70" : "text-[#8A8E84]")}>{sub}</p>}
+            {sub && <p className={cn("mt-0.5 text-[9px] lg:text-[10px]", hot ? "text-white/70" : "text-ink-subtle")}>{sub}</p>}
         </div>
     )
 }
@@ -409,20 +393,18 @@ export function Inside() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">Under the hood</Serif>
-                        <span className="block font-semibold">Where the Speed Comes From</span>
-                    </h2>
+                    <SectionBadge>Under the hood</SectionBadge>
+                    <h2 className={h2Class}>Where the speed comes from</h2>
                 </Reveal>
                 <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-4">
                     {inside.map((f, i) => (
                         <Reveal key={f.title} delay={i * 0.05}>
-                            <div className="h-full rounded-2xl border border-[#E4E6DF] bg-white p-5 transition-colors hover:bg-[#F6F7F3]">
-                                <span className="grid h-9 w-9 place-items-center rounded-lg bg-[#171717] text-white">
+                            <div className="h-full rounded-2xl border border-line bg-white p-5 transition-colors hover:bg-surface">
+                                <span className="grid h-9 w-9 place-items-center rounded-lg bg-ink text-white">
                                     <f.icon className="h-4 w-4" />
                                 </span>
                                 <p className="mt-4 text-[13px] font-semibold lg:text-[15px]">{f.title}</p>
-                                <p className="mt-1 text-[10.5px] leading-relaxed text-[#6B6F66] lg:text-[13px]">{f.desc}</p>
+                                <p className="mt-1 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">{f.desc}</p>
                             </div>
                         </Reveal>
                     ))}
@@ -455,12 +437,12 @@ function CellIcon({ v }: { v: Cell }) {
         )
     if (v === "partial")
         return (
-            <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-[#E6E8E2] text-[#5C6058]">
+            <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-line text-ink-muted">
                 <Minus className="h-3.5 w-3.5" />
             </span>
         )
     return (
-        <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-[#F3F4F0] text-[#8A8E84]">
+        <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-sunken text-ink-subtle">
             <X className="h-3.5 w-3.5" />
         </span>
     )
@@ -471,29 +453,27 @@ export function SpeedComparison() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">Side by side</Serif>
-                        <span className="block font-semibold">Why the Gap Only Grows</span>
-                    </h2>
+                    <SectionBadge>Side by side</SectionBadge>
+                    <h2 className={h2Class}>Why the gap only grows</h2>
                 </Reveal>
                 <Reveal className="mt-8 lg:mt-12">
-                    <div className="overflow-x-auto rounded-2xl border border-[#E4E6DF]">
-                        <table className="w-full min-w-[560px] border-collapse text-[11px] lg:text-[13px]">
+                    <div className="overflow-x-auto rounded-2xl border border-line bg-white">
+                        <table className="w-full sm:min-w-[560px] border-collapse text-[11px] lg:text-[13px]">
                             <thead>
-                                <tr className="border-b border-[#E4E6DF] bg-[#F6F7F3]">
-                                    <th className="px-4 py-3 text-left font-medium text-[#8A8E84] lg:px-6">Speed</th>
-                                    <th className="px-4 py-3 text-center font-semibold lg:px-6">Seltrax</th>
-                                    <th className="px-4 py-3 text-center font-medium text-[#8A8E84] lg:px-6">Shopify</th>
-                                    <th className="px-4 py-3 text-center font-medium text-[#8A8E84] lg:px-6">WooCommerce</th>
+                                <tr className="border-b border-line bg-surface">
+                                    <th className="py-3 pl-4 pr-1.5 text-left font-medium text-ink-subtle sm:px-4 lg:px-6">Speed</th>
+                                    <th className="px-1.5 py-3 text-center font-semibold sm:px-4 lg:px-6">Seltrax</th>
+                                    <th className="px-1.5 py-3 text-center font-medium text-ink-subtle sm:px-4 lg:px-6">Shopify</th>
+                                    <th className="px-1.5 py-3 text-center font-medium text-ink-subtle sm:px-4 lg:px-6">WooCommerce</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {rows.map((r) => (
-                                    <tr key={r.row} className="border-b border-[#EEF0EA] last:border-b-0">
-                                        <td className="px-4 py-3 lg:px-6">{r.row}</td>
-                                        <td className="px-4 py-3 text-center lg:px-6"><CellIcon v={r.s} /></td>
-                                        <td className="px-4 py-3 text-center lg:px-6"><CellIcon v={r.sh} /></td>
-                                        <td className="px-4 py-3 text-center lg:px-6"><CellIcon v={r.w} /></td>
+                                    <tr key={r.row} className="border-b border-line-soft last:border-b-0">
+                                        <td className="py-3 pl-4 pr-1.5 sm:px-4 lg:px-6">{r.row}</td>
+                                        <td className="px-1.5 py-3 text-center sm:px-4 lg:px-6"><CellIcon v={r.s} /></td>
+                                        <td className="px-1.5 py-3 text-center sm:px-4 lg:px-6"><CellIcon v={r.sh} /></td>
+                                        <td className="px-1.5 py-3 text-center sm:px-4 lg:px-6"><CellIcon v={r.w} /></td>
                                     </tr>
                                 ))}
                             </tbody>
@@ -520,21 +500,21 @@ export function SpeedFAQ() {
         <Container>
             <section className="pb-16 pt-14 lg:pb-24 lg:pt-24">
                 <Reveal>
-                    <div className="rounded-2xl bg-[#171717] p-6 text-white lg:p-10">
+                    <div className="rounded-2xl bg-ink p-6 text-white lg:p-10">
                         <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,1fr)_auto]">
                             <div>
-                                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/50">Don&apos;t take our word for it</p>
+                                <p className="text-[13px] font-semibold text-white/50">Don&apos;t take our word for it</p>
                                 <p className="mt-2 text-[20px] font-semibold leading-tight tracking-[-0.02em] lg:text-[28px]">Test it yourself in 30 seconds</p>
-                                <p className="mt-2 max-w-[520px] text-[11px] leading-relaxed text-white/70 lg:text-[13px]">
+                                <p className="mt-2 max-w-[520px] text-[14px] leading-relaxed text-white/70 lg:text-[15px]">
                                     Paste your current store into Google PageSpeed Insights, note the mobile score. Then book a demo — we&apos;ll
                                     set up your products on Seltrax and run the same test, side by side.
                                 </p>
                             </div>
                             <div className="flex flex-wrap gap-2">
-                                <a href="https://pagespeed.web.dev/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full bg-white px-4 py-2 text-[12px] font-medium text-[#171717] transition-colors hover:bg-[#F3F4F0]">
+                                <a href="https://pagespeed.web.dev/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-lg bg-white px-4 py-2 text-[12px] font-medium text-ink transition-colors hover:bg-sunken">
                                     Open PageSpeed Insights <ArrowUpRight className="h-3.5 w-3.5" />
                                 </a>
-                                <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full border border-white/30 px-4 py-2 text-[12px] font-medium text-white transition-colors hover:bg-white/10">
+                                <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-white/30 px-4 py-2 text-[12px] font-medium text-white transition-colors hover:bg-white/10">
                                     Book a side-by-side demo <ArrowUpRight className="h-3.5 w-3.5" />
                                 </a>
                             </div>
@@ -543,24 +523,21 @@ export function SpeedFAQ() {
                 </Reveal>
 
                 <Reveal className="mx-auto mt-14 max-w-[760px] lg:mt-20">
-                    <h2 className={h2Class}>
-                        <Serif className="block">Questions</Serif>
-                        <span className="block font-semibold">About Speed</span>
-                    </h2>
-                    <ul className="mt-8">
+                    <SectionBadge>FAQ</SectionBadge>
+                    <h2 className={h2Class}>Questions about speed</h2>
+                    <ul className="mt-8 rounded-2xl border border-line bg-white px-5 shadow-card lg:px-7">
                         {faqs.map((f, i) => {
                             const on = open === i
                             return (
-                                <li key={f.q} className={cn(i > 0 && "border-t border-[#EEF0EA]")}>
-                                    <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : i)} className="flex w-full items-start gap-3 py-3.5 text-left text-[12px] font-medium transition-colors hover:text-[#5C6058] lg:py-4 lg:text-[15px]">
-                                        <span className="w-4 shrink-0 tabular-nums lg:w-6">{i + 1}.</span>
+                                <li key={f.q} className={cn(i > 0 && "border-t border-line-soft")}>
+                                    <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : i)} className="flex w-full items-start gap-3 py-3.5 text-left text-[12px] font-medium transition-colors hover:text-ink-muted lg:py-4 lg:text-[15px]">
                                         <span className="flex-1">{f.q}</span>
-                                        <span className="mt-0.5 text-[14px] leading-none text-[#8A8E84] transition-transform lg:text-[18px]" style={{ transform: on ? "rotate(45deg)" : "none" }}>+</span>
+                                        <span className="mt-0.5 text-[14px] leading-none text-ink-subtle transition-transform lg:text-[18px]" style={{ transform: on ? "rotate(45deg)" : "none" }}>+</span>
                                     </button>
                                     <AnimatePresence initial={false}>
                                         {on && (
                                             <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25 }} className="overflow-hidden">
-                                                <p className="pb-4 pl-7 pr-6 text-[11px] leading-relaxed text-[#6B6F66] lg:pl-9 lg:text-[13px]">{f.a}</p>
+                                                <p className="pb-5 pr-6 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">{f.a}</p>
                                             </motion.div>
                                         )}
                                     </AnimatePresence>

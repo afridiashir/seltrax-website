@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { AnimatePresence, motion } from "framer-motion"
 import {
@@ -27,7 +26,7 @@ import {
 import { cn } from "@/lib/utils"
 import { REGISTER_URL } from "@/lib/config"
 import { HomeNavbar } from "@/components/home/navbar"
-import { ACCENT, Container, Reveal, Serif, h2Class, shadow } from "@/components/home/ui"
+import { HeroBackdrop, ACCENT, Container, Reveal, Display, h2Class, shadow, SectionBadge } from "@/components/home/ui"
 
 const DEMO_URL = "https://calendar.app.google/gBGzD46JoktRZFa78"
 /* Billing: Rs 1,999/month billed monthly, or Rs 1,349/month billed yearly. */
@@ -61,33 +60,25 @@ export function PricingHero() {
 
     return (
         <section className="relative">
-            <Image src="/landing/bluish.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[center_40%]" />
-            <div className="absolute inset-x-0 top-0 h-[45%] bg-gradient-to-b from-white/70 to-transparent" />
-            <div
-                className="absolute inset-x-0 bottom-0 h-[55%]"
-                style={{
-                    background:
-                        "linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.12) 20%, rgba(255,255,255,0.38) 40%, rgba(255,255,255,0.68) 58%, rgba(255,255,255,0.9) 74%, #fff 88%, #fff 100%)",
-                }}
-            />
-            <div className="relative z-10">
+            <HeroBackdrop />
+            <div className="relative z-30">
                 <HomeNavbar />
                 <Container className="grid grid-cols-1 items-center gap-10 pb-12 pt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,420px)] md:gap-10 lg:pb-20 lg:pt-16">
                     <div className="text-center md:text-left">
-                        <motion.span {...float(0)} className="inline-flex items-center gap-1.5 rounded-full bg-[#171717] px-3 py-1 text-[11px] font-medium text-white lg:text-[12px]">
+                        <motion.span {...float(0)} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-[11px] font-medium text-ink-soft lg:text-[12px]">
                             <Wallet className="h-3 w-3" style={{ color: ACCENT }} />
                             Pricing
                         </motion.span>
-                        <motion.h1 {...float(0.05)} className="mt-4 text-[36px] font-semibold leading-[1.02] tracking-[-0.03em] sm:text-[50px] lg:text-[64px]">
-                            One Plan.
+                        <motion.h1 {...float(0.05)} className="mt-4 text-[36px] font-semibold leading-[1.08] tracking-[-0.01em] sm:text-[50px] lg:text-[64px]">
+                            One plan.
                             <br />
-                            <Serif>Everything Included.</Serif>
+                            <Display>Everything included.</Display>
                         </motion.h1>
-                        <motion.p {...float(0.1)} className="mx-auto mt-4 max-w-[460px] text-[12px] leading-relaxed text-[#3A3D37] md:mx-0 lg:text-[15px]">
+                        <motion.p {...float(0.1)} className="mx-auto mt-4 max-w-[460px] text-[14px] leading-relaxed text-ink-soft md:mx-0 lg:text-[15px]">
                             No tiers to compare, no apps to add, no charge per staff member. One price in rupees gets you the whole
                             platform — and it stays the same as your store grows.
                         </motion.p>
-                        <motion.ul {...float(0.15)} className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-1.5 text-[10.5px] text-[#5C6058] md:justify-start lg:text-[12.5px]">
+                        <motion.ul {...float(0.15)} className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-1.5 text-[10.5px] text-ink-muted md:justify-start lg:text-[12.5px]">
                             {["Priced in rupees", "No per-seat fees", "No paid apps", `Save ${SAVING_PCT}% yearly`].map((t) => (
                                 <li key={t} className="inline-flex items-center gap-1">
                                     <Check className="h-3.5 w-3.5" style={{ color: ACCENT }} /> {t}
@@ -99,10 +90,10 @@ export function PricingHero() {
                     <motion.div {...float(0.2)} className={`mx-auto w-full max-w-[420px] rounded-3xl bg-white p-6 lg:p-8 ${shadow}`}>
                         <div className="flex items-center justify-between">
                             <p className="text-[14px] font-semibold lg:text-[16px]">Seltrax</p>
-                            <div role="tablist" aria-label="Billing period" className="flex rounded-full bg-[#F3F4F0] p-0.5">
+                            <div role="tablist" aria-label="Billing period" className="flex rounded-lg bg-sunken p-0.5">
                                 {(["monthly", "yearly"] as const).map((p) => (
-                                    <button key={p} role="tab" aria-selected={billing === p} onClick={() => setBilling(p)} className={cn("relative inline-flex items-center gap-1 rounded-full px-3 py-1 text-[10.5px] font-medium lg:text-[11.5px]", billing === p ? "text-[#171717]" : "text-[#8A8E84]")}>
-                                        {billing === p && <motion.span layoutId="price-period" className="absolute inset-0 rounded-full bg-white shadow-sm" transition={{ duration: 0.2, ease }} />}
+                                    <button key={p} role="tab" aria-selected={billing === p} onClick={() => setBilling(p)} className={cn("relative inline-flex items-center gap-1 rounded-full px-3 py-1 text-[10.5px] font-medium lg:text-[11.5px]", billing === p ? "text-ink" : "text-ink-subtle")}>
+                                        {billing === p && <motion.span layoutId="price-period" className="absolute inset-0 rounded-lg bg-white shadow-sm" transition={{ duration: 0.2, ease }} />}
                                         <span className="relative">{p === "monthly" ? "Monthly" : "Yearly"}</span>
                                         {p === "yearly" && <span className="relative rounded-full px-1.5 py-px text-[8.5px] font-semibold text-white lg:text-[9.5px]" style={{ background: "#0F9D58" }}>-{SAVING_PCT}%</span>}
                                     </button>
@@ -111,16 +102,16 @@ export function PricingHero() {
                         </div>
 
                         <div className="mt-5 flex items-end gap-2">
-                            <span className="pb-2 text-[16px] font-medium text-[#5C6058] lg:text-[18px]">Rs</span>
+                            <span className="pb-2 text-[16px] font-medium text-ink-muted lg:text-[18px]">Rs</span>
                             <AnimatePresence mode="popLayout" initial={false}>
                                 <motion.span key={amount} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }} className="text-[56px] font-semibold leading-none tracking-[-0.04em] tabular-nums lg:text-[68px]">
                                     {amount.toLocaleString("en-PK")}
                                 </motion.span>
                             </AnimatePresence>
-                            <span className="pb-2 text-[13px] text-[#8A8E84] lg:text-[14px]">/ month</span>
+                            <span className="pb-2 text-[13px] text-ink-subtle lg:text-[14px]">/ month</span>
                         </div>
                         <AnimatePresence mode="wait" initial={false}>
-                            <motion.p key={billing} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="mt-1 text-[11px] text-[#8A8E84] lg:text-[12px]">
+                            <motion.p key={billing} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="mt-1 text-[11px] text-ink-subtle lg:text-[12px]">
                                 {billing === "yearly" ? (
                                     <>
                                         Billed {rs(YEARLY_TOTAL)} yearly · <span className="font-semibold text-[#0F7A44]">save {rs(YEARLY_SAVING)} a year</span>
@@ -133,14 +124,14 @@ export function PricingHero() {
                             </motion.p>
                         </AnimatePresence>
 
-                        <Link href={REGISTER_URL} className="mt-6 flex w-full items-center justify-center gap-1.5 rounded-full bg-[#171717] py-3 text-[13px] font-medium text-white transition-colors hover:bg-black lg:text-[14px]">
+                        <Link href={REGISTER_URL} className="mt-6 flex w-full items-center justify-center gap-1.5 rounded-lg bg-ink py-3 text-[14px] font-medium text-white transition-colors hover:bg-black shadow-button">
                             Start selling <ArrowUpRight className="h-4 w-4" />
                         </Link>
-                        <p className="mt-2 text-center text-[10.5px] text-[#8A8E84] lg:text-[11px]">No credit card needed to start</p>
+                        <p className="mt-2 text-center text-[10.5px] text-ink-subtle lg:text-[11px]">No credit card needed to start</p>
 
-                        <ul className="mt-6 space-y-2.5 border-t border-[#EEF0EA] pt-5">
+                        <ul className="mt-6 space-y-2.5 border-t border-line-soft pt-5">
                             {highlights.map((h) => (
-                                <li key={h} className="flex items-start gap-2.5 text-[12px] leading-snug text-[#3A3D37] lg:text-[13.5px]">
+                                <li key={h} className="flex items-start gap-2.5 text-[12px] leading-snug text-ink-soft lg:text-[13.5px]">
                                     <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full text-white" style={{ background: ACCENT }}>
                                         <Check className="h-2.5 w-2.5" />
                                     </span>
@@ -174,28 +165,26 @@ export function Included() {
         <Container>
             <section className="pb-6 pt-12 lg:pt-20">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">What your plan gets you</Serif>
-                        <span className="block font-semibold">Everything, on Day One</span>
-                    </h2>
-                    <p className="mx-auto mt-4 max-w-[560px] text-center text-[12px] leading-relaxed text-[#6B6F66] lg:text-[14px]">
+                    <SectionBadge>What your plan gets you</SectionBadge>
+                    <h2 className={h2Class}>Everything, on day one</h2>
+                    <p className="mx-auto mt-4 max-w-[560px] text-center text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">
                         There&apos;s no bigger plan to upgrade to. Every store gets every feature.
                     </p>
                 </Reveal>
                 <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-4">
                     {included.map((g, i) => (
                         <Reveal key={g.title} delay={i * 0.04}>
-                            <Link href={g.href} className="group flex h-full flex-col rounded-2xl border border-[#E4E6DF] bg-[#F6F7F3] p-5 transition-colors hover:bg-[#F1F3EE] lg:p-6">
+                            <Link href={g.href} className="group flex h-full flex-col rounded-2xl border border-line bg-white p-5 transition-colors hover:border-line-strong lg:p-6">
                                 <div className="flex items-center justify-between">
                                     <div className="flex items-center gap-2.5">
-                                        <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#171717] text-white"><g.icon className="h-4 w-4" /></span>
+                                        <span className="grid h-8 w-8 place-items-center rounded-lg bg-ink text-white"><g.icon className="h-4 w-4" /></span>
                                         <p className="text-[14px] font-semibold lg:text-[15px]">{g.title}</p>
                                     </div>
-                                    <ArrowUpRight className="h-4 w-4 text-[#B5B9B0] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#171717]" />
+                                    <ArrowUpRight className="h-4 w-4 text-ink-faint transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" />
                                 </div>
                                 <ul className="mt-4 space-y-1.5">
                                     {g.items.map((it) => (
-                                        <li key={it} className="flex items-start gap-2 text-[11px] leading-snug text-[#3A3D37] lg:text-[12.5px]">
+                                        <li key={it} className="flex items-start gap-2 text-[11px] leading-snug text-ink-soft lg:text-[12.5px]">
                                             <Check className="mt-0.5 h-3 w-3 shrink-0" style={{ color: ACCENT }} /> {it}
                                         </li>
                                     ))}
@@ -232,21 +221,19 @@ export function NeverPay() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">No surprises</Serif>
-                        <span className="block font-semibold">What You&apos;ll Never Pay Extra For</span>
-                    </h2>
+                    <SectionBadge>No surprises</SectionBadge>
+                    <h2 className={h2Class}>What you&apos;ll never pay extra for</h2>
                 </Reveal>
                 <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-4">
                     {never.map((n, i) => (
                         <Reveal key={n.title} delay={i * 0.04}>
-                            <div className="flex h-full items-start gap-3 rounded-2xl border border-[#E4E6DF] bg-white p-5">
-                                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#F3F4F0]">
+                            <div className="flex h-full items-start gap-3 rounded-2xl border border-line bg-white p-5">
+                                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-sunken">
                                     <CircleSlash className="h-4 w-4 text-[#B42318]" />
                                 </span>
                                 <div>
                                     <p className="text-[13px] font-semibold lg:text-[15px]">{n.title}</p>
-                                    <p className="mt-1 text-[11px] leading-relaxed text-[#6B6F66] lg:text-[13px]">{n.desc}</p>
+                                    <p className="mt-1 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">{n.desc}</p>
                                 </div>
                             </div>
                         </Reveal>
@@ -254,19 +241,19 @@ export function NeverPay() {
                 </div>
 
                 <Reveal className="mt-10 lg:mt-14">
-                    <div className="rounded-2xl border border-[#E4E6DF] bg-[#F6F7F3] p-5 lg:p-8">
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8A8E84]">To be clear</p>
+                    <div className="rounded-2xl border border-line bg-white p-5 lg:p-8">
+                        <p className="text-[13px] font-semibold text-ink-subtle">To be clear</p>
                         <p className="mt-1 text-[18px] font-semibold tracking-[-0.02em] lg:text-[22px]">Costs from other companies</p>
-                        <p className="mt-2 max-w-[640px] text-[12px] leading-relaxed text-[#6B6F66] lg:text-[14px]">
+                        <p className="mt-2 max-w-[640px] text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">
                             Seltrax covers the platform. A few things come from other providers you choose, and they bill you directly:
                         </p>
                         <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                             {notIncluded.map((n) => (
-                                <div key={n.title} className="flex items-start gap-3 rounded-xl bg-white p-4">
-                                    <n.icon className="mt-0.5 h-4 w-4 shrink-0 text-[#5C6058]" />
+                                <div key={n.title} className="flex items-start gap-3 rounded-xl border border-line-soft bg-surface p-4">
+                                    <n.icon className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted" />
                                     <div>
                                         <p className="text-[12.5px] font-semibold lg:text-[14px]">{n.title}</p>
-                                        <p className="mt-0.5 text-[11px] leading-relaxed text-[#6B6F66] lg:text-[12.5px]">{n.desc}</p>
+                                        <p className="mt-0.5 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">{n.desc}</p>
                                     </div>
                                 </div>
                             ))}
@@ -285,21 +272,21 @@ export function CompareTeaser() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <div className="grid grid-cols-1 items-center gap-6 rounded-2xl bg-[#171717] p-6 text-white md:grid-cols-[minmax(0,1fr)_auto] lg:p-10">
+                    <div className="grid grid-cols-1 items-center gap-6 rounded-2xl bg-ink p-6 text-white md:grid-cols-[minmax(0,1fr)_auto] lg:p-10">
                         <div>
-                            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/50">Paying for another platform?</p>
+                            <p className="text-[13px] font-semibold text-white/50">Paying for another platform?</p>
                             <p className="mt-2 text-[22px] font-semibold leading-tight tracking-[-0.02em] lg:text-[32px]">
                                 Add up your plan, apps and plugins
                             </p>
-                            <p className="mt-2 max-w-[520px] text-[12px] leading-relaxed text-white/70 lg:text-[14px]">
+                            <p className="mt-2 max-w-[520px] text-[14px] leading-relaxed text-white/70 lg:text-[15px]">
                                 Put in what you pay on Shopify or WooCommerce today and see what a year costs next to Seltrax, from {rs(YEARLY_PER_MONTH)} a month.
                             </p>
                         </div>
                         <div className="flex flex-wrap gap-2">
-                            <Link href="/compare#cost" className="inline-flex items-center gap-1 rounded-full bg-white px-4 py-2 text-[12px] font-medium text-[#171717] hover:bg-[#F3F4F0]">
+                            <Link href="/compare#cost" className="inline-flex items-center gap-1 rounded-lg bg-white px-4 py-2 text-[12px] font-medium text-ink hover:bg-sunken">
                                 Open the cost calculator <ArrowUpRight className="h-3.5 w-3.5" />
                             </Link>
-                            <Link href="/migrate" className="inline-flex items-center gap-1 rounded-full border border-white/30 px-4 py-2 text-[12px] font-medium text-white hover:bg-white/10">
+                            <Link href="/migrate" className="inline-flex items-center gap-1 rounded-lg border border-white/30 px-4 py-2 text-[12px] font-medium text-white hover:bg-white/10">
                                 How to switch
                             </Link>
                         </div>
@@ -328,24 +315,21 @@ export function PricingFAQ() {
         <Container>
             <section className="pb-16 pt-14 lg:pb-24 lg:pt-24">
                 <Reveal className="mx-auto max-w-[760px]">
-                    <h2 className={h2Class}>
-                        <Serif className="block">Questions</Serif>
-                        <span className="block font-semibold">About Pricing</span>
-                    </h2>
-                    <ul className="mt-8">
+                    <SectionBadge>FAQ</SectionBadge>
+                    <h2 className={h2Class}>Questions about pricing</h2>
+                    <ul className="mt-8 rounded-2xl border border-line bg-white px-5 shadow-card lg:px-7">
                         {faqs.map((f, i) => {
                             const on = open === i
                             return (
-                                <li key={f.q} className={cn(i > 0 && "border-t border-[#EEF0EA]")}>
-                                    <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : i)} className="flex w-full items-start gap-3 py-3.5 text-left text-[12px] font-medium transition-colors hover:text-[#5C6058] lg:py-4 lg:text-[15px]">
-                                        <span className="w-4 shrink-0 tabular-nums lg:w-6">{i + 1}.</span>
+                                <li key={f.q} className={cn(i > 0 && "border-t border-line-soft")}>
+                                    <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : i)} className="flex w-full items-start gap-3 py-3.5 text-left text-[12px] font-medium transition-colors hover:text-ink-muted lg:py-4 lg:text-[15px]">
                                         <span className="flex-1">{f.q}</span>
-                                        <span className="mt-0.5 text-[14px] leading-none text-[#8A8E84] transition-transform lg:text-[18px]" style={{ transform: on ? "rotate(45deg)" : "none" }}>+</span>
+                                        <span className="mt-0.5 text-[14px] leading-none text-ink-subtle transition-transform lg:text-[18px]" style={{ transform: on ? "rotate(45deg)" : "none" }}>+</span>
                                     </button>
                                     <AnimatePresence initial={false}>
                                         {on && (
                                             <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25 }} className="overflow-hidden">
-                                                <p className="pb-4 pl-7 pr-6 text-[11px] leading-relaxed text-[#6B6F66] lg:pl-9 lg:text-[13px]">{f.a}</p>
+                                                <p className="pb-5 pr-6 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">{f.a}</p>
                                             </motion.div>
                                         )}
                                     </AnimatePresence>
@@ -354,10 +338,10 @@ export function PricingFAQ() {
                         })}
                     </ul>
                     <div className="mt-8 flex flex-wrap justify-center gap-2">
-                        <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-full bg-[#171717] px-4 py-2 text-[12px] font-medium text-white transition-colors hover:bg-black">
+                        <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-lg bg-ink px-4 py-2 text-[14px] font-medium text-white transition-colors hover:bg-black shadow-button">
                             Start selling <ArrowUpRight className="h-3.5 w-3.5" />
                         </Link>
-                        <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full border border-[#D9DCD3] px-4 py-2 text-[12px] font-medium transition-colors hover:bg-[#F3F4F0]">
+                        <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-line-strong px-4 py-2 text-[14px] font-medium transition-colors hover:bg-sunken bg-white">
                             Questions? Book a demo <ArrowUpRight className="h-3.5 w-3.5" />
                         </a>
                     </div>

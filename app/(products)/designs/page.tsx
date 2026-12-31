@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default async function DesignsPage() {
   const { templates, categories, failed } = await getTemplates();
   return (
-    <main className="min-h-screen bg-white text-[#171717]">
+    <main className="min-h-screen bg-canvas text-ink">
       <DesignsBrowser templates={templates} apiCategories={categories} failed={failed} />
       <CTAFooter />
     </main>

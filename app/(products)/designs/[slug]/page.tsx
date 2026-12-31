@@ -35,7 +35,7 @@ export default async function DesignPage({ params }: Props) {
     ...others.filter((t) => t.category !== design.category),
   ].slice(0, 4);
   return (
-    <main className="min-h-screen bg-white text-[#171717]">
+    <main className="min-h-screen bg-canvas text-ink">
       <DesignDetail design={design} related={related} />
       <CTAFooter />
     </main>

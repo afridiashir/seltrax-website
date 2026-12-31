@@ -26,7 +26,7 @@ import {
 import { cn } from "@/lib/utils"
 import { REGISTER_URL } from "@/lib/config"
 import { HomeNavbar } from "@/components/home/navbar"
-import { ACCENT, Container, Reveal, Serif, h2Class, shadow } from "@/components/home/ui"
+import { HeroBackdrop, ACCENT, Container, Reveal, Display, h2Class, shadow, SectionBadge } from "@/components/home/ui"
 
 const DEMO_URL = "https://calendar.app.google/gBGzD46JoktRZFa78"
 const ease = [0.22, 1, 0.36, 1] as const
@@ -43,37 +43,29 @@ const rsk = (n: number) =>
 export function AnalyticsHero() {
     return (
         <section className="relative">
-            <Image src="/landing/bluish.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[center_40%]" />
-            <div className="absolute inset-x-0 top-0 h-[45%] bg-gradient-to-b from-white/70 to-transparent" />
-            <div
-                className="absolute inset-x-0 bottom-0 h-[55%]"
-                style={{
-                    background:
-                        "linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.12) 20%, rgba(255,255,255,0.38) 40%, rgba(255,255,255,0.68) 58%, rgba(255,255,255,0.9) 74%, #fff 88%, #fff 100%)",
-                }}
-            />
-            <div className="relative z-10">
+            <HeroBackdrop />
+            <div className="relative z-30">
                 <HomeNavbar />
                 <Container className="pb-10 pt-10 text-center lg:pb-14 lg:pt-16">
-                    <motion.span {...float(0)} className="inline-flex items-center gap-1.5 rounded-full bg-[#171717] px-3 py-1 text-[11px] font-medium text-white lg:text-[12px]">
+                    <motion.span {...float(0)} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-[11px] font-medium text-ink-soft lg:text-[12px]">
                         <BarChart3 className="h-3 w-3" style={{ color: ACCENT }} />
                         Analytics
                     </motion.span>
-                    <motion.h1 {...float(0.05)} className="mx-auto mt-4 max-w-[860px] text-[36px] font-semibold leading-[1.02] tracking-[-0.03em] sm:text-[50px] lg:text-[64px]">
-                        Know Your Numbers,
+                    <motion.h1 {...float(0.05)} className="mx-auto mt-4 max-w-[860px] text-[36px] font-semibold leading-[1.08] tracking-[-0.01em] sm:text-[50px] lg:text-[64px]">
+                        Know your numbers,
                         <br />
-                        <Serif>Not Just Your Orders</Serif>
+                        <Display>not just your orders</Display>
                     </motion.h1>
-                    <motion.p {...float(0.1)} className="mx-auto mt-4 max-w-[600px] text-[12px] leading-relaxed text-[#3A3D37] lg:text-[15px]">
+                    <motion.p {...float(0.1)} className="mx-auto mt-4 max-w-[600px] text-[14px] leading-relaxed text-ink-soft lg:text-[15px]">
                         Sales, sessions, conversion and average order — and the numbers generic analytics never show a COD store:
                         how many orders were actually delivered, which cities refuse parcels, and how much cash is still with the
                         courier. Built in, on every plan, on your phone too.
                     </motion.p>
                     <motion.div {...float(0.15)} className="mt-6 flex flex-wrap items-center justify-center gap-2">
-                        <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-full bg-[#171717] px-5 py-2.5 text-[12px] font-medium text-white transition-colors hover:bg-black lg:text-[14px]">
-                            Start Free Trial <ArrowUpRight className="h-3.5 w-3.5" />
+                        <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-lg bg-ink px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-black shadow-button">
+                            Start free trial <ArrowUpRight className="h-3.5 w-3.5" />
                         </Link>
-                        <a href="#dashboard" className="inline-flex items-center gap-1 rounded-full bg-white/70 px-4 py-2.5 text-[12px] font-medium backdrop-blur transition-colors hover:bg-white lg:px-5 lg:text-[14px]">
+                        <a href="#dashboard" className="inline-flex items-center gap-1 rounded-lg border border-line-strong bg-white px-4 py-2.5 text-[14px] font-medium transition-colors hover:bg-surface lg:px-5">
                             Explore the dashboard
                         </a>
                     </motion.div>
@@ -202,17 +194,17 @@ export function Dashboard() {
         <Container>
             <section id="dashboard" className="scroll-mt-6 pb-6 pt-8 lg:pt-12">
                 <Reveal>
-                    <div className={`rounded-2xl border border-[#E4E6DF] bg-[#F6F7F3] p-3 lg:p-5 ${shadow}`}>
+                    <div className={`rounded-2xl border border-line bg-surface p-3 lg:p-5 ${shadow}`}>
                         {/* Header */}
                         <div className="flex flex-wrap items-center justify-between gap-3 px-1">
                             <div>
-                                <p className="text-[10px] text-[#8A8E84] lg:text-[11px]">Apna Store</p>
+                                <p className="text-[10px] text-ink-subtle lg:text-[11px]">Apna Store</p>
                                 <p className="text-[16px] font-semibold tracking-tight lg:text-[20px]">Overview</p>
                             </div>
                             <div role="tablist" className="flex flex-wrap gap-1">
                                 {ranges.map((r) => (
-                                    <button key={r} role="tab" aria-selected={range === r} onClick={() => { setRange(r); setHover(null) }} className={cn("relative rounded-full px-3 py-1.5 text-[11px] font-medium lg:px-4 lg:text-[12px]", range === r ? "text-white" : "bg-white text-[#3A3D37] ring-1 ring-[#E4E6DF] hover:bg-[#F3F4F0]")}>
-                                        {range === r && <motion.span layoutId="range-pill-an" className="absolute inset-0 rounded-full" style={{ background: ACCENT }} transition={{ duration: 0.2, ease }} />}
+                                    <button key={r} role="tab" aria-selected={range === r} onClick={() => { setRange(r); setHover(null) }} className={cn("relative rounded-lg px-3 py-1.5 text-[11px] font-medium lg:px-4 lg:text-[12px]", range === r ? "text-white" : "bg-white text-ink-soft ring-1 ring-line hover:bg-sunken")}>
+                                        {range === r && <motion.span layoutId="range-pill-an" className="absolute inset-0 rounded-lg" style={{ background: ACCENT }} transition={{ duration: 0.2, ease }} />}
                                         <span className="relative">{r}</span>
                                     </button>
                                 ))}
@@ -224,8 +216,8 @@ export function Dashboard() {
                             {data.kpis.map((k) => {
                                 const up = k.delta >= 0
                                 return (
-                                    <div key={k.label} className="rounded-xl bg-white p-3 ring-1 ring-[#EEF0EA] lg:p-4">
-                                        <p className="text-[10px] text-[#8A8E84] lg:text-[12px]">{k.label}</p>
+                                    <div key={k.label} className="rounded-xl bg-white p-3 ring-1 ring-line-soft lg:p-4">
+                                        <p className="text-[10px] text-ink-subtle lg:text-[12px]">{k.label}</p>
                                         <AnimatePresence mode="popLayout" initial={false}>
                                             <motion.p key={`${range}-${k.value}`} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }} className="mt-0.5 text-[20px] font-semibold tabular-nums tracking-[-0.02em] lg:text-[26px]">
                                                 {k.value}
@@ -233,7 +225,7 @@ export function Dashboard() {
                                         </AnimatePresence>
                                         <p className={cn("mt-0.5 inline-flex items-center gap-0.5 text-[10px] font-medium lg:text-[11px]", up ? "text-[#0F9D58]" : "text-[#B42318]")}>
                                             {up ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownRight className="h-3 w-3" />}
-                                            {up ? "+" : ""}{k.delta.toFixed(1)}% <span className="font-normal text-[#8A8E84]">vs prev</span>
+                                            {up ? "+" : ""}{k.delta.toFixed(1)}% <span className="font-normal text-ink-subtle">vs prev</span>
                                         </p>
                                     </div>
                                 )
@@ -242,11 +234,11 @@ export function Dashboard() {
 
                         <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
                             {/* Sales chart */}
-                            <div className="relative rounded-xl bg-white p-3 ring-1 ring-[#EEF0EA] lg:p-4">
+                            <div className="relative rounded-xl bg-white p-3 ring-1 ring-line-soft lg:p-4">
                                 <div className="flex items-baseline justify-between">
                                     <p className="text-[12px] font-semibold lg:text-[14px]">Total sales</p>
-                                    <p className="text-[10px] text-[#8A8E84] lg:text-[11px]">
-                                        {data.labels[h]} · <span className="font-semibold tabular-nums text-[#171717]">{rsk(data.series[h])}</span>
+                                    <p className="text-[10px] text-ink-subtle lg:text-[11px]">
+                                        {data.labels[h]} · <span className="font-semibold tabular-nums text-ink">{rsk(data.series[h])}</span>
                                     </p>
                                 </div>
                                 <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 h-[170px] w-full cursor-crosshair touch-none lg:h-[210px]" onPointerMove={onMove} onPointerLeave={() => setHover(null)}>
@@ -257,7 +249,7 @@ export function Dashboard() {
                                         </linearGradient>
                                     </defs>
                                     {[0.25, 0.5, 0.75].map((f) => (
-                                        <line key={f} x1={PAD.l} x2={W - PAD.r} y1={PAD.t + (H - PAD.t - PAD.b) * f} y2={PAD.t + (H - PAD.t - PAD.b) * f} stroke="#EEF0EA" />
+                                        <line key={f} x1={PAD.l} x2={W - PAD.r} y1={PAD.t + (H - PAD.t - PAD.b) * f} y2={PAD.t + (H - PAD.t - PAD.b) * f} stroke="#EDEDED" />
                                     ))}
                                     <AnimatePresence mode="wait" initial={false}>
                                         <motion.g key={range}>
@@ -265,11 +257,11 @@ export function Dashboard() {
                                             <motion.path d={line} fill="none" stroke={ACCENT} strokeWidth="2.2" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} exit={{ opacity: 0 }} transition={{ pathLength: { duration: 0.9, ease }, opacity: { duration: 0.15 } }} />
                                         </motion.g>
                                     </AnimatePresence>
-                                    <line x1={pts[h].x} x2={pts[h].x} y1={PAD.t} y2={H - PAD.b} stroke="#171717" strokeDasharray="3 3" opacity={hover === null ? 0 : 0.3} />
+                                    <line x1={pts[h].x} x2={pts[h].x} y1={PAD.t} y2={H - PAD.b} stroke="#242424" strokeDasharray="3 3" opacity={hover === null ? 0 : 0.3} />
                                     <circle cx={pts[h].x} cy={pts[h].y} r="4" fill="#fff" stroke={ACCENT} strokeWidth="2" />
                                     {data.labels.map((l, i) =>
                                         i % everyLabel === 0 || i === data.labels.length - 1 ? (
-                                            <text key={i} x={pts[i].x} y={H - 6} fontSize="9" textAnchor={i === 0 ? "start" : i === data.labels.length - 1 ? "end" : "middle"} fill={i === h ? "#171717" : "#8A8E84"} fontWeight={i === h ? 600 : 400}>
+                                            <text key={i} x={pts[i].x} y={H - 6} fontSize="9" textAnchor={i === 0 ? "start" : i === data.labels.length - 1 ? "end" : "middle"} fill={i === h ? "#242424" : "#707070"} fontWeight={i === h ? 600 : 400}>
                                                 {l}
                                             </text>
                                         ) : null,
@@ -278,7 +270,7 @@ export function Dashboard() {
                             </div>
 
                             {/* Funnel */}
-                            <div className="rounded-xl bg-white p-3 ring-1 ring-[#EEF0EA] lg:p-4">
+                            <div className="rounded-xl bg-white p-3 ring-1 ring-line-soft lg:p-4">
                                 <p className="text-[12px] font-semibold lg:text-[14px]">Conversion funnel</p>
                                 <ul className="mt-3 space-y-2.5">
                                     {data.funnel.map((f, i) => {
@@ -290,50 +282,50 @@ export function Dashboard() {
                                                     <span className={cn(f.label === "Delivered" && "font-semibold")}>{f.label}</span>
                                                     <span className="tabular-nums">
                                                         <span className="font-semibold">{f.value.toLocaleString()}</span>
-                                                        {step !== null && <span className="ml-1.5 text-[#8A8E84]">{step.toFixed(0)}%</span>}
+                                                        {step !== null && <span className="ml-1.5 text-ink-subtle">{step.toFixed(0)}%</span>}
                                                     </span>
                                                 </div>
-                                                <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[#EEF0EA]">
+                                                <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-line-soft">
                                                     <motion.div className="h-full rounded-full" initial={false} animate={{ width: `${Math.max(pct, 1.5)}%` }} transition={{ duration: 0.6, ease }} style={{ background: f.label === "Delivered" ? "#0F9D58" : ACCENT }} />
                                                 </div>
                                             </li>
                                         )
                                     })}
                                 </ul>
-                                <p className="mt-3 text-[9.5px] leading-relaxed text-[#8A8E84] lg:text-[10.5px]">The funnel doesn&apos;t stop at &ldquo;placed order&rdquo; — for COD, the sale only counts once it&apos;s delivered.</p>
+                                <p className="mt-3 text-[14px] leading-relaxed text-ink-subtle lg:text-[15px]">The funnel doesn&apos;t stop at &ldquo;placed order&rdquo; — for COD, the sale only counts once it&apos;s delivered.</p>
                             </div>
                         </div>
 
                         {/* Breakdowns */}
-                        <div className="mt-3 rounded-xl bg-white p-3 ring-1 ring-[#EEF0EA] lg:p-4">
+                        <div className="mt-3 rounded-xl bg-white p-3 ring-1 ring-line-soft lg:p-4">
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                                <div role="tablist" className="flex rounded-full bg-[#F3F4F0] p-0.5">
+                                <div role="tablist" className="flex rounded-lg bg-sunken p-0.5">
                                     {([["cities", "By city"], ["couriers", "By courier"], ["products", "Top products"]] as const).map(([v, l]) => (
-                                        <button key={v} role="tab" aria-selected={tab === v} onClick={() => setTab(v)} className={cn("rounded-full px-3 py-1 text-[10px] font-medium lg:text-[12px]", tab === v ? "bg-white text-[#171717] shadow-sm" : "text-[#8A8E84] hover:text-[#171717]")}>
+                                        <button key={v} role="tab" aria-selected={tab === v} onClick={() => setTab(v)} className={cn("rounded-full px-3 py-1 text-[10px] font-medium lg:text-[12px]", tab === v ? "bg-white text-ink shadow-sm" : "text-ink-subtle hover:text-ink")}>
                                             {l}
                                         </button>
                                     ))}
                                 </div>
-                                <p className="text-[10px] text-[#8A8E84] lg:text-[11px]">{data.orders.toLocaleString()} orders · {range}</p>
+                                <p className="text-[10px] text-ink-subtle lg:text-[11px]">{data.orders.toLocaleString()} orders · {range}</p>
                             </div>
                             <AnimatePresence mode="wait" initial={false}>
                                 <motion.div key={`${tab}-${range}`} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.2, ease }} className="mt-3 overflow-x-auto">
                                     {tab === "cities" && (
                                         <table className="w-full min-w-[460px] text-[10.5px] lg:text-[12px]">
-                                            <thead><tr className="text-left text-[#8A8E84]"><th className="pb-2 font-medium">City</th><th className="pb-2 font-medium">Orders</th><th className="pb-2 font-medium">Sales</th><th className="pb-2 font-medium">Delivered</th><th className="w-[30%] pb-2 font-medium">Return rate</th></tr></thead>
+                                            <thead><tr className="text-left text-ink-subtle"><th className="pb-2 font-medium">City</th><th className="pb-2 font-medium">Orders</th><th className="pb-2 font-medium">Sales</th><th className="pb-2 font-medium">Delivered</th><th className="w-[30%] pb-2 font-medium">Return rate</th></tr></thead>
                                             <tbody>
                                                 {cities.map((c) => {
                                                     const o = Math.round(data.orders * c.share)
                                                     const rto = 1 - c.delivered
                                                     return (
-                                                        <tr key={c.city} className="border-t border-[#EEF0EA]">
+                                                        <tr key={c.city} className="border-t border-line-soft">
                                                             <td className="py-2 font-medium">{c.city}</td>
                                                             <td className="py-2 tabular-nums">{o.toLocaleString()}</td>
                                                             <td className="py-2 tabular-nums">{rsk(o * 1400)}</td>
                                                             <td className="py-2 tabular-nums">{(c.delivered * 100).toFixed(0)}%</td>
                                                             <td className="py-2">
                                                                 <div className="flex items-center gap-2">
-                                                                    <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#EEF0EA]"><div className="h-full rounded-full" style={{ width: `${rto * 300}%`, maxWidth: "100%", background: rto > 0.2 ? "#B42318" : rto > 0.15 ? "#B25E09" : "#0F9D58" }} /></div>
+                                                                    <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-line-soft"><div className="h-full rounded-full" style={{ width: `${rto * 300}%`, maxWidth: "100%", background: rto > 0.2 ? "#B42318" : rto > 0.15 ? "#B25E09" : "#0F9D58" }} /></div>
                                                                     <span className={cn("w-8 text-right tabular-nums", rto > 0.2 && "font-semibold text-[#B42318]")}>{(rto * 100).toFixed(0)}%</span>
                                                                 </div>
                                                             </td>
@@ -345,12 +337,12 @@ export function Dashboard() {
                                     )}
                                     {tab === "couriers" && (
                                         <table className="w-full min-w-[460px] text-[10.5px] lg:text-[12px]">
-                                            <thead><tr className="text-left text-[#8A8E84]"><th className="pb-2 font-medium">Courier</th><th className="pb-2 font-medium">Parcels</th><th className="pb-2 font-medium">Delivered</th><th className="pb-2 font-medium">Avg. days to deliver</th><th className="pb-2 font-medium">Cash with courier</th></tr></thead>
+                                            <thead><tr className="text-left text-ink-subtle"><th className="pb-2 font-medium">Courier</th><th className="pb-2 font-medium">Parcels</th><th className="pb-2 font-medium">Delivered</th><th className="pb-2 font-medium">Avg. days to deliver</th><th className="pb-2 font-medium">Cash with courier</th></tr></thead>
                                             <tbody>
                                                 {courierPerf.map((c) => {
                                                     const p = Math.round(data.orders * c.share)
                                                     return (
-                                                        <tr key={c.name} className="border-t border-[#EEF0EA]">
+                                                        <tr key={c.name} className="border-t border-line-soft">
                                                             <td className="py-2 font-medium">{c.name}</td>
                                                             <td className="py-2 tabular-nums">{p.toLocaleString()}</td>
                                                             <td className="py-2 tabular-nums">{(c.delivered * 100).toFixed(0)}%</td>
@@ -368,9 +360,9 @@ export function Dashboard() {
                                                 const units = Math.max(1, Math.round(data.orders * p.units))
                                                 return (
                                                     <li key={p.name} className="flex items-center gap-3 text-[10.5px] lg:text-[12px]">
-                                                        <span className="w-4 text-[#8A8E84] tabular-nums">{i + 1}</span>
+                                                        <span className="w-4 text-ink-subtle tabular-nums">{i + 1}</span>
                                                         <span className="w-[42%] truncate font-medium">{p.name}</span>
-                                                        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#EEF0EA]"><motion.div className="h-full rounded-full" initial={{ width: 0 }} animate={{ width: `${(p.units / topProducts[0].units) * 100}%` }} transition={{ duration: 0.6, ease }} style={{ background: ACCENT }} /></div>
+                                                        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-line-soft"><motion.div className="h-full rounded-full" initial={{ width: 0 }} animate={{ width: `${(p.units / topProducts[0].units) * 100}%` }} transition={{ duration: 0.6, ease }} style={{ background: ACCENT }} /></div>
                                                         <span className="w-16 text-right tabular-nums">{units} units</span>
                                                     </li>
                                                 )
@@ -381,7 +373,7 @@ export function Dashboard() {
                             </AnimatePresence>
                         </div>
                     </div>
-                    <p className="mt-3 text-center text-[10px] text-[#8A8E84] lg:text-[11px]">Sample data. Switch the range, hover the chart, and flip between city, courier and product breakdowns.</p>
+                    <p className="mt-3 text-center text-[10px] text-ink-subtle lg:text-[11px]">Sample data. Switch the range, hover the chart, and flip between city, courier and product breakdowns.</p>
                 </Reveal>
             </section>
         </Container>
@@ -404,11 +396,9 @@ export function CODMetrics() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">The numbers generic analytics miss</Serif>
-                        <span className="block font-semibold">Metrics Built for Cash on Delivery</span>
-                    </h2>
-                    <p className="mx-auto mt-4 max-w-[620px] text-center text-[12px] leading-relaxed text-[#6B6F66] lg:text-[14px]">
+                    <SectionBadge>The numbers generic analytics miss</SectionBadge>
+                    <h2 className={h2Class}>Metrics built for Cash on Delivery</h2>
+                    <p className="mx-auto mt-4 max-w-[620px] text-center text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">
                         Google Analytics sees a thank-you page and calls it a sale. For a COD store, that&apos;s where the risk starts.
                         Seltrax follows every order to the door and the cash to your account.
                     </p>
@@ -416,10 +406,10 @@ export function CODMetrics() {
                 <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-4">
                     {codMetrics.map((m, i) => (
                         <Reveal key={m.n} delay={i * 0.05}>
-                            <div className="h-full rounded-2xl border border-[#E4E6DF] bg-[#F6F7F3] p-5 lg:p-6">
-                                <span className="grid h-9 w-9 place-items-center rounded-lg bg-[#171717] text-white"><m.icon className="h-4 w-4" /></span>
+                            <div className="h-full rounded-2xl border border-line bg-white p-5 lg:p-6">
+                                <span className="grid h-9 w-9 place-items-center rounded-lg bg-ink text-white"><m.icon className="h-4 w-4" /></span>
                                 <p className="mt-4 text-[13px] font-semibold lg:text-[15px]">{m.n}</p>
-                                <p className="mt-1 text-[10.5px] leading-relaxed text-[#6B6F66] lg:text-[13px]">{m.d}</p>
+                                <p className="mt-1 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">{m.d}</p>
                             </div>
                         </Reveal>
                     ))}
@@ -507,25 +497,23 @@ export function Reports() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">In depth</Serif>
-                        <span className="block font-semibold">Every Report, Included</span>
-                    </h2>
+                    <SectionBadge>In depth</SectionBadge>
+                    <h2 className={h2Class}>Every report, included</h2>
                 </Reveal>
                 <div className="mt-10 space-y-6 lg:mt-14 lg:space-y-8">
                     {reports.map((d, i) => (
                         <Reveal key={d.title} delay={0.04}>
-                            <article className={cn("grid grid-cols-1 gap-6 rounded-2xl border border-[#E4E6DF] bg-[#F6F7F3] p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-10 lg:p-8", i % 2 === 1 && "md:[&>*:first-child]:order-2")}>
+                            <article className={cn("grid grid-cols-1 gap-6 rounded-2xl border border-line bg-white p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-10 lg:p-8", i % 2 === 1 && "md:[&>*:first-child]:order-2")}>
                                 <div>
-                                    <span className="grid h-9 w-9 place-items-center rounded-lg bg-[#171717] text-white"><d.icon className="h-4 w-4" /></span>
-                                    <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8A8E84]">{d.kicker}</p>
+                                    <span className="grid h-9 w-9 place-items-center rounded-lg bg-ink text-white"><d.icon className="h-4 w-4" /></span>
+                                    <p className="mt-4 text-[13px] font-semibold text-ink-subtle">{d.kicker}</p>
                                     <h3 className="mt-1 text-[20px] font-semibold leading-tight tracking-[-0.02em] lg:text-[26px]">{d.title}</h3>
-                                    <p className="mt-3 text-[11px] leading-relaxed text-[#6B6F66] lg:text-[13.5px]">{d.intro}</p>
+                                    <p className="mt-3 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">{d.intro}</p>
                                 </div>
                                 <dl className="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
                                     {d.specs.map((s) => (
-                                        <div key={s.k} className="flex items-baseline justify-between gap-3 border-b border-[#E4E6DF] py-2.5 text-[11px] lg:text-[12.5px]">
-                                            <dt className="shrink-0 text-[#8A8E84]">{s.k}</dt>
+                                        <div key={s.k} className="flex items-baseline justify-between gap-3 border-b border-line py-2.5 text-[11px] lg:text-[12.5px]">
+                                            <dt className="shrink-0 text-ink-subtle">{s.k}</dt>
                                             <dd className="text-right font-medium">{s.v}</dd>
                                         </div>
                                     ))}
@@ -546,22 +534,22 @@ export function OnYourPhone() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <div className="grid grid-cols-1 items-center gap-8 overflow-hidden rounded-2xl bg-[#171717] p-6 text-white md:grid-cols-[minmax(0,1fr)_auto] lg:p-12">
+                    <div className="grid grid-cols-1 items-center gap-8 overflow-hidden rounded-2xl bg-ink p-6 text-white md:grid-cols-[minmax(0,1fr)_auto] lg:p-12">
                         <div>
-                            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/50">Seltrax for Android</p>
+                            <p className="text-[13px] font-semibold text-white/50">Seltrax for Android</p>
                             <p className="mt-2 text-[24px] font-semibold leading-tight tracking-[-0.02em] lg:text-[36px]">
-                                The same numbers, <Serif>in your pocket</Serif>
+                                The same numbers, <Display>in your pocket</Display>
                             </p>
-                            <p className="mt-3 max-w-[460px] text-[11px] leading-relaxed text-white/70 lg:text-[14px]">
+                            <p className="mt-3 max-w-[460px] text-[14px] leading-relaxed text-white/70 lg:text-[15px]">
                                 Total sales, sessions, conversion, average order and the funnel — for today, 7, 30 or 90 days — on the mobile app, exactly as they are on the dashboard.
                             </p>
                             <div className="mt-6 flex flex-wrap gap-2">
-                                <Link href="/mobile-app" className="inline-flex items-center gap-1 rounded-full bg-white px-4 py-2 text-[12px] font-medium text-[#171717] transition-colors hover:bg-[#F3F4F0]">
+                                <Link href="/mobile-app" className="inline-flex items-center gap-1 rounded-lg bg-white px-4 py-2 text-[12px] font-medium text-ink transition-colors hover:bg-sunken">
                                     <Smartphone className="h-3.5 w-3.5" /> About the app
                                 </Link>
                             </div>
                         </div>
-                        <div className="mx-auto w-[190px] overflow-hidden rounded-[28px] border-[6px] border-[#3A3D37] bg-[#F5F6F8] lg:w-[220px]">
+                        <div className="mx-auto w-[190px] overflow-hidden rounded-[28px] border-[6px] border-ink-soft bg-surface lg:w-[220px]">
                             <div className="relative aspect-[9/17.5] w-full">
                                 <Image src="/mobile-screenshot.jpeg" alt="Seltrax analytics on the Android app" fill sizes="220px" className="object-cover object-top" />
                             </div>
@@ -595,18 +583,16 @@ export function AnalyticsSpec() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">Spec sheet</Serif>
-                        <span className="block font-semibold">Analytics, Itemised</span>
-                    </h2>
+                    <SectionBadge>Spec sheet</SectionBadge>
+                    <h2 className={h2Class}>Analytics, itemised</h2>
                 </Reveal>
                 <Reveal className="mt-8 lg:mt-12">
-                    <div className="overflow-hidden rounded-2xl border border-[#E4E6DF]">
+                    <div className="overflow-hidden rounded-2xl border border-line bg-white">
                         <table className="w-full border-collapse text-[11px] lg:text-[13px]">
                             <tbody>
                                 {sheet.map(([k, v], i) => (
-                                    <tr key={k} className={i % 2 === 0 ? "bg-white" : "bg-[#F6F7F3]"}>
-                                        <th scope="row" className="w-2/5 px-4 py-3 text-left font-medium text-[#5C6058] lg:px-6">{k}</th>
+                                    <tr key={k} className={i % 2 === 0 ? "bg-white" : "bg-surface"}>
+                                        <th scope="row" className="w-2/5 px-4 py-3 text-left font-medium text-ink-muted lg:px-6">{k}</th>
                                         <td className="px-4 py-3 font-medium lg:px-6">{v}</td>
                                     </tr>
                                 ))}
@@ -632,8 +618,8 @@ const rows: { row: string; s: Cell; sh: Cell; w: Cell }[] = [
 ]
 function CellIcon({ v }: { v: Cell }) {
     if (v === "yes") return <span className="inline-grid h-6 w-6 place-items-center rounded-full text-white" style={{ background: ACCENT }}><Check className="h-3.5 w-3.5" /></span>
-    if (v === "partial") return <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-[#E6E8E2] text-[#5C6058]"><Minus className="h-3.5 w-3.5" /></span>
-    return <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-[#F3F4F0] text-[#8A8E84]"><X className="h-3.5 w-3.5" /></span>
+    if (v === "partial") return <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-line text-ink-muted"><Minus className="h-3.5 w-3.5" /></span>
+    return <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-sunken text-ink-subtle"><X className="h-3.5 w-3.5" /></span>
 }
 
 export function AnalyticsComparison() {
@@ -641,29 +627,27 @@ export function AnalyticsComparison() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">Side by side</Serif>
-                        <span className="block font-semibold">Analytics on Seltrax vs Elsewhere</span>
-                    </h2>
+                    <SectionBadge>Side by side</SectionBadge>
+                    <h2 className={h2Class}>Analytics on Seltrax vs elsewhere</h2>
                 </Reveal>
                 <Reveal className="mt-8 lg:mt-12">
-                    <div className="overflow-x-auto rounded-2xl border border-[#E4E6DF]">
-                        <table className="w-full min-w-[560px] border-collapse text-[11px] lg:text-[13px]">
+                    <div className="overflow-x-auto rounded-2xl border border-line bg-white">
+                        <table className="w-full sm:min-w-[560px] border-collapse text-[11px] lg:text-[13px]">
                             <thead>
-                                <tr className="border-b border-[#E4E6DF] bg-[#F6F7F3]">
-                                    <th className="px-4 py-3 text-left font-medium text-[#8A8E84] lg:px-6">Analytics</th>
-                                    <th className="px-4 py-3 text-center font-semibold lg:px-6">Seltrax</th>
-                                    <th className="px-4 py-3 text-center font-medium text-[#8A8E84] lg:px-6">Shopify</th>
-                                    <th className="px-4 py-3 text-center font-medium text-[#8A8E84] lg:px-6">WooCommerce</th>
+                                <tr className="border-b border-line bg-surface">
+                                    <th className="py-3 pl-4 pr-1.5 text-left font-medium text-ink-subtle sm:px-4 lg:px-6">Analytics</th>
+                                    <th className="px-1.5 py-3 text-center font-semibold sm:px-4 lg:px-6">Seltrax</th>
+                                    <th className="px-1.5 py-3 text-center font-medium text-ink-subtle sm:px-4 lg:px-6">Shopify</th>
+                                    <th className="px-1.5 py-3 text-center font-medium text-ink-subtle sm:px-4 lg:px-6">WooCommerce</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {rows.map((r) => (
-                                    <tr key={r.row} className="border-b border-[#EEF0EA] last:border-b-0">
-                                        <td className="px-4 py-3 lg:px-6">{r.row}</td>
-                                        <td className="px-4 py-3 text-center lg:px-6"><CellIcon v={r.s} /></td>
-                                        <td className="px-4 py-3 text-center lg:px-6"><CellIcon v={r.sh} /></td>
-                                        <td className="px-4 py-3 text-center lg:px-6"><CellIcon v={r.w} /></td>
+                                    <tr key={r.row} className="border-b border-line-soft last:border-b-0">
+                                        <td className="py-3 pl-4 pr-1.5 sm:px-4 lg:px-6">{r.row}</td>
+                                        <td className="px-1.5 py-3 text-center sm:px-4 lg:px-6"><CellIcon v={r.s} /></td>
+                                        <td className="px-1.5 py-3 text-center sm:px-4 lg:px-6"><CellIcon v={r.sh} /></td>
+                                        <td className="px-1.5 py-3 text-center sm:px-4 lg:px-6"><CellIcon v={r.w} /></td>
                                     </tr>
                                 ))}
                             </tbody>
@@ -691,24 +675,21 @@ export function AnalyticsFAQ() {
         <Container>
             <section className="pb-16 pt-14 lg:pb-24 lg:pt-24">
                 <Reveal className="mx-auto max-w-[760px]">
-                    <h2 className={h2Class}>
-                        <Serif className="block">Questions</Serif>
-                        <span className="block font-semibold">About Analytics</span>
-                    </h2>
-                    <ul className="mt-8">
+                    <SectionBadge>FAQ</SectionBadge>
+                    <h2 className={h2Class}>Questions about analytics</h2>
+                    <ul className="mt-8 rounded-2xl border border-line bg-white px-5 shadow-card lg:px-7">
                         {faqs.map((f, i) => {
                             const on = open === i
                             return (
-                                <li key={f.q} className={cn(i > 0 && "border-t border-[#EEF0EA]")}>
-                                    <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : i)} className="flex w-full items-start gap-3 py-3.5 text-left text-[12px] font-medium transition-colors hover:text-[#5C6058] lg:py-4 lg:text-[15px]">
-                                        <span className="w-4 shrink-0 tabular-nums lg:w-6">{i + 1}.</span>
+                                <li key={f.q} className={cn(i > 0 && "border-t border-line-soft")}>
+                                    <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : i)} className="flex w-full items-start gap-3 py-3.5 text-left text-[12px] font-medium transition-colors hover:text-ink-muted lg:py-4 lg:text-[15px]">
                                         <span className="flex-1">{f.q}</span>
-                                        <span className="mt-0.5 text-[14px] leading-none text-[#8A8E84] transition-transform lg:text-[18px]" style={{ transform: on ? "rotate(45deg)" : "none" }}>+</span>
+                                        <span className="mt-0.5 text-[14px] leading-none text-ink-subtle transition-transform lg:text-[18px]" style={{ transform: on ? "rotate(45deg)" : "none" }}>+</span>
                                     </button>
                                     <AnimatePresence initial={false}>
                                         {on && (
                                             <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25 }} className="overflow-hidden">
-                                                <p className="pb-4 pl-7 pr-6 text-[11px] leading-relaxed text-[#6B6F66] lg:pl-9 lg:text-[13px]">{f.a}</p>
+                                                <p className="pb-5 pr-6 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">{f.a}</p>
                                             </motion.div>
                                         )}
                                     </AnimatePresence>
@@ -717,13 +698,13 @@ export function AnalyticsFAQ() {
                         })}
                     </ul>
                     <div className="mt-8 flex flex-wrap justify-center gap-2">
-                        <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-full bg-[#171717] px-4 py-2 text-[12px] font-medium text-white transition-colors hover:bg-black">
+                        <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-lg bg-ink px-4 py-2 text-[14px] font-medium text-white transition-colors hover:bg-black shadow-button">
                             See your own numbers <ArrowUpRight className="h-3.5 w-3.5" />
                         </Link>
-                        <Link href="/orders" className="inline-flex items-center gap-1 rounded-full border border-[#D9DCD3] px-4 py-2 text-[12px] font-medium transition-colors hover:bg-[#F3F4F0]">
+                        <Link href="/orders" className="inline-flex items-center gap-1 rounded-lg border border-line-strong px-4 py-2 text-[14px] font-medium transition-colors hover:bg-sunken bg-white">
                             <Package className="h-3.5 w-3.5" /> Orders
                         </Link>
-                        <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-[12px] font-medium text-[#5C6058] hover:text-[#171717]">
+                        <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-[12px] font-medium text-ink-muted hover:text-ink">
                             <Download className="h-3.5 w-3.5" /> Book a demo
                         </a>
                     </div>

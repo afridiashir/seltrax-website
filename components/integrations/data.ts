@@ -338,7 +338,7 @@ export const integrations: Integration[] = [
         slug: "leopards",
         name: "Leopards Courier",
         category: "shipping",
-        monogram: { text: "LCS", bg: "#171717", fg: "#fff" },
+        monogram: { text: "LCS", bg: "#242424", fg: "#fff" },
         tagline: "Book Leopards parcels from the order and get the tracking number back.",
         overview:
             "Books through the Leopards merchant API. Every booking returns a tracking number onto the order and a link to the airway bill, so you never open the Leopards portal to ship an order. Pickup and shipper details come from your Leopards account.",
@@ -371,7 +371,7 @@ export const integrations: Integration[] = [
         slug: "tcs",
         name: "TCS",
         category: "shipping",
-        monogram: { text: "TCS", bg: "#171717", fg: "#fff" },
+        monogram: { text: "TCS", bg: "#242424", fg: "#fff" },
         tagline: "Book TCS parcels and download the airway bill as a PDF.",
         overview:
             "Books through the TCS e-commerce API and returns the consignment number onto the order. Every booking uses the service and cost center from your settings, and the airway bill downloads as a PDF from the order page.",
@@ -415,7 +415,7 @@ export const integrations: Integration[] = [
         slug: "mp",
         name: "M&P",
         category: "shipping",
-        monogram: { text: "M&P", bg: "#171717", fg: "#fff" },
+        monogram: { text: "M&P", bg: "#242424", fg: "#fff" },
         tagline: "Book M&P COD parcels straight from your orders.",
         overview:
             "Books through the M&P COD API and returns the tracking number onto the order. The destination city is picked from M&P's own city list, so the address goes across the way they expect it.",
@@ -456,7 +456,7 @@ export const integrations: Integration[] = [
         name: "Flaship",
         category: "shipping",
         comingSoon: true,
-        monogram: { text: "FS", bg: "#5C6058", fg: "#fff" },
+        monogram: { text: "FS", bg: "#5C5C5C", fg: "#fff" },
         tagline: "One account that books Leopards, TCS, M&P, Daewoo, Trax and Daak.",
         overview:
             "An aggregator, so you can ship with six couriers from a single account instead of applying to each of them. In development.",

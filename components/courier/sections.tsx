@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { AnimatePresence, motion } from "framer-motion"
 import {
@@ -28,7 +27,7 @@ import {
 import { cn } from "@/lib/utils"
 import { REGISTER_URL } from "@/lib/config"
 import { HomeNavbar } from "@/components/home/navbar"
-import { ACCENT, Container, Reveal, Serif, h2Class, shadow } from "@/components/home/ui"
+import { HeroBackdrop, ACCENT, Container, Reveal, Display, h2Class, shadow, SectionBadge } from "@/components/home/ui"
 
 const DEMO_URL = "https://calendar.app.google/gBGzD46JoktRZFa78"
 const ease = [0.22, 1, 0.36, 1] as const
@@ -47,42 +46,33 @@ const prefix: Record<Courier, string> = { TCS: "TCS", Leopards: "LEP", "M&P": "M
 export function CourierHero() {
     return (
         <section className="relative">
-            <Image src="/landing/bluish.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[center_40%]" />
-            <div className="absolute inset-x-0 top-0 h-[45%] bg-gradient-to-b from-white/70 to-transparent" />
-            <div
-                className="absolute inset-x-0 bottom-0 h-[55%]"
-                style={{
-                    background:
-                        "linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.12) 20%, rgba(255,255,255,0.38) 40%, rgba(255,255,255,0.68) 58%, rgba(255,255,255,0.9) 74%, #fff 88%, #fff 100%)",
-                }}
-            />
-            <div className="relative z-10">
+            <HeroBackdrop />
+            <div className="relative z-30">
                 <HomeNavbar />
                 <Container className="grid grid-cols-1 items-center gap-10 pb-12 pt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:gap-8 lg:pb-20 lg:pt-16">
                     <div className="text-center md:text-left">
-                        <motion.span {...float(0)} className="inline-flex items-center gap-1.5 rounded-full bg-[#171717] px-3 py-1 text-[11px] font-medium text-white lg:text-[12px]">
+                        <motion.span {...float(0)} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-[11px] font-medium text-ink-soft lg:text-[12px]">
                             <Truck className="h-3 w-3" style={{ color: ACCENT }} />
                             Courier dispatch
                         </motion.span>
-                        <motion.h1 {...float(0.05)} className="mt-4 text-[36px] font-semibold leading-[1.02] tracking-[-0.03em] sm:text-[48px] lg:text-[60px]">
-                            A Day&apos;s Orders,
-                            <br />
-                            <Serif>Dispatched Before Lunch</Serif>
+                        <motion.h1 {...float(0.05)} className="mt-4 text-[36px] font-semibold leading-[1.08] tracking-[-0.01em] sm:text-[48px] lg:text-[60px]">
+                            A day&apos;s orders,{" "}
+                            <Display>dispatched before lunch</Display>
                         </motion.h1>
-                        <motion.p {...float(0.1)} className="mx-auto mt-4 max-w-[440px] text-[12px] leading-relaxed text-[#3A3D37] md:mx-0 lg:text-[15px]">
+                        <motion.p {...float(0.1)} className="mx-auto mt-4 max-w-[440px] text-[14px] leading-relaxed text-ink-soft md:mx-0 lg:text-[15px]">
                             No courier portals, no copy-pasting addresses, no spreadsheets of tracking numbers. Tick the orders,
                             pick TCS, Leopards or M&amp;P, book them in one go, print the labels — and every consignment number
                             lands back on its order automatically.
                         </motion.p>
                         <motion.div {...float(0.15)} className="mt-6 flex flex-wrap items-center justify-center gap-2 md:justify-start">
-                            <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-full bg-[#171717] px-5 py-2.5 text-[12px] font-medium text-white transition-colors hover:bg-black lg:text-[14px]">
-                                Start Free Trial <ArrowUpRight className="h-3.5 w-3.5" />
+                            <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-lg bg-ink px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-black shadow-button">
+                                Start free trial <ArrowUpRight className="h-3.5 w-3.5" />
                             </Link>
-                            <a href="#tracking" className="inline-flex items-center gap-1 rounded-full bg-white/70 px-4 py-2.5 text-[12px] font-medium backdrop-blur transition-colors hover:bg-white lg:px-5 lg:text-[14px]">
+                            <a href="#tracking" className="inline-flex items-center gap-1 rounded-lg border border-line-strong bg-white px-4 py-2.5 text-[14px] font-medium transition-colors hover:bg-surface lg:px-5">
                                 See tracking
                             </a>
                         </motion.div>
-                        <motion.ul {...float(0.2)} className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-1.5 text-[10px] text-[#5C6058] md:justify-start lg:text-[12px]">
+                        <motion.ul {...float(0.2)} className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-1.5 text-[10px] text-ink-muted md:justify-start lg:text-[12px]">
                             {["Book from the order, or in bulk", "Labels with COD amount", "Tracking saved & sent", "Pickup requested for you"].map((t) => (
                                 <li key={t} className="inline-flex items-center gap-1">
                                     <Check className="h-3 w-3" style={{ color: ACCENT }} /> {t}
@@ -143,17 +133,17 @@ function DispatchConsole() {
         <div className={`mx-auto w-full max-w-[560px] rounded-2xl bg-white p-4 lg:p-5 ${shadow}`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-[11px] font-semibold lg:text-[13px]">Confirmed orders · ready to dispatch</p>
-                <button type="button" onClick={reset} className="inline-flex items-center gap-1 rounded-full border border-[#D9DCD3] px-2.5 py-1 text-[10px] font-medium transition-colors hover:bg-[#F3F4F0]">
+                <button type="button" onClick={reset} className="inline-flex items-center gap-1 rounded-lg border border-line-strong px-2.5 py-1 text-[10px] font-medium transition-colors hover:bg-sunken">
                     <RotateCcw className="h-3 w-3" /> Reset
                 </button>
             </div>
 
-            <ul className="mt-3 divide-y divide-[#EEF0EA] rounded-xl border border-[#EEF0EA]">
+            <ul className="mt-3 divide-y divide-line-soft rounded-xl border border-line-soft">
                 {orders.map((o) => (
                     <li key={o.id} className="flex items-center gap-2.5 px-3 py-2 text-[10px] lg:text-[12px]">
-                        <input type="checkbox" aria-label={`Select order ${o.id}`} checked={!o.booked && sel.has(o.id)} disabled={!!o.booked} onChange={() => toggle(o.id)} className="h-3.5 w-3.5 accent-[#171717]" />
+                        <input type="checkbox" aria-label={`Select order ${o.id}`} checked={!o.booked && sel.has(o.id)} disabled={!!o.booked} onChange={() => toggle(o.id)} className="h-3.5 w-3.5 accent-ink" />
                         <span className="w-10 font-medium">#{o.id}</span>
-                        <span className="min-w-0 flex-1 truncate">{o.customer} <span className="text-[#8A8E84]">· {o.city} · {o.weight}</span></span>
+                        <span className="min-w-0 flex-1 truncate">{o.customer} <span className="text-ink-subtle">· {o.city} · {o.weight}</span></span>
                         <span className="hidden tabular-nums sm:inline">Rs {o.amount.toLocaleString()}</span>
                         <span className="w-[118px] text-right lg:w-[150px]">
                             <AnimatePresence mode="wait" initial={false}>
@@ -162,7 +152,7 @@ function DispatchConsole() {
                                         <Check className="h-2.5 w-2.5" /> {o.booked.cn}
                                     </motion.span>
                                 ) : (
-                                    <motion.span key="p" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="rounded-full bg-[#F3F4F0] px-2 py-0.5 text-[9px] font-medium text-[#5C6058] lg:text-[10px]">
+                                    <motion.span key="p" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="rounded-full bg-sunken px-2 py-0.5 text-[9px] font-medium text-ink-muted lg:text-[10px]">
                                         Confirmed
                                     </motion.span>
                                 )}
@@ -173,23 +163,23 @@ function DispatchConsole() {
             </ul>
 
             <div className="mt-3 flex flex-wrap items-center gap-2">
-                <div role="radiogroup" aria-label="Courier" className="flex rounded-full bg-[#F3F4F0] p-0.5">
+                <div role="radiogroup" aria-label="Courier" className="flex rounded-lg bg-sunken p-0.5">
                     {couriers.map((c) => (
-                        <button key={c} type="button" role="radio" aria-checked={courier === c} onClick={() => setCourier(c)} className={cn("rounded-full px-3 py-1 text-[10px] font-medium lg:text-[11px]", courier === c ? "bg-white text-[#171717] shadow-sm" : "text-[#8A8E84] hover:text-[#171717]")}>
+                        <button key={c} type="button" role="radio" aria-checked={courier === c} onClick={() => setCourier(c)} className={cn("rounded-full px-3 py-1 text-[10px] font-medium lg:text-[11px]", courier === c ? "bg-white text-ink shadow-sm" : "text-ink-subtle hover:text-ink")}>
                             {c}
                         </button>
                     ))}
                 </div>
-                <button type="button" onClick={book} disabled={!chosen.length || booking} className="inline-flex items-center gap-1.5 rounded-full bg-[#171717] px-3.5 py-1.5 text-[10px] font-medium text-white transition-colors hover:bg-black disabled:cursor-not-allowed disabled:opacity-40 lg:text-[11px]">
+                <button type="button" onClick={book} disabled={!chosen.length || booking} className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-3.5 py-1.5 text-[10px] font-medium text-white transition-colors hover:bg-black disabled:cursor-not-allowed disabled:opacity-40 lg:text-[11px] shadow-button">
                     <Truck className="h-3 w-3" /> {booking ? "Booking…" : `Book ${chosen.length} with ${courier}`}
                 </button>
-                <button type="button" onClick={() => setLabels(bookedCount)} disabled={!bookedCount} className="inline-flex items-center gap-1.5 rounded-full border border-[#D9DCD3] px-3 py-1.5 text-[10px] font-medium transition-colors hover:bg-[#F3F4F0] disabled:cursor-not-allowed disabled:opacity-40 lg:text-[11px]">
+                <button type="button" onClick={() => setLabels(bookedCount)} disabled={!bookedCount} className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong px-3 py-1.5 text-[10px] font-medium transition-colors hover:bg-sunken disabled:cursor-not-allowed disabled:opacity-40 lg:text-[11px] bg-white">
                     <Printer className="h-3 w-3" /> Print {bookedCount || ""} labels
                 </button>
             </div>
             <AnimatePresence>
                 {labels > 0 && (
-                    <motion.p key="l" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-2.5 rounded-lg bg-[#F6F7F3] px-3 py-2 text-[10px] text-[#3A3D37] lg:text-[11px]">
+                    <motion.p key="l" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-2.5 rounded-lg bg-surface px-3 py-2 text-[10px] text-ink-soft lg:text-[11px]">
                         <span className="font-semibold">{labels} labels sent to print</span> — address, phone, COD amount and consignment barcode on each. Pickup requested for today.
                     </motion.p>
                 )}
@@ -211,11 +201,9 @@ export function Couriers() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">Integrated, not linked to</Serif>
-                        <span className="block font-semibold">The Couriers Pakistan Ships With</span>
-                    </h2>
-                    <p className="mx-auto mt-4 max-w-[600px] text-center text-[12px] leading-relaxed text-[#6B6F66] lg:text-[14px]">
+                    <SectionBadge>Integrated, not linked to</SectionBadge>
+                    <h2 className={h2Class}>The couriers Pakistan ships with</h2>
+                    <p className="mx-auto mt-4 max-w-[600px] text-center text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">
                         Add your courier account once. From then on booking, labels, tracking and the COD amount all flow between
                         Seltrax and the courier without you touching their portal.
                     </p>
@@ -223,12 +211,12 @@ export function Couriers() {
                 <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:mt-14 lg:gap-6">
                     {courierCards.map((c, i) => (
                         <Reveal key={c.name} delay={i * 0.08}>
-                            <div className="h-full rounded-2xl border border-[#E4E6DF] bg-[#F6F7F3] p-6 lg:p-7">
-                                <span className="inline-flex h-10 items-center rounded-lg bg-[#171717] px-3 text-[14px] font-bold tracking-tight text-white lg:text-[16px]">{c.name}</span>
-                                <p className="mt-4 text-[11px] leading-relaxed text-[#6B6F66] lg:text-[13px]">{c.blurb}</p>
+                            <div className="h-full rounded-2xl border border-line bg-white p-6 lg:p-7">
+                                <span className="inline-flex h-10 items-center rounded-lg bg-ink px-3 text-[14px] font-bold tracking-tight text-white lg:text-[16px]">{c.name}</span>
+                                <p className="mt-4 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">{c.blurb}</p>
                                 <ul className="mt-4 space-y-1.5">
                                     {c.points.map((p) => (
-                                        <li key={p} className="flex items-start gap-2 text-[10.5px] text-[#3A3D37] lg:text-[12.5px]">
+                                        <li key={p} className="flex items-start gap-2 text-[10.5px] text-ink-soft lg:text-[12.5px]">
                                             <Check className="mt-0.5 h-3 w-3 shrink-0" style={{ color: ACCENT }} /> {p}
                                         </li>
                                     ))}
@@ -238,7 +226,7 @@ export function Couriers() {
                     ))}
                 </div>
                 <Reveal className="mt-4">
-                    <p className="text-center text-[11px] text-[#6B6F66] lg:text-[13px]">
+                    <p className="text-center text-[11px] text-ink-muted lg:text-[13px]">
                         Use a different courier? <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-2">Tell us</a> — integrations are added on request.
                     </p>
                 </Reveal>
@@ -325,25 +313,23 @@ export function DispatchFlow() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">The dispatch flow</Serif>
-                        <span className="block font-semibold">From Confirmed to Delivered</span>
-                    </h2>
+                    <SectionBadge>The dispatch flow</SectionBadge>
+                    <h2 className={h2Class}>From confirmed to delivered</h2>
                 </Reveal>
                 <div className="mt-10 space-y-6 lg:mt-14 lg:space-y-8">
                     {flow.map((d, i) => (
                         <Reveal key={d.title} delay={0.04}>
-                            <article className={cn("grid grid-cols-1 gap-6 rounded-2xl border border-[#E4E6DF] bg-[#F6F7F3] p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-10 lg:p-8", i % 2 === 1 && "md:[&>*:first-child]:order-2")}>
+                            <article className={cn("grid grid-cols-1 gap-6 rounded-2xl border border-line bg-white p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-10 lg:p-8", i % 2 === 1 && "md:[&>*:first-child]:order-2")}>
                                 <div>
-                                    <span className="grid h-9 w-9 place-items-center rounded-lg bg-[#171717] text-white"><d.icon className="h-4 w-4" /></span>
-                                    <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8A8E84]">{d.kicker}</p>
+                                    <span className="grid h-9 w-9 place-items-center rounded-lg bg-ink text-white"><d.icon className="h-4 w-4" /></span>
+                                    <p className="mt-4 text-[13px] font-semibold text-ink-subtle">{d.kicker}</p>
                                     <h3 className="mt-1 text-[20px] font-semibold leading-tight tracking-[-0.02em] lg:text-[26px]">{d.title}</h3>
-                                    <p className="mt-3 text-[11px] leading-relaxed text-[#6B6F66] lg:text-[13.5px]">{d.intro}</p>
+                                    <p className="mt-3 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">{d.intro}</p>
                                 </div>
                                 <dl className="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
                                     {d.specs.map((s) => (
-                                        <div key={s.k} className="flex items-baseline justify-between gap-3 border-b border-[#E4E6DF] py-2.5 text-[11px] lg:text-[12.5px]">
-                                            <dt className="shrink-0 text-[#8A8E84]">{s.k}</dt>
+                                        <div key={s.k} className="flex items-baseline justify-between gap-3 border-b border-line py-2.5 text-[11px] lg:text-[12.5px]">
+                                            <dt className="shrink-0 text-ink-subtle">{s.k}</dt>
                                             <dd className="text-right font-medium">{s.v}</dd>
                                         </div>
                                     ))}
@@ -368,62 +354,60 @@ export function LabelPreview() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">What the courier gets</Serif>
-                        <span className="block font-semibold">The Label</span>
-                    </h2>
-                    <p className="mx-auto mt-4 max-w-[520px] text-center text-[12px] leading-relaxed text-[#6B6F66] lg:text-[14px]">
+                    <SectionBadge>What the courier gets</SectionBadge>
+                    <h2 className={h2Class}>The label</h2>
+                    <p className="mx-auto mt-4 max-w-[520px] text-center text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">
                         Everything a rider needs on one sticker, in the format your printer takes — and the COD amount printed large so it&apos;s collected right.
                     </p>
                 </Reveal>
                 <Reveal className="mt-8 lg:mt-12">
                     <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-[220px_minmax(0,1fr)] lg:gap-10">
-                        <div className="space-y-4 rounded-2xl border border-[#E4E6DF] bg-[#F6F7F3] p-4">
+                        <div className="space-y-4 rounded-2xl border border-line bg-white p-4">
                             <div>
-                                <p className="text-[10px] text-[#8A8E84] lg:text-[11px]">Format</p>
-                                <div className="mt-1.5 flex rounded-md bg-white p-0.5 ring-1 ring-[#E4E6DF]">
+                                <p className="text-[10px] text-ink-subtle lg:text-[11px]">Format</p>
+                                <div className="mt-1.5 flex rounded-md bg-white p-0.5 ring-1 ring-line">
                                     {([["thermal", "Thermal 4×6"], ["a4", "A4 sheet"]] as const).map(([v, l]) => (
-                                        <button key={v} type="button" aria-pressed={fmt === v} onClick={() => setFmt(v)} className={cn("flex-1 rounded px-2 py-1 text-[10px] font-medium", fmt === v ? "bg-[#171717] text-white" : "text-[#8A8E84] hover:text-[#171717]")}>{l}</button>
+                                        <button key={v} type="button" aria-pressed={fmt === v} onClick={() => setFmt(v)} className={cn("flex-1 rounded px-2 py-1 text-[10px] font-medium", fmt === v ? "bg-ink text-white" : "text-ink-subtle hover:text-ink")}>{l}</button>
                                     ))}
                                 </div>
                             </div>
                             <div>
-                                <p className="text-[10px] text-[#8A8E84] lg:text-[11px]">Courier</p>
-                                <div className="mt-1.5 flex rounded-md bg-white p-0.5 ring-1 ring-[#E4E6DF]">
+                                <p className="text-[10px] text-ink-subtle lg:text-[11px]">Courier</p>
+                                <div className="mt-1.5 flex rounded-md bg-white p-0.5 ring-1 ring-line">
                                     {couriers.map((c) => (
-                                        <button key={c} type="button" aria-pressed={courier === c} onClick={() => setCourier(c)} className={cn("flex-1 rounded px-2 py-1 text-[10px] font-medium", courier === c ? "bg-[#171717] text-white" : "text-[#8A8E84] hover:text-[#171717]")}>{c}</button>
+                                        <button key={c} type="button" aria-pressed={courier === c} onClick={() => setCourier(c)} className={cn("flex-1 rounded px-2 py-1 text-[10px] font-medium", courier === c ? "bg-ink text-white" : "text-ink-subtle hover:text-ink")}>{c}</button>
                                     ))}
                                 </div>
                             </div>
-                            <ul className="space-y-1.5 text-[10px] text-[#3A3D37] lg:text-[11.5px]">
+                            <ul className="space-y-1.5 text-[10px] text-ink-soft lg:text-[11.5px]">
                                 {["Consignment barcode", "COD amount, large", "Customer name, phone, address", "Your store name & return address", "Order number & weight"].map((t) => (
                                     <li key={t} className="flex items-start gap-2"><Check className="mt-0.5 h-3 w-3 shrink-0" style={{ color: ACCENT }} /> {t}</li>
                                 ))}
                             </ul>
                         </div>
 
-                        <div className="flex justify-center rounded-2xl border border-[#E4E6DF] bg-[#F6F7F3] p-6 lg:p-10">
+                        <div className="flex justify-center rounded-2xl border border-line bg-white p-6 lg:p-10">
                             <motion.div layout transition={{ duration: 0.35, ease }} className={cn("grid gap-3", fmt === "a4" ? "w-full max-w-[520px] grid-cols-2 rounded-md bg-white p-3 shadow-sm" : "w-full max-w-[340px]")}>
                                 {Array.from({ length: fmt === "a4" ? 4 : 1 }).map((_, i) => (
-                                    <motion.div key={i} layout className="border-2 border-[#171717] bg-white p-3 text-[#171717] lg:p-4" style={{ aspectRatio: "4 / 6" }}>
-                                        <div className="flex items-start justify-between border-b-2 border-[#171717] pb-2">
+                                    <motion.div key={i} layout className="border-2 border-ink bg-white p-3 text-ink lg:p-4" style={{ aspectRatio: "4 / 6" }}>
+                                        <div className="flex items-start justify-between border-b-2 border-ink pb-2">
                                             <span className="text-[13px] font-black tracking-tight lg:text-[16px]">{courier}</span>
                                             <span className="text-right text-[7px] leading-tight lg:text-[8px]">Apna Store<br />Lahore · 0300 1234567</span>
                                         </div>
                                         <div className="mt-2 flex items-end justify-between">
                                             <div className="text-[7px] lg:text-[8px]">
-                                                <p className="text-[#5C6058]">CASH ON DELIVERY</p>
+                                                <p className="text-ink-muted">CASH ON DELIVERY</p>
                                                 <p className="text-[18px] font-black leading-none lg:text-[24px]">Rs 2,450</p>
                                             </div>
                                             <div className="text-right text-[7px] lg:text-[8px]"><p>Order #0037</p><p>0.3 kg</p></div>
                                         </div>
-                                        <div className="mt-2 border-t border-dashed border-[#171717] pt-2 text-[7.5px] leading-snug lg:text-[9px]">
+                                        <div className="mt-2 border-t border-dashed border-ink pt-2 text-[7.5px] leading-snug lg:text-[9px]">
                                             <p className="font-bold">Sana Malik</p>
                                             <p>House 12, Street 4, Gulberg III</p>
                                             <p>Lahore · 0321 9876543</p>
                                         </div>
                                         <div className="mt-2 flex h-9 items-end gap-[1.5px] lg:h-12">
-                                            {bars.map((b, k) => <div key={k} className="bg-[#171717]" style={{ width: b > 4 ? 3 : 1.5, height: "100%" }} />)}
+                                            {bars.map((b, k) => <div key={k} className="bg-ink" style={{ width: b > 4 ? 3 : 1.5, height: "100%" }} />)}
                                         </div>
                                         <p className="mt-1 text-center text-[7px] tracking-[0.2em] lg:text-[8px]">{consignment(courier, "0037")}</p>
                                     </motion.div>
@@ -459,21 +443,19 @@ export function Tracking() {
         <Container>
             <section id="tracking" className="scroll-mt-6 pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">Scan by scan</Serif>
-                        <span className="block font-semibold">Tracking That Talks Back</span>
-                    </h2>
-                    <p className="mx-auto mt-4 max-w-[540px] text-center text-[12px] leading-relaxed text-[#6B6F66] lg:text-[14px]">
+                    <SectionBadge>Scan by scan</SectionBadge>
+                    <h2 className={h2Class}>Tracking that talks back</h2>
+                    <p className="mx-auto mt-4 max-w-[540px] text-center text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">
                         Courier scans land on the order as they happen. When something goes wrong — an attempted delivery, a refusal — you hear about it while a phone call can still save the sale.
                     </p>
                 </Reveal>
                 <Reveal className="mt-8 lg:mt-12">
-                    <div className="grid grid-cols-1 gap-4 rounded-2xl border border-[#E4E6DF] bg-[#F6F7F3] p-4 md:grid-cols-[minmax(0,1fr)_260px] lg:gap-6 lg:p-6">
-                        <div className="rounded-xl bg-white p-4 lg:p-5">
+                    <div className="grid grid-cols-1 gap-4 rounded-2xl border border-line bg-white p-4 md:grid-cols-[minmax(0,1fr)_260px] lg:gap-6 lg:p-6">
+                        <div className="rounded-xl border border-line-soft bg-surface p-4 lg:p-5">
                             <div className="flex flex-wrap items-center justify-between gap-2">
                                 <div className="text-[10px] lg:text-[12px]">
                                     <p className="font-semibold">Order #0036 · Hamza Iqbal · Karachi</p>
-                                    <p className="text-[#8A8E84]">TCS · {consignment("TCS", "0036")} · COD Rs 4,200</p>
+                                    <p className="text-ink-subtle">TCS · {consignment("TCS", "0036")} · COD Rs 4,200</p>
                                 </div>
                                 <span className={cn("rounded-full px-2 py-0.5 text-[9px] font-semibold lg:text-[10px]", attempted ? "bg-[#FFF4E5] text-[#B25E09]" : step === scans.length - 1 ? "bg-[#E6F4EC] text-[#0F7A44]" : "bg-[#E8F0FF] text-[#1D5FCC]")}>
                                     {attempted ? "Attempted" : scans[step].label}
@@ -485,16 +467,16 @@ export function Tracking() {
                                     const isAttempt = attempted && i === 4
                                     return (
                                         <li key={s.label} className="relative flex gap-3 pb-4 last:pb-0">
-                                            {i < scans.length - 1 && <span className={cn("absolute left-[13px] top-7 h-[calc(100%-1.25rem)] w-[2px]", i < step ? "bg-[#171717]" : "bg-[#EEF0EA]")} />}
-                                            <span className={cn("relative z-10 grid h-7 w-7 shrink-0 place-items-center rounded-full", isAttempt ? "bg-[#B25E09] text-white" : done ? "bg-[#171717] text-white" : "bg-[#F3F4F0] text-[#8A8E84]")} style={done && i === step && !isAttempt ? { background: ACCENT } : undefined}>
+                                            {i < scans.length - 1 && <span className={cn("absolute left-[13px] top-7 h-[calc(100%-1.25rem)] w-[2px]", i < step ? "bg-ink" : "bg-line-soft")} />}
+                                            <span className={cn("relative z-10 grid h-7 w-7 shrink-0 place-items-center rounded-full", isAttempt ? "bg-[#B25E09] text-white" : done ? "bg-ink text-white" : "bg-sunken text-ink-subtle")} style={done && i === step && !isAttempt ? { background: ACCENT } : undefined}>
                                                 {isAttempt ? <AlertTriangle className="h-3.5 w-3.5" /> : <s.icon className="h-3.5 w-3.5" />}
                                             </span>
                                             <div className={cn("min-w-0 flex-1 text-[10px] lg:text-[12px]", !done && "opacity-40")}>
                                                 <div className="flex items-baseline justify-between gap-2">
                                                     <p className="font-semibold">{isAttempt ? "Attempted delivery" : s.label}</p>
-                                                    <p className="shrink-0 text-[#8A8E84]">{done ? s.time : "—"}</p>
+                                                    <p className="shrink-0 text-ink-subtle">{done ? s.time : "—"}</p>
                                                 </div>
-                                                <p className="text-[#6B6F66]">{isAttempt ? "Customer not reachable · rider will retry tomorrow" : s.detail}</p>
+                                                <p className="text-ink-muted">{isAttempt ? "Customer not reachable · rider will retry tomorrow" : s.detail}</p>
                                                 {isAttempt && (
                                                     <motion.p initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} className="mt-1.5 inline-flex items-center gap-1 rounded-md bg-[#FFF4E5] px-2 py-1 text-[9px] font-medium text-[#B25E09] lg:text-[10px]">
                                                         <Bell className="h-3 w-3" /> Alert sent to you · call the customer before the retry
@@ -507,17 +489,17 @@ export function Tracking() {
                             </ol>
                         </div>
                         <div className="space-y-2 self-start">
-                            <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8A8E84]">Simulate</p>
-                            <button type="button" onClick={advance} disabled={step === scans.length - 1 && !attempted} className="flex w-full items-center gap-2 rounded-xl bg-white px-3 py-2.5 text-left text-[11px] font-medium ring-1 ring-[#E4E6DF] transition-colors hover:bg-[#F3F4F0] disabled:opacity-40 lg:text-[12px]">
-                                <Package className="h-4 w-4 text-[#5C6058]" /> Next courier scan
+                            <p className="px-1 text-[13px] font-semibold text-ink-subtle">Simulate</p>
+                            <button type="button" onClick={advance} disabled={step === scans.length - 1 && !attempted} className="flex w-full items-center gap-2 rounded-xl bg-white px-3 py-2.5 text-left text-[11px] font-medium ring-1 ring-line transition-colors hover:bg-sunken disabled:opacity-40 lg:text-[12px]">
+                                <Package className="h-4 w-4 text-ink-muted" /> Next courier scan
                             </button>
-                            <button type="button" onClick={attempt} className="flex w-full items-center gap-2 rounded-xl bg-white px-3 py-2.5 text-left text-[11px] font-medium ring-1 ring-[#E4E6DF] transition-colors hover:bg-[#F3F4F0] lg:text-[12px]">
+                            <button type="button" onClick={attempt} className="flex w-full items-center gap-2 rounded-xl bg-white px-3 py-2.5 text-left text-[11px] font-medium ring-1 ring-line transition-colors hover:bg-sunken lg:text-[12px]">
                                 <AlertTriangle className="h-4 w-4 text-[#B25E09]" /> Attempted delivery
                             </button>
-                            <button type="button" onClick={reset} className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-[11px] font-medium text-[#5C6058] hover:text-[#171717] lg:text-[12px]">
+                            <button type="button" onClick={reset} className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-[11px] font-medium text-ink-muted hover:text-ink lg:text-[12px]">
                                 <RotateCcw className="h-4 w-4" /> Reset
                             </button>
-                            <p className="px-1 pt-2 text-[9.5px] leading-relaxed text-[#8A8E84] lg:text-[10.5px]">The customer sees the same timeline on their tracking page, minus the internal notes.</p>
+                            <p className="px-1 pt-2 text-[14px] leading-relaxed text-ink-subtle lg:text-[15px]">The customer sees the same timeline on their tracking page, minus the internal notes.</p>
                         </div>
                     </div>
                 </Reveal>
@@ -550,18 +532,16 @@ export function DispatchSpec() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">Spec sheet</Serif>
-                        <span className="block font-semibold">Dispatch, Itemised</span>
-                    </h2>
+                    <SectionBadge>Spec sheet</SectionBadge>
+                    <h2 className={h2Class}>Dispatch, itemised</h2>
                 </Reveal>
                 <Reveal className="mt-8 lg:mt-12">
-                    <div className="overflow-hidden rounded-2xl border border-[#E4E6DF]">
+                    <div className="overflow-hidden rounded-2xl border border-line bg-white">
                         <table className="w-full border-collapse text-[11px] lg:text-[13px]">
                             <tbody>
                                 {sheet.map(([k, v], i) => (
-                                    <tr key={k} className={i % 2 === 0 ? "bg-white" : "bg-[#F6F7F3]"}>
-                                        <th scope="row" className="w-1/2 px-4 py-3 text-left font-medium text-[#5C6058] lg:px-6">{k}</th>
+                                    <tr key={k} className={i % 2 === 0 ? "bg-white" : "bg-surface"}>
+                                        <th scope="row" className="w-1/2 px-4 py-3 text-left font-medium text-ink-muted lg:px-6">{k}</th>
                                         <td className="px-4 py-3 font-medium lg:px-6">{v}</td>
                                     </tr>
                                 ))}
@@ -587,8 +567,8 @@ const compareRows: { row: string; s: Cell; sh: Cell; w: Cell }[] = [
 ]
 function CellIcon({ v }: { v: Cell }) {
     if (v === "yes") return <span className="inline-grid h-6 w-6 place-items-center rounded-full text-white" style={{ background: ACCENT }}><Check className="h-3.5 w-3.5" /></span>
-    if (v === "partial") return <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-[#E6E8E2] text-[#5C6058]"><Minus className="h-3.5 w-3.5" /></span>
-    return <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-[#F3F4F0] text-[#8A8E84]"><X className="h-3.5 w-3.5" /></span>
+    if (v === "partial") return <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-line text-ink-muted"><Minus className="h-3.5 w-3.5" /></span>
+    return <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-sunken text-ink-subtle"><X className="h-3.5 w-3.5" /></span>
 }
 
 export function DispatchComparison() {
@@ -596,29 +576,27 @@ export function DispatchComparison() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">Side by side</Serif>
-                        <span className="block font-semibold">Dispatch on Seltrax vs Elsewhere</span>
-                    </h2>
+                    <SectionBadge>Side by side</SectionBadge>
+                    <h2 className={h2Class}>Dispatch on Seltrax vs elsewhere</h2>
                 </Reveal>
                 <Reveal className="mt-8 lg:mt-12">
-                    <div className="overflow-x-auto rounded-2xl border border-[#E4E6DF]">
-                        <table className="w-full min-w-[560px] border-collapse text-[11px] lg:text-[13px]">
+                    <div className="overflow-x-auto rounded-2xl border border-line bg-white">
+                        <table className="w-full sm:min-w-[560px] border-collapse text-[11px] lg:text-[13px]">
                             <thead>
-                                <tr className="border-b border-[#E4E6DF] bg-[#F6F7F3]">
-                                    <th className="px-4 py-3 text-left font-medium text-[#8A8E84] lg:px-6">Courier dispatch</th>
-                                    <th className="px-4 py-3 text-center font-semibold lg:px-6">Seltrax</th>
-                                    <th className="px-4 py-3 text-center font-medium text-[#8A8E84] lg:px-6">Shopify</th>
-                                    <th className="px-4 py-3 text-center font-medium text-[#8A8E84] lg:px-6">WooCommerce</th>
+                                <tr className="border-b border-line bg-surface">
+                                    <th className="py-3 pl-4 pr-1.5 text-left font-medium text-ink-subtle sm:px-4 lg:px-6">Courier dispatch</th>
+                                    <th className="px-1.5 py-3 text-center font-semibold sm:px-4 lg:px-6">Seltrax</th>
+                                    <th className="px-1.5 py-3 text-center font-medium text-ink-subtle sm:px-4 lg:px-6">Shopify</th>
+                                    <th className="px-1.5 py-3 text-center font-medium text-ink-subtle sm:px-4 lg:px-6">WooCommerce</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {compareRows.map((r) => (
-                                    <tr key={r.row} className="border-b border-[#EEF0EA] last:border-b-0">
-                                        <td className="px-4 py-3 lg:px-6">{r.row}</td>
-                                        <td className="px-4 py-3 text-center lg:px-6"><CellIcon v={r.s} /></td>
-                                        <td className="px-4 py-3 text-center lg:px-6"><CellIcon v={r.sh} /></td>
-                                        <td className="px-4 py-3 text-center lg:px-6"><CellIcon v={r.w} /></td>
+                                    <tr key={r.row} className="border-b border-line-soft last:border-b-0">
+                                        <td className="py-3 pl-4 pr-1.5 sm:px-4 lg:px-6">{r.row}</td>
+                                        <td className="px-1.5 py-3 text-center sm:px-4 lg:px-6"><CellIcon v={r.s} /></td>
+                                        <td className="px-1.5 py-3 text-center sm:px-4 lg:px-6"><CellIcon v={r.sh} /></td>
+                                        <td className="px-1.5 py-3 text-center sm:px-4 lg:px-6"><CellIcon v={r.w} /></td>
                                     </tr>
                                 ))}
                             </tbody>
@@ -646,24 +624,21 @@ export function DispatchFAQ() {
         <Container>
             <section className="pb-16 pt-14 lg:pb-24 lg:pt-24">
                 <Reveal className="mx-auto max-w-[760px]">
-                    <h2 className={h2Class}>
-                        <Serif className="block">Questions</Serif>
-                        <span className="block font-semibold">About Courier Dispatch</span>
-                    </h2>
-                    <ul className="mt-8">
+                    <SectionBadge>FAQ</SectionBadge>
+                    <h2 className={h2Class}>Questions about courier dispatch</h2>
+                    <ul className="mt-8 rounded-2xl border border-line bg-white px-5 shadow-card lg:px-7">
                         {faqs.map((f, i) => {
                             const on = open === i
                             return (
-                                <li key={f.q} className={cn(i > 0 && "border-t border-[#EEF0EA]")}>
-                                    <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : i)} className="flex w-full items-start gap-3 py-3.5 text-left text-[12px] font-medium transition-colors hover:text-[#5C6058] lg:py-4 lg:text-[15px]">
-                                        <span className="w-4 shrink-0 tabular-nums lg:w-6">{i + 1}.</span>
+                                <li key={f.q} className={cn(i > 0 && "border-t border-line-soft")}>
+                                    <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : i)} className="flex w-full items-start gap-3 py-3.5 text-left text-[12px] font-medium transition-colors hover:text-ink-muted lg:py-4 lg:text-[15px]">
                                         <span className="flex-1">{f.q}</span>
-                                        <span className="mt-0.5 text-[14px] leading-none text-[#8A8E84] transition-transform lg:text-[18px]" style={{ transform: on ? "rotate(45deg)" : "none" }}>+</span>
+                                        <span className="mt-0.5 text-[14px] leading-none text-ink-subtle transition-transform lg:text-[18px]" style={{ transform: on ? "rotate(45deg)" : "none" }}>+</span>
                                     </button>
                                     <AnimatePresence initial={false}>
                                         {on && (
                                             <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25 }} className="overflow-hidden">
-                                                <p className="pb-4 pl-7 pr-6 text-[11px] leading-relaxed text-[#6B6F66] lg:pl-9 lg:text-[13px]">{f.a}</p>
+                                                <p className="pb-5 pr-6 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">{f.a}</p>
                                             </motion.div>
                                         )}
                                     </AnimatePresence>
@@ -672,13 +647,13 @@ export function DispatchFAQ() {
                         })}
                     </ul>
                     <div className="mt-8 flex flex-wrap justify-center gap-2">
-                        <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-full bg-[#171717] px-4 py-2 text-[12px] font-medium text-white transition-colors hover:bg-black">
+                        <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-lg bg-ink px-4 py-2 text-[14px] font-medium text-white transition-colors hover:bg-black shadow-button">
                             Start dispatching <ArrowUpRight className="h-3.5 w-3.5" />
                         </Link>
-                        <Link href="/cash-on-delivery" className="inline-flex items-center gap-1 rounded-full border border-[#D9DCD3] px-4 py-2 text-[12px] font-medium transition-colors hover:bg-[#F3F4F0]">
+                        <Link href="/cash-on-delivery" className="inline-flex items-center gap-1 rounded-lg border border-line-strong px-4 py-2 text-[14px] font-medium transition-colors hover:bg-sunken bg-white">
                             <Scale className="h-3.5 w-3.5" /> How COD reconciliation works
                         </Link>
-                        <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-[12px] font-medium text-[#5C6058] hover:text-[#171717]">
+                        <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-[12px] font-medium text-ink-muted hover:text-ink">
                             <FileText className="h-3.5 w-3.5" /> Book a demo
                         </a>
                     </div>

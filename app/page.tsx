@@ -1,27 +1,36 @@
-import { Hero } from "@/components/home/hero";
+import { Bento } from "@/components/home/bento";
 import { TrustedBrands } from "@/components/home/brands";
-import { BuiltIn } from "@/components/home/built-in";
-import { Steps } from "@/components/home/steps";
-import { Mobile } from "@/components/home/mobile";
-import { Testimonial } from "@/components/home/testimonial";
-import { FAQ } from "@/components/home/faq";
+import { ClaudeConnector } from "@/components/home/claude";
 import { CTAFooter } from "@/components/home/cta-footer";
+import { Everywhere } from "@/components/home/everywhere";
+import { FAQ } from "@/components/home/faq";
+import { Hero } from "@/components/home/hero";
+import { Hub } from "@/components/home/hub";
+import { Moving } from "@/components/home/moving";
+import { OneLink } from "@/components/home/one-link";
+import { Plan } from "@/components/home/plan";
+import { ReadyMade } from "@/components/home/ready-made";
+import { Stories } from "@/components/home/stories";
+import { Testimonial } from "@/components/home/testimonial";
 import { getBrands } from "@/lib/brands";
 
 export default async function Home() {
   const brands = await getBrands();
 
   return (
-    <main
-      className="min-h-screen bg-white text-[#171717]"
-      style={{ fontFamily: "var(--font-home-sans), ui-sans-serif, system-ui, sans-serif" }}
-    >
+    <main className="min-h-screen bg-canvas text-ink">
       <Hero />
       <TrustedBrands brands={brands} />
-      <BuiltIn />
-      <Steps />
-      <Mobile />
+      <OneLink />
+      <Everywhere />
+      <Bento />
+      <Hub />
+      <ClaudeConnector />
+      <Stories />
       <Testimonial />
+      <Moving />
+      <ReadyMade />
+      <Plan />
       <FAQ />
       <CTAFooter />
     </main>

@@ -1,11 +1,13 @@
 "use client"
 
 import * as React from "react"
+import Link from "next/link"
 import { AnimatePresence, motion } from "framer-motion"
+import { ArrowRight, ChevronDown, Zap } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { ACCENT, ACCENT_SOFT, Container, Reveal, Serif, h2Class } from "./ui"
+import { DEMO_URL } from "./nav-data"
+import { ButtonLink, Container, Reveal, leadClass, sectionClass, titleClass } from "./ui"
 
-/* Same answers as components/landing/faq.tsx. */
 const faqs = [
     {
         q: "How much does Seltrax cost?",
@@ -43,104 +45,77 @@ const faqSchema = {
     })),
 }
 
+const disc = "grid h-[33px] w-[33px] shrink-0 place-items-center rounded-full bg-white"
+
 export function FAQ() {
-    const [open, setOpen] = React.useState<number | null>(0)
+    const [open, setOpen] = React.useState<number | null>(null)
 
     return (
-        <Container>
-            <section id="faq" className="scroll-mt-4 border-t border-[#EEF0EA] pb-16 pt-16 lg:pb-24 lg:pt-24">
-                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+        <section id="faq" className={sectionClass}>
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+            <Container className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_633px] lg:gap-x-12">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">Have a Question?</Serif>
-                        <span className="block font-semibold">We&apos;ve Got You Covered</span>
+                    <h2 className={titleClass}>
+                        What sellers
+                        <br />
+                        ask us first.
                     </h2>
+                    <p className={cn(leadClass, "mt-5 max-w-[430px]")}>The short answers are here. The long ones are in the help center.</p>
+                    <div className="mt-6 flex flex-wrap gap-2">
+                        <ButtonLink href={DEMO_URL} external>
+                            Book a demo
+                        </ButtonLink>
+                        <ButtonLink href="/help" light>
+                            Help center
+                        </ButtonLink>
+                    </div>
                 </Reveal>
 
-                <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-[1fr_1.35fr] lg:mt-14 lg:gap-6">
-                    <Reveal>
-                        <CardsOnTiles />
-                    </Reveal>
-
-                    <Reveal delay={0.08}>
-                        <div className="px-1 sm:px-4 lg:px-8">
-                            <ul>
-                                {faqs.map((f, i) => {
-                                    const isOpen = open === i
-                                    return (
-                                        <li key={f.q} className={cn(i > 0 && "border-t border-[#EEF0EA]")}>
-                                            <button
-                                                type="button"
-                                                aria-expanded={isOpen}
-                                                onClick={() => setOpen(isOpen ? null : i)}
-                                                className="flex w-full items-start gap-3 py-3.5 text-left text-[12px] font-medium transition-colors hover:text-[#5C6058] lg:py-4 lg:text-[15px]"
-                                            >
-                                                <span className="w-4 shrink-0 tabular-nums lg:w-6">{i + 1}.</span>
-                                                <span className="flex-1">{f.q}</span>
-                                                <span
-                                                    className="mt-0.5 text-[14px] leading-none text-[#8A8E84] transition-transform lg:text-[18px]"
-                                                    style={{ transform: isOpen ? "rotate(45deg)" : "none" }}
-                                                >
-                                                    +
-                                                </span>
-                                            </button>
-                                            <AnimatePresence initial={false}>
-                                                {isOpen && (
-                                                    <motion.div
-                                                        initial={{ height: 0, opacity: 0 }}
-                                                        animate={{ height: "auto", opacity: 1 }}
-                                                        exit={{ height: 0, opacity: 0 }}
-                                                        transition={{ duration: 0.25 }}
-                                                        className="overflow-hidden"
-                                                    >
-                                                        <p className="pb-4 pl-7 pr-6 text-[11px] leading-relaxed text-[#6B6F66] lg:pl-9 lg:text-[13px]">{f.a}</p>
-                                                    </motion.div>
-                                                )}
-                                            </AnimatePresence>
-                                        </li>
-                                    )
-                                })}
-                            </ul>
-                        </div>
-                    </Reveal>
-                </div>
-            </section>
-        </Container>
-    )
-}
-
-/* Stack of cards on a tiled surface — built in CSS so it stays crisp. */
-function CardsOnTiles() {
-    return (
-        <div
-            className="relative h-full min-h-[240px] overflow-hidden rounded-2xl bg-[#D9DCD5] lg:min-h-[320px]"
-            style={{
-                backgroundImage: "linear-gradient(#CFD3CB 1px, transparent 1px), linear-gradient(90deg, #CFD3CB 1px, transparent 1px)",
-                backgroundSize: "56px 56px",
-            }}
-        >
-            <div className="absolute inset-0 bg-gradient-to-br from-white/30 via-transparent to-black/5" />
-            <div
-                className="absolute left-[14%] top-[22%] h-[84px] w-[136px] rounded-xl bg-white shadow-[0_18px_30px_-14px_rgba(0,0,0,0.4)] lg:h-[110px] lg:w-[180px]"
-                style={{ transform: "rotate(-8deg)" }}
-            >
-                <div className="m-3 h-3 w-8 rounded-sm bg-[#E6E8E2]" />
-                <div className="mx-3 mt-4 h-1.5 w-20 rounded-full bg-[#E6E8E2]" />
-            </div>
-            <div
-                className="absolute left-[34%] top-[36%] h-[84px] w-[136px] rounded-xl bg-[#171717] shadow-[0_18px_30px_-14px_rgba(0,0,0,0.5)] lg:h-[110px] lg:w-[180px]"
-                style={{ transform: "rotate(-8deg)" }}
-            >
-                <div className="m-3 h-3 w-8 rounded-sm bg-white/20" />
-                <div className="mx-3 mt-4 h-1.5 w-20 rounded-full bg-white/20" />
-            </div>
-            <div
-                className="absolute left-[54%] top-[50%] h-[84px] w-[136px] rounded-xl shadow-[0_18px_30px_-14px_rgba(43,127,255,0.6)] lg:h-[110px] lg:w-[180px]"
-                style={{ transform: "rotate(-8deg)", background: `linear-gradient(135deg, ${ACCENT}, ${ACCENT_SOFT})` }}
-            >
-                <div className="m-3 h-3 w-8 rounded-sm bg-white/30" />
-                <div className="mx-3 mt-4 h-1.5 w-20 rounded-full bg-white/30" />
-            </div>
-        </div>
+                <Reveal delay={0.08} className="space-y-[11px]">
+                    {faqs.map((f, i) => {
+                        const active = open === i
+                        return (
+                            <div key={f.q} className="rounded-[20px] bg-sunken">
+                                <h3>
+                                    <button
+                                        type="button"
+                                        aria-expanded={active}
+                                        aria-controls={`answer-${i}`}
+                                        onClick={() => setOpen(active ? null : i)}
+                                        className="flex min-h-[70px] w-full items-center justify-between gap-4 rounded-[20px] py-4 pl-[22px] pr-[18px] text-left text-[17px] leading-[23px] lg:text-[18.3px]"
+                                    >
+                                        {f.q}
+                                        <span className={disc}>
+                                            <ChevronDown className={cn("h-3.5 w-3.5 transition-transform duration-300", active && "rotate-180")} />
+                                        </span>
+                                    </button>
+                                </h3>
+                                <AnimatePresence initial={false}>
+                                    {active && (
+                                        <motion.div
+                                            id={`answer-${i}`}
+                                            initial={{ height: 0, opacity: 0 }}
+                                            animate={{ height: "auto", opacity: 1 }}
+                                            exit={{ height: 0, opacity: 0 }}
+                                            transition={{ duration: 0.25 }}
+                                            className="overflow-hidden"
+                                        >
+                                            <p className="px-[22px] pb-6 pr-10 text-[15px] leading-[22px] text-ink-muted">{f.a}</p>
+                                        </motion.div>
+                                    )}
+                                </AnimatePresence>
+                            </div>
+                        )
+                    })}
+                    <Link href="/help" className="group flex min-h-[70px] items-center gap-3 rounded-[20px] bg-sunken pl-[22px] pr-[18px] text-[17px] font-semibold text-ink-subtle transition-colors hover:text-ink lg:text-[18.3px]">
+                        <Zap className="h-5 w-5" fill="currentColor" aria-hidden />
+                        <span className="flex-1">Find any other answer</span>
+                        <span className={disc}>
+                            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                        </span>
+                    </Link>
+                </Reveal>
+            </Container>
+        </section>
     )
 }

@@ -1,12 +1,11 @@
 "use client"
 
 import * as React from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { ChevronDown, LifeBuoy, Search } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { HomeNavbar } from "@/components/home/navbar"
-import { ACCENT, Container } from "@/components/home/ui"
+import { HeroBackdrop, ACCENT, Container } from "@/components/home/ui"
 import { articles, bySlug, sections } from "./docs"
 
 /* Docs layout: a slim header band, then a sticky sidebar of sections and
@@ -26,9 +25,8 @@ export function DocsShell({ active, children }: { active?: string; children: Rea
     return (
         <>
             <header className="relative">
-                <Image src="/landing/scenery.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[center_35%]" />
-                <div className="absolute inset-0 bg-gradient-to-b from-white/75 via-white/40 to-white" />
-                <div className="relative z-10">
+                <HeroBackdrop />
+                <div className="relative z-30">
                     <HomeNavbar />
                     <Container className="pb-8 pt-4 lg:pb-10 lg:pt-6">
                         <Link href="/help" className="inline-flex items-center gap-2 text-[13px] font-semibold lg:text-[15px]">
@@ -43,13 +41,13 @@ export function DocsShell({ active, children }: { active?: string; children: Rea
 
             <Container className="pb-16 lg:pb-24">
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-[240px_minmax(0,1fr)] lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-12">
-                    <aside className="md:sticky md:top-6 md:max-h-[calc(100vh-3rem)] md:self-start md:overflow-y-auto md:pb-6">
-                        <label className="flex items-center gap-2 rounded-xl border border-[#E4E6DF] bg-white px-3 py-2">
-                            <Search className="h-3.5 w-3.5 text-[#8A8E84]" />
-                            <input value={q} onChange={(e) => { setQ(e.target.value); if (e.target.value) setOpen(true) }} placeholder="Search the docs" className="w-full bg-transparent text-[12px] outline-none placeholder:text-[#B5B9B0] lg:text-[13px]" />
+                    <aside className="md:sticky md:top-24 md:max-h-[calc(100vh-7rem)] md:self-start md:overflow-y-auto md:pb-6">
+                        <label className="flex items-center gap-2 rounded-xl border border-line bg-white px-3 py-2">
+                            <Search className="h-3.5 w-3.5 text-ink-subtle" />
+                            <input value={q} onChange={(e) => { setQ(e.target.value); if (e.target.value) setOpen(true) }} placeholder="Search the docs" className="w-full bg-transparent text-[12px] outline-none placeholder:text-ink-faint lg:text-[13px]" />
                         </label>
 
-                        <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="mt-2 flex w-full items-center justify-between rounded-xl bg-[#F3F4F0] px-3 py-2 text-[12px] font-medium md:hidden">
+                        <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="mt-2 flex w-full items-center justify-between rounded-xl bg-sunken px-3 py-2 text-[12px] font-medium md:hidden">
                             Browse topics
                             <ChevronDown className={cn("h-4 w-4 transition-transform", open && "rotate-180")} />
                         </button>
@@ -60,7 +58,7 @@ export function DocsShell({ active, children }: { active?: string; children: Rea
                                 if (!items.length) return null
                                 return (
                                     <div key={s.key}>
-                                        <p className="px-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8A8E84]">{s.title}</p>
+                                        <p className="px-2 text-[13px] font-semibold text-ink-subtle">{s.title}</p>
                                         <ul className="mt-1.5 space-y-0.5">
                                             {items.map((slug) => {
                                                 const a = bySlug(slug)
@@ -74,7 +72,7 @@ export function DocsShell({ active, children }: { active?: string; children: Rea
                                                             onClick={() => setOpen(false)}
                                                             className={cn(
                                                                 "block rounded-lg border-l-2 px-2.5 py-1.5 text-[12.5px] transition-colors lg:text-[13px]",
-                                                                on ? "border-[#2B7FFF] bg-[#F5F9FF] font-medium text-[#171717]" : "border-transparent text-[#5C6058] hover:bg-[#F6F7F3] hover:text-[#171717]",
+                                                                on ? "border-[#2B7FFF] bg-[#F5F9FF] font-medium text-ink" : "border-transparent text-ink-muted hover:bg-surface hover:text-ink",
                                                             )}
                                                         >
                                                             {a.title}
@@ -86,7 +84,7 @@ export function DocsShell({ active, children }: { active?: string; children: Rea
                                     </div>
                                 )
                             })}
-                            {total === 0 && <p className="px-2 text-[12px] text-[#8A8E84]">No articles match &ldquo;{q}&rdquo;.</p>}
+                            {total === 0 && <p className="px-2 text-[12px] text-ink-subtle">No articles match &ldquo;{q}&rdquo;.</p>}
                         </nav>
                     </aside>
 

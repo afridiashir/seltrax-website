@@ -84,18 +84,18 @@ export function CategorySelect({ options, value, onChange }: { options: Option[]
                         show()
                     }
                 }}
-                className="flex w-full items-center gap-2.5 rounded-full border border-[#D9DCD3] bg-white px-4 py-2.5 text-left text-[14px] font-medium transition-colors hover:bg-[#F6F7F3]"
+                className="flex w-full items-center gap-2.5 rounded-lg border border-line-strong bg-white px-4 py-2.5 text-left text-[14px] font-medium transition-colors hover:bg-surface"
             >
                 <selected.icon className="h-4 w-4 shrink-0" />
                 <span className="min-w-0 flex-1 truncate">{selected.name}</span>
-                <span className="text-[12px] tabular-nums text-[#6B6F66]">{selected.count}</span>
-                <ChevronDown className={cn("h-4 w-4 shrink-0 text-[#5C6058] transition-transform", open && "rotate-180")} />
+                <span className="text-[12px] tabular-nums text-ink-muted">{selected.count}</span>
+                <ChevronDown className={cn("h-4 w-4 shrink-0 text-ink-muted transition-transform", open && "rotate-180")} />
             </button>
 
             {open && (
-                <div className="absolute inset-x-0 top-full mt-2 overflow-hidden rounded-2xl border border-[#E4E6DF] bg-white shadow-[0_24px_50px_-20px_rgba(0,0,0,0.35)]">
-                    <div className="flex items-center gap-2.5 border-b border-[#EEF0EA] px-4">
-                        <Search className="h-4 w-4 shrink-0 text-[#6B6F66]" />
+                <div className="absolute inset-x-0 top-full mt-2 overflow-hidden rounded-2xl border border-line bg-white shadow-[0_24px_50px_-20px_rgba(0,0,0,0.35)]">
+                    <div className="flex items-center gap-2.5 border-b border-line-soft px-4">
+                        <Search className="h-4 w-4 shrink-0 text-ink-muted" />
                         {/* 16px text on phones: anything smaller makes iOS zoom in on focus. */}
                         <input
                             autoFocus
@@ -114,7 +114,7 @@ export function CategorySelect({ options, value, onChange }: { options: Option[]
                                 setActive(0)
                             }}
                             onKeyDown={onKeyDown}
-                            className="w-full min-w-0 bg-transparent py-3 text-[16px] outline-none placeholder:text-[#6B6F66] sm:text-[14px]"
+                            className="w-full min-w-0 bg-transparent py-3 text-[16px] outline-none placeholder:text-ink-muted sm:text-[14px]"
                         />
                     </div>
                     <ul ref={list} id={`${id}-list`} role="listbox" aria-label="Design categories" className="max-h-[280px] overflow-y-auto p-1.5">
@@ -129,17 +129,17 @@ export function CategorySelect({ options, value, onChange }: { options: Option[]
                                 onMouseDown={(e) => e.preventDefault()}
                                 onMouseMove={() => i !== active && setActive(i)}
                                 onClick={() => pick(o.slug)}
-                                className={cn("flex cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2.5 text-[14px]", i === active && "bg-[#F3F4F0]", o.slug === value && "font-medium")}
+                                className={cn("flex cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2.5 text-[14px]", i === active && "bg-sunken", o.slug === value && "font-medium")}
                             >
-                                <o.icon className="h-4 w-4 shrink-0 text-[#3A3D37]" />
+                                <o.icon className="h-4 w-4 shrink-0 text-ink-soft" />
                                 <span className="min-w-0 flex-1 truncate">{o.name}</span>
                                 {o.slug === value && <Check className="h-4 w-4 shrink-0" />}
-                                <span className="text-[12px] tabular-nums text-[#6B6F66]">{o.count}</span>
+                                <span className="text-[12px] tabular-nums text-ink-muted">{o.count}</span>
                             </li>
                         ))}
                     </ul>
                     {matches.length === 0 && (
-                        <p role="status" className="px-4 pb-4 pt-1 text-[13px] text-[#6B6F66]">
+                        <p role="status" className="px-4 pb-4 pt-1 text-[13px] text-ink-muted">
                             No category matches “{query.trim()}”.
                         </p>
                     )}

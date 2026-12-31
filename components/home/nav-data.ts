@@ -115,5 +115,7 @@ export const NAV: NavItem[] = [
             { title: "Platform status", desc: "Live uptime and incident history.", href: "/health", icon: Activity, external: true },
         ],
     },
+    { label: "Designs", kind: "link", href: "/designs" },
+    { label: "Integrations", kind: "link", href: "/integrations" },
     { label: "Pricing", kind: "link", href: "/pricing" },
 ]

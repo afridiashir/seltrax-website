@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { AnimatePresence, motion } from "framer-motion"
 import {
@@ -37,7 +36,7 @@ import {
 import { cn } from "@/lib/utils"
 import { REGISTER_URL } from "@/lib/config"
 import { HomeNavbar } from "@/components/home/navbar"
-import { ACCENT, Container, Reveal, Serif, h2Class, shadow } from "@/components/home/ui"
+import { HeroBackdrop, ACCENT, Container, Reveal, Display, h2Class, shadow, SectionBadge } from "@/components/home/ui"
 
 const DEMO_URL = "https://calendar.app.google/gBGzD46JoktRZFa78"
 const ease = [0.22, 1, 0.36, 1] as const
@@ -52,41 +51,33 @@ const float = (delay: number) => ({
 export function OrdersHero() {
     return (
         <section className="relative">
-            <Image src="/landing/mist.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[center_40%]" />
-            <div className="absolute inset-x-0 top-0 h-[45%] bg-gradient-to-b from-white/70 to-transparent" />
-            <div
-                className="absolute inset-x-0 bottom-0 h-[55%]"
-                style={{
-                    background:
-                        "linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.12) 20%, rgba(255,255,255,0.38) 40%, rgba(255,255,255,0.68) 58%, rgba(255,255,255,0.9) 74%, #fff 88%, #fff 100%)",
-                }}
-            />
-            <div className="relative z-10">
+            <HeroBackdrop />
+            <div className="relative z-30">
                 <HomeNavbar />
                 <Container className="pb-10 pt-10 text-center lg:pb-14 lg:pt-16">
-                    <motion.span {...float(0)} className="inline-flex items-center gap-1.5 rounded-full bg-[#171717] px-3 py-1 text-[11px] font-medium text-white lg:text-[12px]">
+                    <motion.span {...float(0)} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-[11px] font-medium text-ink-soft lg:text-[12px]">
                         <ClipboardList className="h-3 w-3" style={{ color: ACCENT }} />
                         Orders
                     </motion.span>
-                    <motion.h1 {...float(0.05)} className="mx-auto mt-4 max-w-[860px] text-[36px] font-semibold leading-[1.02] tracking-[-0.03em] sm:text-[50px] lg:text-[64px]">
-                        Every Order,
+                    <motion.h1 {...float(0.05)} className="mx-auto mt-4 max-w-[860px] text-[36px] font-semibold leading-[1.08] tracking-[-0.01em] sm:text-[50px] lg:text-[64px]">
+                        Every order,
                         <br />
-                        <Serif>One Clear Inbox</Serif>
+                        <Display>one clear inbox</Display>
                     </motion.h1>
-                    <motion.p {...float(0.1)} className="mx-auto mt-4 max-w-[580px] text-[12px] leading-relaxed text-[#3A3D37] lg:text-[15px]">
+                    <motion.p {...float(0.1)} className="mx-auto mt-4 max-w-[580px] text-[14px] leading-relaxed text-ink-soft lg:text-[15px]">
                         New, confirmed, dispatched, delivered, returned — every order sits in the stage it&apos;s actually in, with
                         the customer, the courier, the cash and the history on one screen. Work through a day&apos;s orders in
                         minutes, not a spreadsheet afternoon.
                     </motion.p>
                     <motion.div {...float(0.15)} className="mt-6 flex flex-wrap items-center justify-center gap-2">
-                        <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-full bg-[#171717] px-5 py-2.5 text-[12px] font-medium text-white transition-colors hover:bg-black lg:text-[14px]">
-                            Start Free Trial <ArrowUpRight className="h-3.5 w-3.5" />
+                        <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-lg bg-ink px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-black shadow-button">
+                            Start free trial <ArrowUpRight className="h-3.5 w-3.5" />
                         </Link>
-                        <a href="#inbox" className="inline-flex items-center gap-1 rounded-full bg-white/70 px-4 py-2.5 text-[12px] font-medium backdrop-blur transition-colors hover:bg-white lg:px-5 lg:text-[14px]">
+                        <a href="#inbox" className="inline-flex items-center gap-1 rounded-lg border border-line-strong bg-white px-4 py-2.5 text-[14px] font-medium transition-colors hover:bg-surface lg:px-5">
                             Try the inbox
                         </a>
                     </motion.div>
-                    <motion.ul {...float(0.2)} className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-1.5 text-[10px] text-[#5C6058] lg:text-[12px]">
+                    <motion.ul {...float(0.2)} className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-1.5 text-[10px] text-ink-muted lg:text-[12px]">
                         {["Stages that match COD reality", "Bulk confirm, dispatch, print", "Full history on every order", "Same inbox in the mobile app"].map((t) => (
                             <li key={t} className="inline-flex items-center gap-1">
                                 <Check className="h-3 w-3" style={{ color: ACCENT }} /> {t}
@@ -106,10 +97,10 @@ const stageOrder: Stage[] = ["New", "Confirmed", "Dispatched", "Delivered", "Ret
 const stageStyle: Record<Stage, string> = {
     New: "bg-[#FFF4E5] text-[#B25E09]",
     Confirmed: "bg-[#E8F0FF] text-[#1D5FCC]",
-    Dispatched: "bg-[#F3F4F0] text-[#3A3D37]",
+    Dispatched: "bg-sunken text-ink-soft",
     Delivered: "bg-[#E6F4EC] text-[#0F7A44]",
     Returned: "bg-[#FDECEC] text-[#B42318]",
-    Cancelled: "bg-[#F3F4F0] text-[#8A8E84]",
+    Cancelled: "bg-sunken text-ink-subtle",
 }
 
 type Event = { t: string; label: string }
@@ -197,26 +188,26 @@ export function OrdersInbox() {
         <Container>
             <section id="inbox" className="scroll-mt-6 pb-6 pt-8 lg:pt-12">
                 <Reveal>
-                    <div className={`relative overflow-hidden rounded-2xl border border-[#E4E6DF] bg-white ${shadow}`}>
+                    <div className={`relative overflow-hidden rounded-2xl border border-line bg-white ${shadow}`}>
                         {/* Toolbar */}
-                        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EEF0EA] px-4 py-3">
+                        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line-soft px-4 py-3">
                             <div className="flex items-center gap-2">
                                 <p className="text-[13px] font-semibold lg:text-[15px]">Orders</p>
-                                <span className="rounded-full bg-[#F3F4F0] px-2 py-0.5 text-[10px] text-[#5C6058]">{orders.length}</span>
+                                <span className="rounded-full bg-sunken px-2 py-0.5 text-[10px] text-ink-muted">{orders.length}</span>
                             </div>
                             <div className="flex flex-1 items-center justify-end gap-2">
-                                <label className="flex w-full max-w-[260px] items-center gap-1.5 rounded-full border border-[#E4E6DF] px-3 py-1.5">
-                                    <Search className="h-3.5 w-3.5 text-[#8A8E84]" />
-                                    <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search order, name, city, phone" className="w-full bg-transparent text-[11px] outline-none placeholder:text-[#B5B9B0] lg:text-[12px]" />
+                                <label className="flex w-full max-w-[260px] items-center gap-1.5 rounded-lg border border-line px-3 py-1.5">
+                                    <Search className="h-3.5 w-3.5 text-ink-subtle" />
+                                    <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search order, name, city, phone" className="w-full bg-transparent text-[11px] outline-none placeholder:text-ink-faint lg:text-[12px]" />
                                 </label>
-                                <button type="button" onClick={reset} className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#D9DCD3] px-2.5 py-1.5 text-[10px] font-medium transition-colors hover:bg-[#F3F4F0]">
+                                <button type="button" onClick={reset} className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-line-strong px-2.5 py-1.5 text-[10px] font-medium transition-colors hover:bg-sunken bg-white">
                                     <RotateCcw className="h-3 w-3" /> Reset
                                 </button>
                             </div>
                         </div>
 
                         {/* Stage tabs */}
-                        <div role="tablist" className="flex gap-1 overflow-x-auto border-b border-[#EEF0EA] px-3 py-2">
+                        <div role="tablist" className="flex gap-1 overflow-x-auto border-b border-line-soft px-3 py-2">
                             {(["All", ...stageOrder] as const).map((s) => (
                                 <button
                                     key={s}
@@ -226,22 +217,22 @@ export function OrdersInbox() {
                                         setTab(s)
                                         setSel(new Set())
                                     }}
-                                    className={cn("relative inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-medium lg:text-[12px]", tab === s ? "text-white" : "text-[#5C6058] hover:bg-[#F3F4F0]")}
+                                    className={cn("relative inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-medium lg:text-[12px]", tab === s ? "text-white" : "text-ink-muted hover:bg-sunken")}
                                 >
-                                    {tab === s && <motion.span layoutId="orders-tab" className="absolute inset-0 rounded-full bg-[#171717]" transition={{ duration: 0.2, ease }} />}
+                                    {tab === s && <motion.span layoutId="orders-tab" className="absolute inset-0 rounded-lg bg-ink" transition={{ duration: 0.2, ease }} />}
                                     <span className="relative">{s}</span>
-                                    <span className={cn("relative rounded-full px-1.5 text-[9px] tabular-nums", tab === s ? "bg-white/20" : "bg-[#F3F4F0]")}>{counts[s]}</span>
+                                    <span className={cn("relative rounded-full px-1.5 text-[9px] tabular-nums", tab === s ? "bg-white/20" : "bg-sunken")}>{counts[s]}</span>
                                 </button>
                             ))}
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_300px] lg:grid-cols-[minmax(0,1fr)_340px]">
                             {/* List */}
-                            <div className="min-w-0 border-[#EEF0EA] md:border-r">
+                            <div className="min-w-0 border-line-soft md:border-r">
                                 <AnimatePresence>
                                     {selected.length > 0 && (
                                         <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.2, ease }} className="overflow-hidden">
-                                            <div className="flex flex-wrap items-center gap-2 bg-[#171717] px-4 py-2 text-white">
+                                            <div className="flex flex-wrap items-center gap-2 bg-ink px-4 py-2 text-white">
                                                 <span className="text-[11px] font-medium">{selected.length} selected</span>
                                                 <span className="mx-1 h-4 w-px bg-white/20" />
                                                 <button type="button" onClick={() => move(selected, "Confirmed", "Confirmed (bulk)")} className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-medium hover:bg-white/20"><CheckCheck className="h-3 w-3" /> Confirm</button>
@@ -253,8 +244,8 @@ export function OrdersInbox() {
                                     )}
                                 </AnimatePresence>
 
-                                <div className="flex items-center gap-3 border-b border-[#EEF0EA] px-4 py-2 text-[10px] text-[#8A8E84] lg:text-[11px]">
-                                    <input type="checkbox" aria-label="Select all" checked={allOn} onChange={toggleAll} className="h-3.5 w-3.5 accent-[#171717]" />
+                                <div className="flex items-center gap-3 border-b border-line-soft px-4 py-2 text-[10px] text-ink-subtle lg:text-[11px]">
+                                    <input type="checkbox" aria-label="Select all" checked={allOn} onChange={toggleAll} className="h-3.5 w-3.5 accent-ink" />
                                     <span className="w-12">Order</span>
                                     <span className="flex-1">Customer</span>
                                     <span className="hidden w-20 text-right sm:block">Total</span>
@@ -264,7 +255,7 @@ export function OrdersInbox() {
                                 <ul className="max-h-[420px] min-h-[300px] overflow-y-auto">
                                     <AnimatePresence initial={false}>
                                         {rows.length === 0 && (
-                                            <motion.li key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="px-4 py-14 text-center text-[11px] text-[#8A8E84]">
+                                            <motion.li key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="px-4 py-14 text-center text-[11px] text-ink-subtle">
                                                 No orders here. {tab === "New" ? "Everything's been confirmed." : "Try another stage."}
                                             </motion.li>
                                         )}
@@ -277,16 +268,16 @@ export function OrdersInbox() {
                                                 exit={{ opacity: 0, x: -12 }}
                                                 transition={{ duration: 0.2, ease }}
                                                 onClick={() => setOpen(o.id)}
-                                                className={cn("flex cursor-pointer items-center gap-3 border-b border-[#EEF0EA] px-4 py-2.5 text-[11px] transition-colors lg:text-[12px]", open === o.id ? "bg-[#F6F7F3]" : "hover:bg-[#FAFBF8]")}
+                                                className={cn("flex cursor-pointer items-center gap-3 border-b border-line-soft px-4 py-2.5 text-[11px] transition-colors lg:text-[12px]", open === o.id ? "bg-surface" : "hover:bg-surface")}
                                             >
-                                                <input type="checkbox" aria-label={`Select order ${o.id}`} checked={sel.has(o.id)} onClick={(e) => e.stopPropagation()} onChange={() => toggle(o.id)} className="h-3.5 w-3.5 accent-[#171717]" />
+                                                <input type="checkbox" aria-label={`Select order ${o.id}`} checked={sel.has(o.id)} onClick={(e) => e.stopPropagation()} onChange={() => toggle(o.id)} className="h-3.5 w-3.5 accent-ink" />
                                                 <span className="w-12 font-medium">#{o.id}</span>
                                                 <span className="min-w-0 flex-1">
                                                     <span className="flex items-center gap-1.5">
                                                         <span className="truncate font-medium">{o.customer}</span>
                                                         {o.tag && <span className={cn("shrink-0 rounded px-1 py-px text-[8.5px] font-semibold", o.tag === "Flagged" ? "bg-[#FDECEC] text-[#B42318]" : "bg-[#E8F0FF] text-[#1D5FCC]")}>{o.tag}</span>}
                                                     </span>
-                                                    <span className="block truncate text-[10px] text-[#8A8E84] lg:text-[11px]">{o.city} · {o.placed}</span>
+                                                    <span className="block truncate text-[10px] text-ink-subtle lg:text-[11px]">{o.city} · {o.placed}</span>
                                                 </span>
                                                 <span className="hidden w-20 text-right tabular-nums sm:block">{rs(o.amount)}</span>
                                                 <span className="w-20 text-right">
@@ -299,47 +290,47 @@ export function OrdersInbox() {
                             </div>
 
                             {/* Detail */}
-                            <div className="border-t border-[#EEF0EA] md:border-t-0">
+                            <div className="border-t border-line-soft md:border-t-0">
                                 <AnimatePresence mode="wait" initial={false}>
                                     {active ? (
                                         <motion.div key={active.id} initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -6 }} transition={{ duration: 0.2, ease }} className="p-4">
                                             <div className="flex items-start justify-between gap-2">
                                                 <div>
                                                     <p className="text-[14px] font-semibold lg:text-[16px]">Order #{active.id}</p>
-                                                    <p className="text-[10px] text-[#8A8E84] lg:text-[11px]">Placed {active.placed} · Cash on Delivery</p>
+                                                    <p className="text-[10px] text-ink-subtle lg:text-[11px]">Placed {active.placed} · Cash on Delivery</p>
                                                 </div>
                                                 <span className={cn("rounded-full px-2 py-0.5 text-[10px] font-semibold", stageStyle[active.stage])}>{active.stage}</span>
                                             </div>
 
-                                            <div className="mt-3 rounded-xl bg-[#F6F7F3] p-3 text-[11px] lg:text-[12px]">
+                                            <div className="mt-3 rounded-xl bg-surface p-3 text-[11px] lg:text-[12px]">
                                                 <div className="flex items-center gap-2">
-                                                    <span className="grid h-7 w-7 place-items-center rounded-full bg-white ring-1 ring-[#E4E6DF]"><UserRound className="h-3.5 w-3.5" /></span>
+                                                    <span className="grid h-7 w-7 place-items-center rounded-full bg-white ring-1 ring-line"><UserRound className="h-3.5 w-3.5" /></span>
                                                     <div className="leading-tight">
                                                         <p className="font-semibold">{active.customer}</p>
-                                                        <p className="text-[10px] text-[#8A8E84]">{active.phone} · {active.city}</p>
+                                                        <p className="text-[10px] text-ink-subtle">{active.phone} · {active.city}</p>
                                                     </div>
                                                 </div>
                                                 <div className="mt-2 flex flex-wrap gap-1.5 text-[9.5px] lg:text-[10px]">
-                                                    <span className="rounded-full bg-white px-2 py-0.5 ring-1 ring-[#E4E6DF]">{active.repeat} previous orders</span>
-                                                    <span className={cn("rounded-full px-2 py-0.5", active.refusals > 0 ? "bg-[#FDECEC] text-[#B42318]" : "bg-white ring-1 ring-[#E4E6DF]")}>{active.refusals} refusals</span>
+                                                    <span className="rounded-full bg-white px-2 py-0.5 ring-1 ring-line">{active.repeat} previous orders</span>
+                                                    <span className={cn("rounded-full px-2 py-0.5", active.refusals > 0 ? "bg-[#FDECEC] text-[#B42318]" : "bg-white ring-1 ring-line")}>{active.refusals} refusals</span>
                                                 </div>
                                             </div>
 
-                                            <div className="mt-3 flex items-center justify-between rounded-xl border border-[#EEF0EA] px-3 py-2 text-[11px] lg:text-[12px]">
+                                            <div className="mt-3 flex items-center justify-between rounded-xl border border-line-soft px-3 py-2 text-[11px] lg:text-[12px]">
                                                 <span className="truncate">{active.items}</span>
                                                 <span className="shrink-0 font-semibold tabular-nums">{rs(active.amount)}</span>
                                             </div>
                                             {active.courier && (
-                                                <p className="mt-1.5 inline-flex items-center gap-1 text-[10px] text-[#5C6058] lg:text-[11px]"><Truck className="h-3 w-3" /> {active.courier}</p>
+                                                <p className="mt-1.5 inline-flex items-center gap-1 text-[10px] text-ink-muted lg:text-[11px]"><Truck className="h-3 w-3" /> {active.courier}</p>
                                             )}
 
-                                            <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8A8E84]">History</p>
+                                            <p className="mt-4 text-[13px] font-semibold text-ink-subtle">History</p>
                                             <ol className="mt-2 space-y-2">
                                                 {active.history.map((h, i) => (
                                                     <li key={i} className="flex gap-2.5 text-[10.5px] lg:text-[11.5px]">
-                                                        <span className="mt-1 h-2 w-2 shrink-0 rounded-full" style={{ background: i === active.history.length - 1 ? ACCENT : "#D5D8CF" }} />
+                                                        <span className="mt-1 h-2 w-2 shrink-0 rounded-full" style={{ background: i === active.history.length - 1 ? ACCENT : "#D6D6D6" }} />
                                                         <span className="flex-1">{h.label}</span>
-                                                        <span className="shrink-0 text-[#8A8E84]">{h.t}</span>
+                                                        <span className="shrink-0 text-ink-subtle">{h.t}</span>
                                                     </li>
                                                 ))}
                                             </ol>
@@ -347,25 +338,25 @@ export function OrdersInbox() {
                                             <div className="mt-4 flex flex-wrap gap-1.5">
                                                 {active.stage === "New" && (
                                                     <>
-                                                        <button type="button" onClick={() => move([active.id], "Confirmed", "Confirmed by call")} className="inline-flex items-center gap-1 rounded-full bg-[#171717] px-3 py-1.5 text-[10.5px] font-medium text-white hover:bg-black"><Phone className="h-3 w-3" /> Confirm</button>
-                                                        <button type="button" onClick={() => move([active.id], "Cancelled", "Cancelled — not confirmed")} className="inline-flex items-center gap-1 rounded-full border border-[#D9DCD3] px-3 py-1.5 text-[10.5px] font-medium hover:bg-[#F3F4F0]"><Ban className="h-3 w-3" /> Cancel</button>
+                                                        <button type="button" onClick={() => move([active.id], "Confirmed", "Confirmed by call")} className="inline-flex items-center gap-1 rounded-lg bg-ink px-3 py-1.5 text-[10.5px] font-medium text-white hover:bg-black shadow-button"><Phone className="h-3 w-3" /> Confirm</button>
+                                                        <button type="button" onClick={() => move([active.id], "Cancelled", "Cancelled — not confirmed")} className="inline-flex items-center gap-1 rounded-lg border border-line-strong px-3 py-1.5 text-[10.5px] font-medium hover:bg-sunken bg-white"><Ban className="h-3 w-3" /> Cancel</button>
                                                     </>
                                                 )}
                                                 {active.stage === "Confirmed" && (
-                                                    <button type="button" onClick={() => move([active.id], "Dispatched", "Booked with Leopards")} className="inline-flex items-center gap-1 rounded-full bg-[#171717] px-3 py-1.5 text-[10.5px] font-medium text-white hover:bg-black"><Truck className="h-3 w-3" /> Dispatch</button>
+                                                    <button type="button" onClick={() => move([active.id], "Dispatched", "Booked with Leopards")} className="inline-flex items-center gap-1 rounded-lg bg-ink px-3 py-1.5 text-[10.5px] font-medium text-white hover:bg-black shadow-button"><Truck className="h-3 w-3" /> Dispatch</button>
                                                 )}
                                                 {active.stage === "Dispatched" && (
                                                     <>
-                                                        <button type="button" onClick={() => move([active.id], "Delivered", `Delivered · ${rs(active.amount)} collected`)} className="inline-flex items-center gap-1 rounded-full bg-[#171717] px-3 py-1.5 text-[10.5px] font-medium text-white hover:bg-black"><PackageCheck className="h-3 w-3" /> Mark delivered</button>
-                                                        <button type="button" onClick={() => move([active.id], "Returned", "Refused at door · returned")} className="inline-flex items-center gap-1 rounded-full border border-[#D9DCD3] px-3 py-1.5 text-[10.5px] font-medium hover:bg-[#F3F4F0]"><PackageX className="h-3 w-3" /> Returned</button>
+                                                        <button type="button" onClick={() => move([active.id], "Delivered", `Delivered · ${rs(active.amount)} collected`)} className="inline-flex items-center gap-1 rounded-lg bg-ink px-3 py-1.5 text-[10.5px] font-medium text-white hover:bg-black shadow-button"><PackageCheck className="h-3 w-3" /> Mark delivered</button>
+                                                        <button type="button" onClick={() => move([active.id], "Returned", "Refused at door · returned")} className="inline-flex items-center gap-1 rounded-lg border border-line-strong px-3 py-1.5 text-[10.5px] font-medium hover:bg-sunken bg-white"><PackageX className="h-3 w-3" /> Returned</button>
                                                     </>
                                                 )}
-                                                <button type="button" onClick={() => flash(`Note added to #${active.id}`)} className="inline-flex items-center gap-1 rounded-full border border-[#D9DCD3] px-3 py-1.5 text-[10.5px] font-medium hover:bg-[#F3F4F0]"><StickyNote className="h-3 w-3" /> Note</button>
-                                                <button type="button" onClick={() => flash(`WhatsApp opened for ${active.customer}`)} className="inline-flex items-center gap-1 rounded-full border border-[#D9DCD3] px-3 py-1.5 text-[10.5px] font-medium hover:bg-[#F3F4F0]"><MessageSquare className="h-3 w-3" /> Message</button>
+                                                <button type="button" onClick={() => flash(`Note added to #${active.id}`)} className="inline-flex items-center gap-1 rounded-lg border border-line-strong px-3 py-1.5 text-[10.5px] font-medium hover:bg-sunken bg-white"><StickyNote className="h-3 w-3" /> Note</button>
+                                                <button type="button" onClick={() => flash(`WhatsApp opened for ${active.customer}`)} className="inline-flex items-center gap-1 rounded-lg border border-line-strong px-3 py-1.5 text-[10.5px] font-medium hover:bg-sunken bg-white"><MessageSquare className="h-3 w-3" /> Message</button>
                                             </div>
                                         </motion.div>
                                     ) : (
-                                        <p className="p-6 text-center text-[11px] text-[#8A8E84]">Select an order to see its details.</p>
+                                        <p className="p-6 text-center text-[11px] text-ink-subtle">Select an order to see its details.</p>
                                     )}
                                 </AnimatePresence>
                             </div>
@@ -373,13 +364,13 @@ export function OrdersInbox() {
 
                         <AnimatePresence>
                             {toast && (
-                                <motion.div key={toast} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }} className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-[#171717] px-3.5 py-1.5 text-[11px] font-medium text-white shadow-lg">
+                                <motion.div key={toast} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }} className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-lg bg-ink px-3.5 py-1.5 text-[11px] font-medium text-white shadow-lg">
                                     {toast}
                                 </motion.div>
                             )}
                         </AnimatePresence>
                     </div>
-                    <p className="mt-3 text-center text-[10px] text-[#8A8E84] lg:text-[11px]">Click an order to open it, tick several for bulk actions, or move one through its stages from the detail panel.</p>
+                    <p className="mt-3 text-center text-[10px] text-ink-subtle lg:text-[11px]">Click an order to open it, tick several for bulk actions, or move one through its stages from the detail panel.</p>
                 </Reveal>
             </section>
         </Container>
@@ -402,24 +393,22 @@ export function Stages() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">Stages that match reality</Serif>
-                        <span className="block font-semibold">Where Every Order Actually Is</span>
-                    </h2>
-                    <p className="mx-auto mt-4 max-w-[600px] text-center text-[12px] leading-relaxed text-[#6B6F66] lg:text-[14px]">
+                    <SectionBadge>Stages that match reality</SectionBadge>
+                    <h2 className={h2Class}>Where every order actually is</h2>
+                    <p className="mx-auto mt-4 max-w-[600px] text-center text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">
                         &ldquo;Paid&rdquo; and &ldquo;fulfilled&rdquo; don&apos;t describe a cash-on-delivery order. These stages do — and each one tells you exactly what needs doing next.
                     </p>
                 </Reveal>
                 <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-4">
                     {stageInfo.map((s, i) => (
                         <Reveal key={s.stage} delay={i * 0.05}>
-                            <div className="h-full rounded-2xl border border-[#E4E6DF] bg-[#F6F7F3] p-5">
+                            <div className="h-full rounded-2xl border border-line bg-white p-5">
                                 <div className="flex items-center justify-between">
-                                    <span className="grid h-9 w-9 place-items-center rounded-lg bg-[#171717] text-white"><s.icon className="h-4 w-4" /></span>
+                                    <span className="grid h-9 w-9 place-items-center rounded-lg bg-ink text-white"><s.icon className="h-4 w-4" /></span>
                                     <span className={cn("rounded-full px-2 py-0.5 text-[10px] font-semibold", stageStyle[s.stage])}>{s.stage}</span>
                                 </div>
-                                <p className="mt-4 text-[11px] leading-relaxed text-[#3A3D37] lg:text-[13px]">{s.desc}</p>
-                                <p className="mt-3 inline-flex items-center gap-1 text-[10px] font-medium text-[#5C6058] lg:text-[11px]">
+                                <p className="mt-4 text-[14px] leading-relaxed text-ink-soft lg:text-[15px]">{s.desc}</p>
+                                <p className="mt-3 inline-flex items-center gap-1 text-[10px] font-medium text-ink-muted lg:text-[11px]">
                                     Next <ArrowUpRight className="h-3 w-3" /> {s.next}
                                 </p>
                             </div>
@@ -512,25 +501,23 @@ export function OrdersDetails() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">In depth</Serif>
-                        <span className="block font-semibold">How Order Management Works</span>
-                    </h2>
+                    <SectionBadge>In depth</SectionBadge>
+                    <h2 className={h2Class}>How order management works</h2>
                 </Reveal>
                 <div className="mt-10 space-y-6 lg:mt-14 lg:space-y-8">
                     {details.map((d, i) => (
                         <Reveal key={d.title} delay={0.04}>
-                            <article className={cn("grid grid-cols-1 gap-6 rounded-2xl border border-[#E4E6DF] bg-[#F6F7F3] p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-10 lg:p-8", i % 2 === 1 && "md:[&>*:first-child]:order-2")}>
+                            <article className={cn("grid grid-cols-1 gap-6 rounded-2xl border border-line bg-white p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-10 lg:p-8", i % 2 === 1 && "md:[&>*:first-child]:order-2")}>
                                 <div>
-                                    <span className="grid h-9 w-9 place-items-center rounded-lg bg-[#171717] text-white"><d.icon className="h-4 w-4" /></span>
-                                    <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8A8E84]">{d.kicker}</p>
+                                    <span className="grid h-9 w-9 place-items-center rounded-lg bg-ink text-white"><d.icon className="h-4 w-4" /></span>
+                                    <p className="mt-4 text-[13px] font-semibold text-ink-subtle">{d.kicker}</p>
                                     <h3 className="mt-1 text-[20px] font-semibold leading-tight tracking-[-0.02em] lg:text-[26px]">{d.title}</h3>
-                                    <p className="mt-3 text-[11px] leading-relaxed text-[#6B6F66] lg:text-[13.5px]">{d.intro}</p>
+                                    <p className="mt-3 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">{d.intro}</p>
                                 </div>
                                 <dl className="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
                                     {d.specs.map((s) => (
-                                        <div key={s.k} className="flex items-baseline justify-between gap-3 border-b border-[#E4E6DF] py-2.5 text-[11px] lg:text-[12.5px]">
-                                            <dt className="shrink-0 text-[#8A8E84]">{s.k}</dt>
+                                        <div key={s.k} className="flex items-baseline justify-between gap-3 border-b border-line py-2.5 text-[11px] lg:text-[12.5px]">
+                                            <dt className="shrink-0 text-ink-subtle">{s.k}</dt>
                                             <dd className="text-right font-medium">{s.v}</dd>
                                         </div>
                                     ))}
@@ -560,21 +547,19 @@ export function DayInInbox() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">A day in the inbox</Serif>
-                        <span className="block font-semibold">Orders Done Before Lunch</span>
-                    </h2>
+                    <SectionBadge>A day in the inbox</SectionBadge>
+                    <h2 className={h2Class}>Orders done before lunch</h2>
                 </Reveal>
                 <Reveal className="mx-auto mt-10 max-w-[760px] lg:mt-14">
                     <ol className="relative">
-                        <span className="absolute left-[19px] top-2 h-[calc(100%-1rem)] w-[2px] bg-[#EEF0EA]" />
+                        <span className="absolute left-[19px] top-2 h-[calc(100%-1rem)] w-[2px] bg-line-soft" />
                         {day.map((d, i) => (
                             <motion.li key={d.title} initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.4, delay: i * 0.06, ease }} className="relative flex gap-4 pb-6 last:pb-0">
-                                <span className="relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#171717] text-white"><d.icon className="h-4 w-4" /></span>
+                                <span className="relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink text-white"><d.icon className="h-4 w-4" /></span>
                                 <div className="pt-1">
-                                    <p className="text-[10px] font-semibold uppercase tracking-[0.12em]" style={{ color: ACCENT }}>{d.t}</p>
+                                    <p className="text-[13px] font-semibold" style={{ color: ACCENT }}>{d.t}</p>
                                     <p className="mt-0.5 text-[14px] font-semibold lg:text-[16px]">{d.title}</p>
-                                    <p className="mt-1 text-[11px] leading-relaxed text-[#6B6F66] lg:text-[13px]">{d.desc}</p>
+                                    <p className="mt-1 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">{d.desc}</p>
                                 </div>
                             </motion.li>
                         ))}
@@ -609,18 +594,16 @@ export function OrdersSpec() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">Spec sheet</Serif>
-                        <span className="block font-semibold">Orders, Itemised</span>
-                    </h2>
+                    <SectionBadge>Spec sheet</SectionBadge>
+                    <h2 className={h2Class}>Orders, itemised</h2>
                 </Reveal>
                 <Reveal className="mt-8 lg:mt-12">
-                    <div className="overflow-hidden rounded-2xl border border-[#E4E6DF]">
+                    <div className="overflow-hidden rounded-2xl border border-line bg-white">
                         <table className="w-full border-collapse text-[11px] lg:text-[13px]">
                             <tbody>
                                 {sheet.map(([k, v], i) => (
-                                    <tr key={k} className={i % 2 === 0 ? "bg-white" : "bg-[#F6F7F3]"}>
-                                        <th scope="row" className="w-2/5 px-4 py-3 text-left font-medium text-[#5C6058] lg:px-6">{k}</th>
+                                    <tr key={k} className={i % 2 === 0 ? "bg-white" : "bg-surface"}>
+                                        <th scope="row" className="w-2/5 px-4 py-3 text-left font-medium text-ink-muted lg:px-6">{k}</th>
                                         <td className="px-4 py-3 font-medium lg:px-6">{v}</td>
                                     </tr>
                                 ))}
@@ -646,8 +629,8 @@ const rows: { row: string; s: Cell; sh: Cell; w: Cell }[] = [
 ]
 function CellIcon({ v }: { v: Cell }) {
     if (v === "yes") return <span className="inline-grid h-6 w-6 place-items-center rounded-full text-white" style={{ background: ACCENT }}><Check className="h-3.5 w-3.5" /></span>
-    if (v === "partial") return <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-[#E6E8E2] text-[#5C6058]"><Minus className="h-3.5 w-3.5" /></span>
-    return <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-[#F3F4F0] text-[#8A8E84]"><X className="h-3.5 w-3.5" /></span>
+    if (v === "partial") return <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-line text-ink-muted"><Minus className="h-3.5 w-3.5" /></span>
+    return <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-sunken text-ink-subtle"><X className="h-3.5 w-3.5" /></span>
 }
 
 export function OrdersComparison() {
@@ -655,29 +638,27 @@ export function OrdersComparison() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">Side by side</Serif>
-                        <span className="block font-semibold">Orders on Seltrax vs Elsewhere</span>
-                    </h2>
+                    <SectionBadge>Side by side</SectionBadge>
+                    <h2 className={h2Class}>Orders on Seltrax vs elsewhere</h2>
                 </Reveal>
                 <Reveal className="mt-8 lg:mt-12">
-                    <div className="overflow-x-auto rounded-2xl border border-[#E4E6DF]">
-                        <table className="w-full min-w-[560px] border-collapse text-[11px] lg:text-[13px]">
+                    <div className="overflow-x-auto rounded-2xl border border-line bg-white">
+                        <table className="w-full sm:min-w-[560px] border-collapse text-[11px] lg:text-[13px]">
                             <thead>
-                                <tr className="border-b border-[#E4E6DF] bg-[#F6F7F3]">
-                                    <th className="px-4 py-3 text-left font-medium text-[#8A8E84] lg:px-6">Order management</th>
-                                    <th className="px-4 py-3 text-center font-semibold lg:px-6">Seltrax</th>
-                                    <th className="px-4 py-3 text-center font-medium text-[#8A8E84] lg:px-6">Shopify</th>
-                                    <th className="px-4 py-3 text-center font-medium text-[#8A8E84] lg:px-6">WooCommerce</th>
+                                <tr className="border-b border-line bg-surface">
+                                    <th className="py-3 pl-4 pr-1.5 text-left font-medium text-ink-subtle sm:px-4 lg:px-6">Order management</th>
+                                    <th className="px-1.5 py-3 text-center font-semibold sm:px-4 lg:px-6">Seltrax</th>
+                                    <th className="px-1.5 py-3 text-center font-medium text-ink-subtle sm:px-4 lg:px-6">Shopify</th>
+                                    <th className="px-1.5 py-3 text-center font-medium text-ink-subtle sm:px-4 lg:px-6">WooCommerce</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {rows.map((r) => (
-                                    <tr key={r.row} className="border-b border-[#EEF0EA] last:border-b-0">
-                                        <td className="px-4 py-3 lg:px-6">{r.row}</td>
-                                        <td className="px-4 py-3 text-center lg:px-6"><CellIcon v={r.s} /></td>
-                                        <td className="px-4 py-3 text-center lg:px-6"><CellIcon v={r.sh} /></td>
-                                        <td className="px-4 py-3 text-center lg:px-6"><CellIcon v={r.w} /></td>
+                                    <tr key={r.row} className="border-b border-line-soft last:border-b-0">
+                                        <td className="py-3 pl-4 pr-1.5 sm:px-4 lg:px-6">{r.row}</td>
+                                        <td className="px-1.5 py-3 text-center sm:px-4 lg:px-6"><CellIcon v={r.s} /></td>
+                                        <td className="px-1.5 py-3 text-center sm:px-4 lg:px-6"><CellIcon v={r.sh} /></td>
+                                        <td className="px-1.5 py-3 text-center sm:px-4 lg:px-6"><CellIcon v={r.w} /></td>
                                     </tr>
                                 ))}
                             </tbody>
@@ -705,24 +686,21 @@ export function OrdersFAQ() {
         <Container>
             <section className="pb-16 pt-14 lg:pb-24 lg:pt-24">
                 <Reveal className="mx-auto max-w-[760px]">
-                    <h2 className={h2Class}>
-                        <Serif className="block">Questions</Serif>
-                        <span className="block font-semibold">About Orders</span>
-                    </h2>
-                    <ul className="mt-8">
+                    <SectionBadge>FAQ</SectionBadge>
+                    <h2 className={h2Class}>Questions about orders</h2>
+                    <ul className="mt-8 rounded-2xl border border-line bg-white px-5 shadow-card lg:px-7">
                         {faqs.map((f, i) => {
                             const on = open === i
                             return (
-                                <li key={f.q} className={cn(i > 0 && "border-t border-[#EEF0EA]")}>
-                                    <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : i)} className="flex w-full items-start gap-3 py-3.5 text-left text-[12px] font-medium transition-colors hover:text-[#5C6058] lg:py-4 lg:text-[15px]">
-                                        <span className="w-4 shrink-0 tabular-nums lg:w-6">{i + 1}.</span>
+                                <li key={f.q} className={cn(i > 0 && "border-t border-line-soft")}>
+                                    <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : i)} className="flex w-full items-start gap-3 py-3.5 text-left text-[12px] font-medium transition-colors hover:text-ink-muted lg:py-4 lg:text-[15px]">
                                         <span className="flex-1">{f.q}</span>
-                                        <span className="mt-0.5 text-[14px] leading-none text-[#8A8E84] transition-transform lg:text-[18px]" style={{ transform: on ? "rotate(45deg)" : "none" }}>+</span>
+                                        <span className="mt-0.5 text-[14px] leading-none text-ink-subtle transition-transform lg:text-[18px]" style={{ transform: on ? "rotate(45deg)" : "none" }}>+</span>
                                     </button>
                                     <AnimatePresence initial={false}>
                                         {on && (
                                             <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25 }} className="overflow-hidden">
-                                                <p className="pb-4 pl-7 pr-6 text-[11px] leading-relaxed text-[#6B6F66] lg:pl-9 lg:text-[13px]">{f.a}</p>
+                                                <p className="pb-5 pr-6 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">{f.a}</p>
                                             </motion.div>
                                         )}
                                     </AnimatePresence>
@@ -731,16 +709,16 @@ export function OrdersFAQ() {
                         })}
                     </ul>
                     <div className="mt-8 flex flex-wrap justify-center gap-2">
-                        <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-full bg-[#171717] px-4 py-2 text-[12px] font-medium text-white transition-colors hover:bg-black">
+                        <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-lg bg-ink px-4 py-2 text-[14px] font-medium text-white transition-colors hover:bg-black shadow-button">
                             Start taking orders <ArrowUpRight className="h-3.5 w-3.5" />
                         </Link>
-                        <Link href="/courier-dispatch" className="inline-flex items-center gap-1 rounded-full border border-[#D9DCD3] px-4 py-2 text-[12px] font-medium transition-colors hover:bg-[#F3F4F0]">
+                        <Link href="/courier-dispatch" className="inline-flex items-center gap-1 rounded-lg border border-line-strong px-4 py-2 text-[14px] font-medium transition-colors hover:bg-sunken bg-white">
                             <Truck className="h-3.5 w-3.5" /> Courier dispatch
                         </Link>
-                        <Link href="/cash-on-delivery" className="inline-flex items-center gap-1 rounded-full border border-[#D9DCD3] px-4 py-2 text-[12px] font-medium transition-colors hover:bg-[#F3F4F0]">
+                        <Link href="/cash-on-delivery" className="inline-flex items-center gap-1 rounded-lg border border-line-strong px-4 py-2 text-[14px] font-medium transition-colors hover:bg-sunken bg-white">
                             <History className="h-3.5 w-3.5" /> Cash on Delivery
                         </Link>
-                        <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-[12px] font-medium text-[#5C6058] hover:text-[#171717]">
+                        <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-[12px] font-medium text-ink-muted hover:text-ink">
                             <Tag className="h-3.5 w-3.5" /> Book a demo
                         </a>
                     </div>

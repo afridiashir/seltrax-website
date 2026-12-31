@@ -1,6 +1,6 @@
 # Seltrax Website: Project Specification
 
-**Status:** Describes the code as of 15 Sep 2026, commit `8ebbc1c`, plus the staged move of product pages into `app/(products)/`.
+**Status:** Describes the code as of 15 Sep 2026, commit `8ebbc1c`, plus the staged move of product pages into `app/(products)/`. Navigation, homepage and design system (§4.1, §4.2, §7) were updated on 1 Jan 2027 for the redesign.
 **Production URL:** https://seltrax.com
 **Repository:** `seltrax-website`
 
@@ -52,7 +52,7 @@ The site repeats these consistently, and new copy should follow them:
 | Class utils | `clsx` + `tailwind-merge` (`cn()` in `lib/utils.ts`) | |
 | Database | PostgreSQL through Prisma 7 with the `@prisma/adapter-pg` driver adapter | ^7.2 |
 | Email | Resend, with React email templates | ^6.6 |
-| Fonts | `next/font/google`: Inter (body/UI), Instrument Serif (display accents) | |
+| Fonts | `next/font/local`: Cal Sans 2 (`app/fonts/CalSans.woff2`, SIL Open Font License) for all text | |
 | Analytics | Google Analytics 4 (`G-LD6SF4KEX4`), loaded `afterInteractive` | |
 | Lint | ESLint 9 with `eslint-config-next` (core-web-vitals + typescript) | |
 
@@ -67,6 +67,7 @@ The site repeats these consistently, and new copy should follow them:
 ```
 app/
   layout.tsx              Root layout: fonts, metadata, GA4, JSON-LD, TopLoader, MotionProvider
+  fonts/                  Cal Sans and its licence; the two .ttf files are only for the share image
   page.tsx                Homepage
   (products)/             Route group (no URL segment) for product/feature pages
     analytics/ cash-on-delivery/ checkout/ courier-dispatch/ designs/
@@ -90,7 +91,7 @@ lib/
 prisma/
   schema.prisma  migrations/
 public/
-  landing/ brands/ integrations/ mobile-first-storefront/  Seltrax.png  mobile-screenshot.jpeg
+  landing/ photos/ brands/ integrations/ mobile-first-storefront/  Seltrax.png  mobile-screenshot.jpeg
 ```
 
 ### 3.2 Page composition pattern
@@ -104,7 +105,7 @@ Most product pages follow the same section order:
 
 > **Hero** → **Interactive demo** → **Explanatory sections** → **Spec sheet** → **Comparison table** → **FAQ** → **CTAFooter**
 
-The page hero renders the navbar (`HomeNavbar`) itself, over a full-bleed background photo that fades to white. There is no global header in the root layout.
+The page hero renders the navbar (`HomeNavbar`) itself. The bar is fixed to the top of the window and leaves a spacer in its place. There is no global header in the root layout.
 
 ### 3.3 Content-as-data
 Content that repeats as a collection lives in typed TypeScript data files. The listing page, the detail pages and the sitemap all read from the same data:
@@ -163,19 +164,19 @@ Other hard-coded values:
   - *About Seltrax:* About, Compare, Reviews
   - *Get in touch:* Book a demo, Login, Create your store
 - **Resources** list: Blog, Case studies, Help & demo, Platform status (external)
-- **Pricing** (direct link)
-- Right side: **Login** and **Start selling**
+- **Designs**, **Integrations**, **Pricing** (direct links)
+- Right side: **Book a demo**, **Sign in** and **Get started**
 
-Mega menus open on hover or focus with a 160 ms close delay and close on Escape. On mobile the nav becomes an accordion sheet.
+Mega menus open when a mouse hovers and close 160 ms after it leaves. A tap or the Enter key toggles them, and Escape or a press outside closes them. Below `lg` the nav becomes an accordion sheet.
 
-**Footer** (`components/home/cta-footer.tsx`): a "Your store could be live tonight" CTA card containing a white footer with Product, Get started and Compare link columns (the Compare links deep-link to `/compare#shopify` and `/compare#woocommerce`).
+**Footer** (`components/home/cta-footer.tsx`): a "Your store could be live tonight." call to action, then a dark footer with Product, Store, Compare, Couriers, Marketing, Help and Company links and the Seltrax name filled with a photo. The Compare links deep-link to `/compare#shopify` and `/compare#woocommerce`.
 
 ### 4.2 Pages
 
 #### Core
 | Route | Purpose | Sections |
 |---|---|---|
-| `/` | Homepage | Hero (3 interactive tilt cards + brand logos) → BuiltIn `#features` → Steps `#how-it-works` → Mobile → Testimonial → FAQ `#faq` (with FAQPage JSON-LD) → CTAFooter |
+| `/` | Homepage | Hero (the admin's orders page on a drawn desktop) → TrustedBrands → OneLink `#how-it-works` → Everywhere (dashboard / app / store tabs) → Bento `#features` → Hub `#integrations` → ClaudeConnector `#claude` → Stories → Testimonial `#reviews` → Moving → ReadyMade `#designs` → Plan `#pricing` → FAQ `#faq` (with FAQPage JSON-LD) → CTAFooter |
 | `/pricing` | Single plan, monthly/yearly toggle | PricingHero (plan card, billing toggle) → Included (9 feature groups) → NeverPay (plus third-party costs not included) → CompareTeaser → PricingFAQ |
 | `/compare` | Seltrax vs Shopify vs WooCommerce | CompareHero (tabs synced to the URL hash) → HeadToHead → FullComparison (scored feature table) → TwelveMonthCost `#cost` (slider calculator) → HonestFit → CompareFAQ |
 | `/about` | Company story | AboutHero → Story → Mission (facts) → Values → AboutCTA. *A `Team` component exists but is not rendered.* |
@@ -262,48 +263,71 @@ Migration: `20251231090235_emails`. The table stores **waitlist sign-ups**, not 
 | Robots | Allow `/`, disallow `/api/`, sitemap reference |
 | Social images | `opengraph-image.tsx` generates a 1200×630 image with `next/og`; `twitter-image.tsx` re-exports it |
 | Icons | File convention (`app/icon.png`, `app/apple-icon.png`). **Don't** add `metadata.icons`, because it overrides the file-based icons. |
-| Rules for honest content | Don't add Review structured data until the reviews are real. Don't show logos of companies we have no rights to (integrations without a logo use a monogram). |
+| Rules for honest content | Don't add Review structured data until the reviews are real. Don't show logos of companies we have no rights to (integrations without a logo use a monogram, or a plain icon on the homepage). |
 
 ---
 
 ## 7. Design system
 
 ### 7.1 Tokens
-| Token | Value | Where |
+All colours below are Tailwind tokens defined in `app/globals.css` (`bg-surface`, `text-ink-muted`, `border-line` and so on). Use them instead of hex values.
+
+| Token | Value | Used for |
 |---|---|---|
-| Brand accent | `#2B7FFF` (`ACCENT`), soft `#5B9CFF` | `components/home/ui.tsx`, `--primary` |
-| Ink | `#171717` | Primary buttons, headings |
-| Body text | `#3A3D37`; muted `#5C6058` / `#6B6F66` / `#8A8E84` | |
-| Surfaces | White; tinted panels `#F6F7F3` / `#F3F4F0`; borders `#E4E6DF` / `#EEF0EA` | |
-| Success | `#0F9D58` / `#0F7A44` | Savings badges, "Included" pills |
-| Radius | Pills (`rounded-full`) for buttons/chips; `rounded-2xl` cards; `--radius: 0.625rem` | |
-| Shadow | `shadow-[0_12px_40px_-12px_rgba(0,0,0,0.3)]` (`shadow`) | |
+| `ACCENT` (`components/home/ui.tsx`), `--primary` | `#2B7FFF` | The logo, icons, highlighted cards |
+| `mark` | `#1565e5` | The same blue, dark enough for small text and the focus outline |
+| `ink` | `#242424` | Headings, primary buttons |
+| `ink-soft`, `ink-muted`, `ink-subtle`, `lead` | `#374151`, `#5f6570`, `#6b7280`, `#717681` | Body and supporting text; `lead` is for the large text under a heading |
+| `canvas`, `surface`, `sunken` | `#ffffff`, `#f7f7f8`, `#f3f4f6` | Page, raised strips, tinted tiles |
+| `line-soft`, `line`, `line-strong` | `#eeeff2`, `#e5e7eb`, `#d7dae0` | Borders |
+| Success (hex, no token) | `#0F9D58` / `#0F7A44` on `#E6F4EC` | Savings badges, "Included" pills |
+| `night`, `night-raised`, `night-line`, `night-soft` | `#111111`, `#1d1d1d`, `#292929`, `#a0a0a0` | The footer |
+| Radius | 11 px buttons, 16–26 px cards and panels | |
+| Shadow | `shadow-card`, `shadow-float`, `shadow-button`, `shadow-key` | |
 
 The site uses a light theme only.
 
 ### 7.2 Typography
-- **Inter** (`--font-home-sans`) for all UI and body text.
-- **Instrument Serif italic** (`--font-home-serif`) through the `<Serif>` component, used as the accent line in almost every heading. Standard pattern: serif line on top, semibold sans line below.
-- Section H2s share `h2Class` (centered, 26 → 34 → 42 px).
-- Text is small by design, around 11–13 px on mobile and 13–15 px on desktop.
+- **Cal Sans** (`--font-cal-sans`) for everything: 400 and 500 for text, 600 for headings. It tightens itself at large sizes, so don't add `tracking-*` to a heading.
+- Homepage section headings share `titleClass` (26 px on small phones to 51 px); inner pages use `h2Class`, the same style centred. The text under them uses `leadClass`.
+- Headings are balanced and paragraphs avoid a single last word everywhere (`text-wrap` in `app/globals.css`).
 
 ### 7.3 Shared primitives (`components/home/ui.tsx`)
-- `Container`: centered column, max 1200 px, responsive side padding.
+- `Container`: centered column, 1178 px of content on desktop.
 - `Reveal`: fade-up on scroll, runs once.
-- `Serif`, `Logo` (Zap icon + wordmark), `Flag`, `Face`, `Avatar`, `shadow`, `h2Class`.
+- `ButtonLink`, or `primaryButton` / `secondaryButton` for other elements.
+- `Badge` and `SectionBadge`: the small bordered label above a heading.
+- `Photo`: a photo panel with a faint print texture; `wash` fades it back so a window can sit on top.
+- `HeroBackdrop`: the dot grid behind inner-page heroes.
+- `Logo` (Zap icon + wordmark), `Flag`, `Face`, `Display`, `sectionClass`.
 
 ### 7.4 Recurring UI patterns
-- **Hero:** full-bleed photo (`/landing/scenery.jpg`, `bluish.jpg` or `mist.jpg`), white wash at the top, eased fade to white at the bottom, dark kicker pill with an accent icon, headline, subcopy, CTAs.
+- **Hero:** white page with a faint dot grid, bordered label with an accent icon, headline, subcopy, CTAs. The homepage hero has a photo panel with a drawn desktop instead.
 - **Category rail + grid:** used on designs, integrations, blog and case studies. Horizontal chips on phones, a sticky vertical list from `md`, the selected category stored in the URL hash, counts, and an `aria-live` results area with a designed empty state.
-- **FAQ accordion:** numbered rows with a "+" that rotates to "×"; the first item starts open.
-- **Dark CTA band:** a `#171717` panel with a white primary button and an outline secondary button.
-- **Comparison tables:** Seltrax column highlighted `#F5F9FF`; yes/partial/no icons.
+- **FAQ accordion:** grey rows with a chevron on the homepage, a bordered list with a "+" on inner pages.
+- **Dark CTA band:** an `ink` panel with a white primary button and an outline secondary button.
+- **Comparison tables:** yes/partial/no icons; every column fits on a phone.
+- **Admin and shop drawings:** `admin-view.tsx`, `desktop.tsx` and `product-art.tsx` draw the dashboard and a sample shop in code, with made-up orders and products.
 
 ### 7.5 Motion and accessibility
 - `MotionProvider` wraps the app in `MotionConfig reducedMotion="user"`. If the OS has reduced motion on, transform and layout animations are skipped and opacity fades still run.
 - `TopLoader`: a 3 px accent progress bar on route changes. Same-origin, pathname-changing clicks only; it ignores modifier-key clicks, hash links and new tabs, and gives up after 8 s.
 - ARIA in use: `role="tablist"`/`tab` with `aria-selected`, `aria-expanded` on accordions and menus, `aria-current` on the active rail item or article, `aria-label` on navs, star ratings and the breadcrumb.
 - Images use `next/image`. Decorative backgrounds have `alt=""`.
+
+### 7.6 Photos
+The photos in `public/photos/` are free stock photos from Unsplash, cropped and toned down to match. The ones in the Stories section are backdrops, not pictures of the sellers named there.
+
+| File | Photographer | Source |
+|---|---|---|
+| `shop.jpg` | Clark Street Mercantile | https://unsplash.com/photos/vC-GqGbakJo |
+| `rail.jpg` | Jeff Sheldon | https://unsplash.com/photos/Lj1S1_KD61k |
+| `parcels.jpg` | Joanna Kosinska | https://unsplash.com/photos/B6yDtYs2IgY |
+| `things.jpg` | Vadim Sherbakov | https://unsplash.com/photos/tCICLJ5ktBE |
+| `desk.jpg` | Alejandro Escamilla | https://unsplash.com/photos/y83Je1OC6Wc |
+| `tablet.jpg` | timothy muza | https://unsplash.com/photos/6VjPmyMj5KM |
+| `leather.jpg` | Jeff Sheldon | https://unsplash.com/photos/8z2Q6XWLYa4 |
+| `shawl.jpg` | Eli DeFaria | https://unsplash.com/photos/IN6KPUe8j04 |
 
 ---
 
@@ -312,7 +336,7 @@ The site uses a light theme only.
 | Area | Requirement / current approach |
 |---|---|
 | Responsiveness | Mobile-first; every section must work at 360 px. Breakpoints `sm`/`md`/`lg`/`xl`. |
-| Performance | Static rendering for every page except `/api/*`. GA and heavy work load `afterInteractive`. Hero photos use `priority` + `sizes="100vw"`. Fonts use `display: swap`. |
+| Performance | Static rendering for every page except `/api/*`. GA and heavy work load `afterInteractive`. Hero photos use `priority`. Fonts use `display: swap`. |
 | Rendering | Pages are server components; sections are client components. Anything that holds icon components (e.g. listing configs) must be built in a client wrapper, because functions can't cross the server/client boundary. |
 | Links | Internal links use `next/link`; external links use `target="_blank" rel="noopener noreferrer"`. Don't render a dead link; show a disabled "coming soon" state instead (see `AndroidButton`). |
 | Honesty of copy | Competitor comparisons avoid printing competitor prices (they change often) and include "Which one fits you". Placeholder testimonials must be replaced with real, attributable reviews before launch. |
@@ -345,8 +369,8 @@ The site uses a light theme only.
 6. **Marketing claims need backing:** "about 2x faster than Shopify" (nav), "most sellers launch in under an hour", and the comparison table scores.
 
 ### Inconsistencies
-7. **Price messaging.** `/pricing` says Rs 1,999 monthly or Rs 1,349 billed yearly. Everywhere else (homepage, nav CTA, about, reviews, metadata, OG image, SoftwareApplication JSON-LD, calculators) states the monthly Rs 1,999/month.
-8. **"Start Free Trial"** (homepage hero) implies a trial; everywhere else says "No credit card needed to start" with no trial terms.
+7. **Price messaging.** `/pricing` and the homepage's pricing section say Rs 1,999 monthly or Rs 1,349 billed yearly. Everywhere else (homepage hero and FAQ, nav CTA, about, reviews, metadata, SoftwareApplication JSON-LD, calculators) states the monthly Rs 1,999/month.
+8. **"Start free trial"** (product page heroes) implies a trial; everywhere else says "No credit card needed to start" with no trial terms.
 9. **Stale comments** reference `components/landing/*`, which no longer exists, and `lib/config.ts` says `/api/health` is "rendered on /health", but `/health` now redirects to UptimeRobot.
 
 ### Engineering

@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion"
 import {
@@ -42,7 +41,7 @@ import {
 import { cn } from "@/lib/utils"
 import { REGISTER_URL } from "@/lib/config"
 import { HomeNavbar } from "@/components/home/navbar"
-import { ACCENT, Container, Reveal, Serif, h2Class } from "@/components/home/ui"
+import { HeroBackdrop, ACCENT, Container, Reveal, Display, h2Class, SectionBadge } from "@/components/home/ui"
 
 const DEMO_URL = "https://calendar.app.google/gBGzD46JoktRZFa78"
 const ease = [0.22, 1, 0.36, 1] as const
@@ -57,41 +56,33 @@ const float = (delay: number) => ({
 export function BuilderHero() {
     return (
         <section className="relative">
-            <Image src="/landing/scenery.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[center_40%]" />
-            <div className="absolute inset-x-0 top-0 h-[45%] bg-gradient-to-b from-white/70 to-transparent" />
-            <div
-                className="absolute inset-x-0 bottom-0 h-[55%]"
-                style={{
-                    background:
-                        "linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.12) 20%, rgba(255,255,255,0.38) 40%, rgba(255,255,255,0.68) 58%, rgba(255,255,255,0.9) 74%, #fff 88%, #fff 100%)",
-                }}
-            />
-            <div className="relative z-10">
+            <HeroBackdrop />
+            <div className="relative z-30">
                 <HomeNavbar />
                 <Container className="pb-10 pt-10 text-center lg:pb-16 lg:pt-16">
-                    <motion.span {...float(0)} className="inline-flex items-center gap-1.5 rounded-full bg-[#171717] px-3 py-1 text-[11px] font-medium text-white lg:text-[12px]">
+                    <motion.span {...float(0)} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-[11px] font-medium text-ink-soft lg:text-[12px]">
                         <Blocks className="h-3 w-3" style={{ color: ACCENT }} />
                         Page builder
                     </motion.span>
-                    <motion.h1 {...float(0.05)} className="mx-auto mt-4 max-w-[820px] text-[36px] font-semibold leading-[1.02] tracking-[-0.03em] sm:text-[50px] lg:text-[64px]">
-                        Build Any Page.
+                    <motion.h1 {...float(0.05)} className="mx-auto mt-4 max-w-[820px] text-[36px] font-semibold leading-[1.08] tracking-[-0.01em] sm:text-[50px] lg:text-[64px]">
+                        Build any page.
                         <br />
-                        <Serif>No Theme Required.</Serif>
+                        <Display>No theme required.</Display>
                     </motion.h1>
-                    <motion.p {...float(0.1)} className="mx-auto mt-4 max-w-[560px] text-[12px] leading-relaxed text-[#3A3D37] lg:text-[15px]">
+                    <motion.p {...float(0.1)} className="mx-auto mt-4 max-w-[560px] text-[14px] leading-relaxed text-ink-soft lg:text-[15px]">
                         There&apos;s no theme deciding what your pages can be. Start blank or from a pre-designed section, stack
                         sections in any order, and change every detail of every one — on every page you build, not just the
                         homepage.
                     </motion.p>
                     <motion.div {...float(0.15)} className="mt-6 flex flex-wrap items-center justify-center gap-2">
-                        <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-full bg-[#171717] px-5 py-2.5 text-[12px] font-medium text-white transition-colors hover:bg-black lg:text-[14px]">
-                            Start Free Trial <ArrowUpRight className="h-3.5 w-3.5" />
+                        <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-lg bg-ink px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-black shadow-button">
+                            Start free trial <ArrowUpRight className="h-3.5 w-3.5" />
                         </Link>
-                        <a href="#try" className="inline-flex items-center gap-1 rounded-full bg-white/70 px-4 py-2.5 text-[12px] font-medium backdrop-blur transition-colors hover:bg-white lg:px-5 lg:text-[14px]">
+                        <a href="#try" className="inline-flex items-center gap-1 rounded-lg border border-line-strong bg-white px-4 py-2.5 text-[14px] font-medium transition-colors hover:bg-surface lg:px-5">
                             Try the builder below
                         </a>
                     </motion.div>
-                    <motion.ul {...float(0.2)} className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-1.5 text-[10px] text-[#5C6058] lg:text-[12px]">
+                    <motion.ul {...float(0.2)} className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-1.5 text-[10px] text-ink-muted lg:text-[12px]">
                         {["Any page, not just the homepage", "Sections in any order", "Every setting, per section", "Pre-designed sections to start from"].map((t) => (
                             <li key={t} className="inline-flex items-center gap-1">
                                 <Check className="h-3 w-3" style={{ color: ACCENT }} /> {t}
@@ -125,8 +116,8 @@ const library: { kind: Kind; name: string; icon: React.ElementType }[] = [
 
 const bgs: { v: Bg; label: string; swatch: string }[] = [
     { v: "white", label: "White", swatch: "#FFFFFF" },
-    { v: "soft", label: "Soft", swatch: "#F3F4F0" },
-    { v: "dark", label: "Dark", swatch: "#171717" },
+    { v: "soft", label: "Soft", swatch: "#F1F1F1" },
+    { v: "dark", label: "Dark", swatch: "#242424" },
     { v: "accent", label: "Accent", swatch: ACCENT },
 ]
 const pads: { v: Pad; label: string; px: number }[] = [
@@ -173,54 +164,52 @@ export function LiveBuilder() {
         <Container>
             <section id="try" className="scroll-mt-6 pb-6 pt-12 lg:pt-20">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">Try it</Serif>
-                        <span className="block font-semibold">Stack Sections, Change Anything</span>
-                    </h2>
-                    <p className="mx-auto mt-3 max-w-[560px] text-center text-[11px] text-[#6B6F66] lg:text-[13px]">
+                    <SectionBadge>Try it</SectionBadge>
+                    <h2 className={h2Class}>Stack sections, change anything</h2>
+                    <p className="mx-auto mt-3 max-w-[560px] text-center text-[11px] text-ink-muted lg:text-[13px]">
                         Add a section from the library, reorder or remove it, then select one and change its background, alignment and
                         spacing. This is a small taste of the real builder.
                     </p>
                 </Reveal>
 
                 <Reveal className="mt-8 lg:mt-12">
-                    <div className="grid grid-cols-1 gap-3 rounded-2xl border border-[#E4E6DF] bg-[#F6F7F3] p-3 md:grid-cols-[180px_minmax(0,1fr)_200px] lg:grid-cols-[210px_minmax(0,1fr)_240px] lg:gap-4 lg:p-4">
+                    <div className="grid grid-cols-1 gap-3 rounded-2xl border border-line bg-white p-3 md:grid-cols-[180px_minmax(0,1fr)_200px] lg:grid-cols-[210px_minmax(0,1fr)_240px] lg:gap-4 lg:p-4">
                         {/* Library */}
-                        <div className="rounded-xl bg-white p-3">
-                            <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8A8E84]">Add a section</p>
+                        <div className="rounded-xl border border-line-soft bg-surface p-3">
+                            <p className="px-1 text-[13px] font-semibold text-ink-subtle">Add a section</p>
                             <div className="mt-2 grid grid-cols-2 gap-1.5 md:grid-cols-1">
                                 {library.map((l) => (
                                     <button
                                         key={l.kind}
                                         type="button"
                                         onClick={() => add(l.kind)}
-                                        className="group flex items-center gap-2 rounded-lg border border-[#EEF0EA] px-2.5 py-2 text-left text-[11px] font-medium transition-colors hover:border-[#171717] hover:bg-[#F6F7F3] lg:text-[12px]"
+                                        className="group flex items-center gap-2 rounded-lg border border-line-soft px-2.5 py-2 text-left text-[11px] font-medium transition-colors hover:border-ink hover:bg-surface lg:text-[12px]"
                                     >
-                                        <l.icon className="h-3.5 w-3.5 shrink-0 text-[#5C6058]" />
+                                        <l.icon className="h-3.5 w-3.5 shrink-0 text-ink-muted" />
                                         <span className="flex-1 truncate">{l.name}</span>
-                                        <Plus className="h-3 w-3 text-[#8A8E84] opacity-0 transition-opacity group-hover:opacity-100" />
+                                        <Plus className="h-3 w-3 text-ink-subtle opacity-0 transition-opacity group-hover:opacity-100" />
                                     </button>
                                 ))}
                             </div>
                         </div>
 
                         {/* Canvas */}
-                        <div className="min-w-0 rounded-xl bg-white p-3">
+                        <div className="min-w-0 rounded-xl border border-line-soft bg-surface p-3">
                             <div className="flex items-center justify-between px-1">
-                                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8A8E84]">Your page · {secs.length} sections</p>
-                                <div className="flex rounded-md bg-[#F3F4F0] p-0.5">
+                                <p className="text-[13px] font-semibold text-ink-subtle">Your page · {secs.length} sections</p>
+                                <div className="flex rounded-md bg-sunken p-0.5">
                                     {(["desktop", "phone"] as const).map((d) => (
-                                        <button key={d} type="button" aria-pressed={device === d} onClick={() => setDevice(d)} className={cn("rounded px-2 py-0.5 text-[10px] font-medium capitalize", device === d ? "bg-white shadow-sm" : "text-[#8A8E84]")}>
+                                        <button key={d} type="button" aria-pressed={device === d} onClick={() => setDevice(d)} className={cn("rounded px-2 py-0.5 text-[10px] font-medium capitalize", device === d ? "bg-white shadow-sm" : "text-ink-subtle")}>
                                             {d}
                                         </button>
                                     ))}
                                 </div>
                             </div>
-                            <div className={cn("mx-auto mt-3 overflow-hidden rounded-lg border border-[#E4E6DF] bg-[#F8F9F6] transition-[max-width] duration-300", device === "phone" ? "max-w-[240px]" : "max-w-full")}>
+                            <div className={cn("mx-auto mt-3 overflow-hidden rounded-lg border border-line bg-surface transition-[max-width] duration-300", device === "phone" ? "max-w-[240px]" : "max-w-full")}>
                                 <LayoutGroup>
                                     <AnimatePresence initial={false}>
                                         {secs.length === 0 && (
-                                            <motion.p key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="px-4 py-10 text-center text-[11px] text-[#8A8E84]">
+                                            <motion.p key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="px-4 py-10 text-center text-[11px] text-ink-subtle">
                                                 Blank page. Add a section from the library.
                                             </motion.p>
                                         )}
@@ -250,15 +239,15 @@ export function LiveBuilder() {
                         </div>
 
                         {/* Properties */}
-                        <div className="rounded-xl bg-white p-3">
-                            <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8A8E84]">Section settings</p>
+                        <div className="rounded-xl border border-line-soft bg-surface p-3">
+                            <p className="px-1 text-[13px] font-semibold text-ink-subtle">Section settings</p>
                             {current ? (
                                 <div className="mt-2 space-y-4">
                                     <p className="px-1 text-[12px] font-semibold">{library.find((l) => l.kind === current.kind)?.name}</p>
                                     <Field label="Background">
                                         <div className="flex gap-1.5">
                                             {bgs.map((b) => (
-                                                <button key={b.v} type="button" aria-label={b.label} aria-pressed={current.bg === b.v} onClick={() => patch(current.id, { bg: b.v })} className={cn("h-6 w-6 rounded-full border border-[#E4E6DF] transition-transform hover:scale-110", current.bg === b.v && "ring-2 ring-[#171717] ring-offset-1")} style={{ background: b.swatch }} />
+                                                <button key={b.v} type="button" aria-label={b.label} aria-pressed={current.bg === b.v} onClick={() => patch(current.id, { bg: b.v })} className={cn("h-6 w-6 rounded-full border border-line transition-transform hover:scale-110", current.bg === b.v && "ring-2 ring-ink ring-offset-1")} style={{ background: b.swatch }} />
                                             ))}
                                         </div>
                                     </Field>
@@ -275,13 +264,13 @@ export function LiveBuilder() {
                                     <Field label="Spacing">
                                         <Seg value={current.pad} onChange={(v) => patch(current.id, { pad: v as Pad })} options={pads.map((p) => ({ v: p.v, label: p.label }))} />
                                     </Field>
-                                    <p className="px-1 text-[9.5px] leading-relaxed text-[#8A8E84] lg:text-[10.5px]">
+                                    <p className="px-1 text-[14px] leading-relaxed text-ink-subtle lg:text-[15px]">
                                         In the real builder every section also has its own text, images, colours, fonts, buttons, links,
                                         columns and per-device visibility.
                                     </p>
                                 </div>
                             ) : (
-                                <p className="mt-2 px-1 text-[11px] text-[#8A8E84]">Select a section on the canvas to edit it.</p>
+                                <p className="mt-2 px-1 text-[11px] text-ink-subtle">Select a section on the canvas to edit it.</p>
                             )}
                         </div>
                     </div>
@@ -293,7 +282,7 @@ export function LiveBuilder() {
 
 function Tiny({ children, label, disabled, onClick }: { children: React.ReactNode; label: string; disabled?: boolean; onClick: (e: React.MouseEvent) => void }) {
     return (
-        <button type="button" aria-label={label} disabled={disabled} onClick={onClick} className="grid h-5 w-5 place-items-center rounded text-[#5C6058] hover:bg-[#F3F4F0] hover:text-[#171717] disabled:opacity-30 disabled:hover:bg-transparent">
+        <button type="button" aria-label={label} disabled={disabled} onClick={onClick} className="grid h-5 w-5 place-items-center rounded text-ink-muted hover:bg-sunken hover:text-ink disabled:opacity-30 disabled:hover:bg-transparent">
             {children}
         </button>
     )
@@ -302,7 +291,7 @@ function Tiny({ children, label, disabled, onClick }: { children: React.ReactNod
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
     return (
         <div className="px-1">
-            <p className="text-[10px] text-[#8A8E84] lg:text-[11px]">{label}</p>
+            <p className="text-[10px] text-ink-subtle lg:text-[11px]">{label}</p>
             <div className="mt-1.5">{children}</div>
         </div>
     )
@@ -310,9 +299,9 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 
 function Seg({ value, onChange, options }: { value: string; onChange: (v: string) => void; options: { v: string; label: React.ReactNode }[] }) {
     return (
-        <div className="flex rounded-md bg-[#F3F4F0] p-0.5">
+        <div className="flex rounded-md bg-sunken p-0.5">
             {options.map((o) => (
-                <button key={o.v} type="button" aria-pressed={value === o.v} onClick={() => onChange(o.v)} className={cn("flex flex-1 items-center justify-center rounded px-2 py-1 text-[10px] font-medium", value === o.v ? "bg-white text-[#171717] shadow-sm" : "text-[#8A8E84] hover:text-[#171717]")}>
+                <button key={o.v} type="button" aria-pressed={value === o.v} onClick={() => onChange(o.v)} className={cn("flex flex-1 items-center justify-center rounded px-2 py-1 text-[10px] font-medium", value === o.v ? "bg-white text-ink shadow-sm" : "text-ink-subtle hover:text-ink")}>
                     {o.label}
                 </button>
             ))}
@@ -333,9 +322,9 @@ function Block({ sec, phone }: { sec: Sec; phone: boolean }) {
     const dark = sec.bg === "dark" || sec.bg === "accent"
     const bg = bgs.find((b) => b.v === sec.bg)!.swatch
     const py = pads.find((p) => p.v === sec.pad)!.px
-    const line = dark ? "rgba(255,255,255,0.85)" : "#171717"
-    const muted = dark ? "rgba(255,255,255,0.35)" : "#D5D8CF"
-    const tile = dark ? "rgba(255,255,255,0.18)" : "#E6E8E2"
+    const line = dark ? "rgba(255,255,255,0.85)" : "#242424"
+    const muted = dark ? "rgba(255,255,255,0.35)" : "#D6D6D6"
+    const tile = dark ? "rgba(255,255,255,0.18)" : "#E5E5E5"
     const items = phone ? 2 : 4
     const alignCls = sec.align === "center" ? "items-center text-center" : "items-start text-left"
 
@@ -438,11 +427,9 @@ export function PageTypes() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">Not just the homepage</Serif>
-                        <span className="block font-semibold">Every Page Is Yours to Build</span>
-                    </h2>
-                    <p className="mx-auto mt-4 max-w-[600px] text-center text-[12px] leading-relaxed text-[#6B6F66] lg:text-[14px]">
+                    <SectionBadge>Not just the homepage</SectionBadge>
+                    <h2 className={h2Class}>Every page is yours to build</h2>
+                    <p className="mx-auto mt-4 max-w-[600px] text-center text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">
                         Theme-based platforms let you rearrange the homepage and lock the rest to templates. Seltrax has no theme
                         to lock you to: every page type below opens in the same builder, with the same section library and the
                         same controls.
@@ -451,12 +438,12 @@ export function PageTypes() {
                 <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-4">
                     {pageTypes.map((p, i) => (
                         <Reveal key={p.name} delay={i * 0.05}>
-                            <div className="h-full rounded-2xl border border-[#E4E6DF] bg-[#F6F7F3] p-5 transition-colors hover:bg-[#F1F3EE]">
-                                <span className="grid h-9 w-9 place-items-center rounded-lg bg-[#171717] text-white">
+                            <div className="h-full rounded-2xl border border-line bg-white p-5 transition-colors hover:border-line-strong">
+                                <span className="grid h-9 w-9 place-items-center rounded-lg bg-ink text-white">
                                     <p.icon className="h-4 w-4" />
                                 </span>
                                 <p className="mt-4 text-[13px] font-semibold lg:text-[15px]">{p.name}</p>
-                                <p className="mt-1 text-[10.5px] leading-relaxed text-[#6B6F66] lg:text-[13px]">{p.desc}</p>
+                                <p className="mt-1 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">{p.desc}</p>
                             </div>
                         </Reveal>
                     ))}
@@ -485,24 +472,22 @@ export function Controls() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">Every setting, every section</Serif>
-                        <span className="block font-semibold">What You Can Change</span>
-                    </h2>
+                    <SectionBadge>Every setting, every section</SectionBadge>
+                    <h2 className={h2Class}>What you can change</h2>
                 </Reveal>
                 <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-4">
                     {controls.map((c, i) => (
                         <Reveal key={c.title} delay={i * 0.04}>
-                            <div className="h-full rounded-2xl border border-[#E4E6DF] bg-white p-5 lg:p-6">
+                            <div className="h-full rounded-2xl border border-line bg-white p-5 lg:p-6">
                                 <div className="flex items-center gap-2.5">
-                                    <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#171717] text-white">
+                                    <span className="grid h-8 w-8 place-items-center rounded-lg bg-ink text-white">
                                         <c.icon className="h-4 w-4" />
                                     </span>
                                     <p className="text-[13px] font-semibold lg:text-[15px]">{c.title}</p>
                                 </div>
                                 <ul className="mt-3 space-y-1.5">
                                     {c.items.map((it) => (
-                                        <li key={it} className="flex items-start gap-2 text-[10.5px] leading-snug text-[#3A3D37] lg:text-[12.5px]">
+                                        <li key={it} className="flex items-start gap-2 text-[10.5px] leading-snug text-ink-soft lg:text-[12.5px]">
                                             <Check className="mt-0.5 h-3 w-3 shrink-0" style={{ color: ACCENT }} /> {it}
                                         </li>
                                     ))}
@@ -555,21 +540,19 @@ export function Presets() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">Or don&apos;t start blank</Serif>
-                        <span className="block font-semibold">{total}+ Pre-designed Sections</span>
-                    </h2>
-                    <p className="mx-auto mt-4 max-w-[560px] text-center text-[12px] leading-relaxed text-[#6B6F66] lg:text-[14px]">
+                    <SectionBadge>Or don&apos;t start blank</SectionBadge>
+                    <h2 className={h2Class}>{total}+ <span className="whitespace-nowrap">pre-designed</span> sections</h2>
+                    <p className="mx-auto mt-4 max-w-[560px] text-center text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">
                         Every section type comes in several ready-made styles. Drop one in, swap the content, and every setting is
                         still yours to change afterwards — it&apos;s a starting point, not a template you&apos;re stuck with.
                     </p>
                 </Reveal>
 
                 <Reveal className="mt-8 lg:mt-12">
-                    <div role="tablist" className="mx-auto flex w-fit max-w-full flex-wrap justify-center gap-1 rounded-full bg-[#F3F4F0] p-1">
+                    <div role="tablist" className="mx-auto flex w-fit max-w-full flex-wrap justify-center gap-1 rounded-lg bg-sunken p-1">
                         {presetCats.map((c) => (
-                            <button key={c} role="tab" aria-selected={cat === c} onClick={() => setCat(c)} className={cn("relative rounded-full px-3 py-1.5 text-[11px] font-medium lg:px-4 lg:text-[13px]", cat === c ? "text-[#171717]" : "text-[#8A8E84] hover:text-[#171717]")}>
-                                {cat === c && <motion.span layoutId="preset-pill" className="absolute inset-0 rounded-full bg-white shadow-sm" transition={{ duration: 0.25, ease }} />}
+                            <button key={c} role="tab" aria-selected={cat === c} onClick={() => setCat(c)} className={cn("relative rounded-lg px-3 py-1.5 text-[11px] font-medium lg:px-4 lg:text-[13px]", cat === c ? "text-ink" : "text-ink-subtle hover:text-ink")}>
+                                {cat === c && <motion.span layoutId="preset-pill" className="absolute inset-0 rounded-lg bg-white shadow-sm" transition={{ duration: 0.25, ease }} />}
                                 <span className="relative">{c}</span>
                             </button>
                         ))}
@@ -578,20 +561,20 @@ export function Presets() {
                         <AnimatePresence initial={false}>
                             {shown.map((p) => (
                                 <motion.li key={p.name} layout initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.2, ease }}>
-                                    <div className="flex h-full items-center gap-3 rounded-xl border border-[#E4E6DF] bg-white p-3 transition-colors hover:bg-[#F6F7F3] lg:p-4">
-                                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#F3F4F0] text-[#171717]">
+                                    <div className="flex h-full items-center gap-3 rounded-xl border border-line bg-white p-3 transition-colors hover:bg-surface lg:p-4">
+                                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-sunken text-ink">
                                             <p.icon className="h-4 w-4" />
                                         </span>
                                         <div className="min-w-0">
                                             <p className="truncate text-[12px] font-semibold lg:text-[13px]">{p.name}</p>
-                                            <p className="text-[10px] text-[#8A8E84] lg:text-[11px]">{p.variants} styles · {p.cat}</p>
+                                            <p className="text-[10px] text-ink-subtle lg:text-[11px]">{p.variants} styles · {p.cat}</p>
                                         </div>
                                     </div>
                                 </motion.li>
                             ))}
                         </AnimatePresence>
                     </motion.ul>
-                    <p className="mt-4 text-center text-[11px] text-[#6B6F66] lg:text-[13px]">
+                    <p className="mt-4 text-center text-[11px] text-ink-muted lg:text-[13px]">
                         Want a whole page done for you? Pick one of the{" "}
                         <Link href="/designs" className="font-medium underline underline-offset-2">
                             ready-made store designs
@@ -620,8 +603,8 @@ const rows: { row: string; s: Cell; sh: Cell; w: Cell }[] = [
 
 function CellIcon({ v }: { v: Cell }) {
     if (v === "yes") return <span className="inline-grid h-6 w-6 place-items-center rounded-full text-white" style={{ background: ACCENT }}><Check className="h-3.5 w-3.5" /></span>
-    if (v === "partial") return <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-[#E6E8E2] text-[#5C6058]"><Minus className="h-3.5 w-3.5" /></span>
-    return <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-[#F3F4F0] text-[#8A8E84]"><X className="h-3.5 w-3.5" /></span>
+    if (v === "partial") return <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-line text-ink-muted"><Minus className="h-3.5 w-3.5" /></span>
+    return <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-sunken text-ink-subtle"><X className="h-3.5 w-3.5" /></span>
 }
 
 export function BuilderComparison() {
@@ -629,29 +612,27 @@ export function BuilderComparison() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">Builder vs theme editor</Serif>
-                        <span className="block font-semibold">Why No Theme Is the Point</span>
-                    </h2>
+                    <SectionBadge>Builder vs theme editor</SectionBadge>
+                    <h2 className={h2Class}>Why no theme is the point</h2>
                 </Reveal>
                 <Reveal className="mt-8 lg:mt-12">
-                    <div className="overflow-x-auto rounded-2xl border border-[#E4E6DF]">
-                        <table className="w-full min-w-[560px] border-collapse text-[11px] lg:text-[13px]">
+                    <div className="overflow-x-auto rounded-2xl border border-line bg-white">
+                        <table className="w-full sm:min-w-[560px] border-collapse text-[11px] lg:text-[13px]">
                             <thead>
-                                <tr className="border-b border-[#E4E6DF] bg-[#F6F7F3]">
-                                    <th className="px-4 py-3 text-left font-medium text-[#8A8E84] lg:px-6">Building pages</th>
-                                    <th className="px-4 py-3 text-center font-semibold lg:px-6">Seltrax</th>
-                                    <th className="px-4 py-3 text-center font-medium text-[#8A8E84] lg:px-6">Shopify theme editor</th>
-                                    <th className="px-4 py-3 text-center font-medium text-[#8A8E84] lg:px-6">WooCommerce + plugin</th>
+                                <tr className="border-b border-line bg-surface">
+                                    <th className="py-3 pl-4 pr-1.5 text-left font-medium text-ink-subtle sm:px-4 lg:px-6">Building pages</th>
+                                    <th className="px-1.5 py-3 text-center font-semibold sm:px-4 lg:px-6">Seltrax</th>
+                                    <th className="px-1.5 py-3 text-center font-medium text-ink-subtle sm:px-4 lg:px-6">Shopify theme editor</th>
+                                    <th className="px-1.5 py-3 text-center font-medium text-ink-subtle sm:px-4 lg:px-6">WooCommerce + plugin</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {rows.map((r) => (
-                                    <tr key={r.row} className="border-b border-[#EEF0EA] last:border-b-0">
-                                        <td className="px-4 py-3 lg:px-6">{r.row}</td>
-                                        <td className="px-4 py-3 text-center lg:px-6"><CellIcon v={r.s} /></td>
-                                        <td className="px-4 py-3 text-center lg:px-6"><CellIcon v={r.sh} /></td>
-                                        <td className="px-4 py-3 text-center lg:px-6"><CellIcon v={r.w} /></td>
+                                    <tr key={r.row} className="border-b border-line-soft last:border-b-0">
+                                        <td className="py-3 pl-4 pr-1.5 sm:px-4 lg:px-6">{r.row}</td>
+                                        <td className="px-1.5 py-3 text-center sm:px-4 lg:px-6"><CellIcon v={r.s} /></td>
+                                        <td className="px-1.5 py-3 text-center sm:px-4 lg:px-6"><CellIcon v={r.sh} /></td>
+                                        <td className="px-1.5 py-3 text-center sm:px-4 lg:px-6"><CellIcon v={r.w} /></td>
                                     </tr>
                                 ))}
                             </tbody>
@@ -679,24 +660,21 @@ export function BuilderFAQ() {
         <Container>
             <section className="pb-16 pt-14 lg:pb-24 lg:pt-24">
                 <Reveal className="mx-auto max-w-[760px]">
-                    <h2 className={h2Class}>
-                        <Serif className="block">Questions</Serif>
-                        <span className="block font-semibold">About the Page Builder</span>
-                    </h2>
-                    <ul className="mt-8">
+                    <SectionBadge>FAQ</SectionBadge>
+                    <h2 className={h2Class}>Questions about the page builder</h2>
+                    <ul className="mt-8 rounded-2xl border border-line bg-white px-5 shadow-card lg:px-7">
                         {faqs.map((f, i) => {
                             const on = open === i
                             return (
-                                <li key={f.q} className={cn(i > 0 && "border-t border-[#EEF0EA]")}>
-                                    <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : i)} className="flex w-full items-start gap-3 py-3.5 text-left text-[12px] font-medium transition-colors hover:text-[#5C6058] lg:py-4 lg:text-[15px]">
-                                        <span className="w-4 shrink-0 tabular-nums lg:w-6">{i + 1}.</span>
+                                <li key={f.q} className={cn(i > 0 && "border-t border-line-soft")}>
+                                    <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : i)} className="flex w-full items-start gap-3 py-3.5 text-left text-[12px] font-medium transition-colors hover:text-ink-muted lg:py-4 lg:text-[15px]">
                                         <span className="flex-1">{f.q}</span>
-                                        <span className="mt-0.5 text-[14px] leading-none text-[#8A8E84] transition-transform lg:text-[18px]" style={{ transform: on ? "rotate(45deg)" : "none" }}>+</span>
+                                        <span className="mt-0.5 text-[14px] leading-none text-ink-subtle transition-transform lg:text-[18px]" style={{ transform: on ? "rotate(45deg)" : "none" }}>+</span>
                                     </button>
                                     <AnimatePresence initial={false}>
                                         {on && (
                                             <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25 }} className="overflow-hidden">
-                                                <p className="pb-4 pl-7 pr-6 text-[11px] leading-relaxed text-[#6B6F66] lg:pl-9 lg:text-[13px]">{f.a}</p>
+                                                <p className="pb-5 pr-6 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">{f.a}</p>
                                             </motion.div>
                                         )}
                                     </AnimatePresence>
@@ -705,10 +683,10 @@ export function BuilderFAQ() {
                         })}
                     </ul>
                     <div className="mt-8 flex flex-wrap justify-center gap-2">
-                        <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-full bg-[#171717] px-4 py-2 text-[12px] font-medium text-white transition-colors hover:bg-black">
+                        <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-lg bg-ink px-4 py-2 text-[14px] font-medium text-white transition-colors hover:bg-black shadow-button">
                             Start building <ArrowUpRight className="h-3.5 w-3.5" />
                         </Link>
-                        <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full border border-[#D9DCD3] px-4 py-2 text-[12px] font-medium transition-colors hover:bg-[#F3F4F0]">
+                        <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-line-strong px-4 py-2 text-[14px] font-medium transition-colors hover:bg-sunken bg-white">
                             <Eye className="h-3.5 w-3.5" /> See it in a demo
                         </a>
                     </div>

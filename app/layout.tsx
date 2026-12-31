@@ -1,23 +1,19 @@
 import type { Metadata } from "next";
-import { Inter, Instrument_Serif } from "next/font/google";
+import localFont from "next/font/local";
 import { MotionProvider } from "@/components/motion-provider";
 import { TopLoader } from "@/components/top-loader";
 import "./globals.css";
 import Script from "next/script";
 
-// Inter for UI/body, Instrument Serif italic for display accents (see globals.css).
-const homeSans = Inter({
-  subsets: ["latin"],
-  variable: "--font-home-sans",
+// Cal Sans 2 by Mark Davis (SIL OFL 1.1, see app/fonts/OFL.txt), cut down to the
+// Latin set. One variable file covers every weight and size on the site.
+const calSans = localFont({
+  src: "./fonts/CalSans.woff2",
+  weight: "400 700",
+  variable: "--font-cal-sans",
   display: "swap",
 });
-const homeSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-home-serif",
-  display: "swap",
-});
+
 const siteUrl = "https://seltrax.com";
 const title =
   "Seltrax: Online Store Builder for Pakistan | Themes, COD & Couriers Built In";
@@ -100,7 +96,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={calSans.variable}>
       <head>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-LD6SF4KEX4"
@@ -121,10 +117,8 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
       </head>
-      <body
-        className={`${homeSans.variable} ${homeSerif.variable} antialiased bg-background text-foreground`}
-      >
-        {/* The homepage carries its own header inside the hero card (components/home/navbar.tsx). */}
+      <body className="bg-canvas text-ink antialiased">
+        {/* Each page's hero renders the fixed header (components/home/navbar.tsx). */}
         <TopLoader />
         <MotionProvider>{children}</MotionProvider>
       </body>

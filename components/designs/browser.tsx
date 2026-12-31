@@ -7,7 +7,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { ArrowUpRight, Bell, Eye, ImageOff, Rocket } from "lucide-react"
 import { REGISTER_URL } from "@/lib/config"
 import { HomeNavbar } from "@/components/home/navbar"
-import { ACCENT, Container, Reveal, Serif } from "@/components/home/ui"
+import { HeroBackdrop, ACCENT, Container, Reveal, Display } from "@/components/home/ui"
 import type { PublicTemplate } from "@/lib/templates-api"
 import { CategorySelect } from "./category-select"
 import { ALL, allCategory, buildCategories, categorySlug, templatesFor, type Category } from "./data"
@@ -46,27 +46,19 @@ export function DesignsBrowser({ templates, apiCategories, failed }: Props) {
     return (
         <>
             <header className="relative">
-                <Image src="/landing/bluish.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[center_40%]" />
-                <div className="absolute inset-x-0 top-0 h-[45%] bg-gradient-to-b from-white/70 to-transparent" />
-                <div
-                    className="absolute inset-x-0 bottom-0 h-[60%]"
-                    style={{
-                        background:
-                            "linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.12) 20%, rgba(255,255,255,0.38) 40%, rgba(255,255,255,0.68) 58%, rgba(255,255,255,0.9) 74%, #fff 88%, #fff 100%)",
-                    }}
-                />
-                <div className="relative z-10">
+                <HeroBackdrop />
+                <div className="relative z-30">
                 <HomeNavbar />
                 <Container className="pb-12 pt-8 text-center lg:pb-20 lg:pt-14">
                     <Reveal>
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#171717] px-3 py-1 text-[11px] font-medium text-white lg:text-[12px]">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-[11px] font-medium text-ink-soft lg:text-[12px]">
                             <Eye className="h-3 w-3" style={{ color: ACCENT }} />
                             Store designs
                         </span>
-                        <h1 className="mx-auto mt-4 max-w-[640px] text-[30px] leading-[1.1] tracking-[-0.03em] sm:text-[40px] lg:text-[52px]">
-                            <Serif>Pick a look,</Serif> <span className="font-semibold">make it yours</span>
+                        <h1 className="mx-auto mt-4 max-w-[640px] text-[30px] leading-[1.1] tracking-[-0.01em] sm:text-[40px] lg:text-[52px]">
+                            <Display>Pick a look,</Display> <span className="font-semibold">make it yours</span>
                         </h1>
-                        <p className="mx-auto mt-4 max-w-[460px] text-[12px] leading-relaxed text-[#3A3D37] lg:text-[15px]">
+                        <p className="mx-auto mt-4 max-w-[460px] text-[14px] leading-relaxed text-ink-soft lg:text-[15px]">
                             Ready-made store designs by category. Pick one, add your logo and products, and publish — no
                             code, nothing to install.
                         </p>
@@ -80,7 +72,7 @@ export function DesignsBrowser({ templates, apiCategories, failed }: Props) {
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
                     <div aria-live="polite" className="min-w-0">
                         <h2 className="text-[22px] font-semibold tracking-[-0.02em] lg:text-[28px]">{current.name}</h2>
-                        <p className="mt-1 max-w-[420px] text-[12px] text-[#6B6F66] lg:text-[13px]">{current.blurb}</p>
+                        <p className="mt-1 max-w-[420px] text-[12px] text-ink-muted lg:text-[13px]">{current.blurb}</p>
                     </div>
                     <CategorySelect
                         options={rail.map((c) => ({ ...c, count: templatesFor(templates, c.slug).length }))}
@@ -116,13 +108,13 @@ function DesignCard({ design, categoryName }: { design: PublicTemplate; category
         design.sampleProductCount > 0 && `${design.sampleProductCount} sample ${design.sampleProductCount === 1 ? "product" : "products"}`,
     ].filter(Boolean)
     return (
-        <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E4E6DF] bg-white transition-shadow hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.25)]">
+        <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition-shadow hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.25)]">
             {/* Main previews are 1920x1080. Older tall screenshots are cropped from the top, keeping the header and hero. */}
-            <Link href={`/designs/${design.slug}`} aria-label={`${design.name} design details`} className="relative block aspect-video overflow-hidden bg-[#F3F4F0]">
+            <Link href={`/designs/${design.slug}`} aria-label={`${design.name} design details`} className="relative block aspect-video overflow-hidden bg-sunken">
                 {image ? (
                     <Image src={image} alt={`${design.name} store design`} fill sizes="(max-width: 640px) 100vw, (max-width: 1200px) 50vw, 560px" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
                 ) : (
-                    <div className="grid h-full w-full place-items-center text-[#B5B9AD]">
+                    <div className="grid h-full w-full place-items-center text-ink-faint">
                         <ImageOff className="h-8 w-8" aria-label="No preview available" />
                     </div>
                 )}
@@ -131,27 +123,27 @@ function DesignCard({ design, categoryName }: { design: PublicTemplate; category
                 <div className="flex items-start justify-between gap-3">
                     <div>
                         <Link href={`/designs/${design.slug}`} className="text-[13px] font-semibold hover:underline lg:text-[15px]">{design.name}</Link>
-                        {categoryName && <p className="text-[10px] text-[#8A8E84] lg:text-[11px]">{categoryName}</p>}
+                        {categoryName && <p className="text-[10px] text-ink-subtle lg:text-[11px]">{categoryName}</p>}
                     </div>
                     {design.demoUrl && (
-                        <a href={design.demoUrl} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#D9DCD3] px-2.5 py-1 text-[10px] font-medium transition-colors hover:bg-[#F3F4F0]">
+                        <a href={design.demoUrl} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-line-strong px-2.5 py-1 text-[10px] font-medium transition-colors hover:bg-sunken">
                             View demo <ArrowUpRight className="h-3 w-3" />
                         </a>
                     )}
                 </div>
-                {design.description && <p className="mt-2 text-[11px] leading-relaxed text-[#6B6F66] lg:text-[12px]">{design.description}</p>}
+                {design.description && <p className="mt-2 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">{design.description}</p>}
                 {design.pages.length > 0 && (
                     <div className="mt-2.5 flex flex-wrap gap-1">
                         {design.pages.map((p) => (
-                            <span key={p} className="rounded-full bg-[#F3F4F0] px-2 py-0.5 text-[9px] text-[#5C6058] lg:text-[10px]">
+                            <span key={p} className="rounded-full bg-sunken px-2 py-0.5 text-[9px] text-ink-muted lg:text-[10px]">
                                 {p}
                             </span>
                         ))}
                     </div>
                 )}
-                {included.length > 0 && <p className="mt-2 text-[10px] text-[#8A8E84] lg:text-[11px]">{included.join(" · ")}</p>}
+                {included.length > 0 && <p className="mt-2 text-[10px] text-ink-subtle lg:text-[11px]">{included.join(" · ")}</p>}
                 <div className="mt-auto pt-3">
-                    <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-full bg-[#171717] px-3 py-1.5 text-[11px] font-medium text-white transition-colors hover:bg-black">
+                    <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-lg bg-ink px-3 py-1.5 text-[11px] font-medium text-white transition-colors hover:bg-black shadow-button">
                         Use this template <ArrowUpRight className="h-3 w-3" />
                     </Link>
                 </div>
@@ -162,8 +154,8 @@ function DesignCard({ design, categoryName }: { design: PublicTemplate; category
 
 function EmptyState({ category, failed }: { category: Category; failed: boolean }) {
     return (
-        <div className="mt-6 rounded-2xl border border-dashed border-[#D9DCD3] bg-[#F6F7F3] px-6 py-14 text-center lg:py-20">
-            <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-white text-[#171717] shadow-sm">
+        <div className="mt-6 rounded-2xl border border-dashed border-line-strong bg-white px-6 py-14 text-center lg:py-20">
+            <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-white text-ink shadow-sm">
                 <category.icon className="h-5 w-5" />
             </span>
             <p className="mt-4 text-[15px] font-semibold lg:text-[18px]">
@@ -173,16 +165,16 @@ function EmptyState({ category, failed }: { category: Category; failed: boolean 
                       ? "Designs are on their way"
                       : `${category.name} designs are on their way`}
             </p>
-            <p className="mx-auto mt-2 max-w-[400px] text-[11px] leading-relaxed text-[#6B6F66] lg:text-[13px]">
+            <p className="mx-auto mt-2 max-w-[400px] text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">
                 {failed
                     ? "Something went wrong on our side. Refresh in a minute, or start from a blank store and customise it yourself."
                     : `We're building out ready-made looks for ${category.slug === ALL ? "every category" : "this category"}. Until then you can start from a blank store and customise it yourself — most sellers launch the same day.`}
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
-                <Link href={REGISTER_URL} className="inline-flex items-center gap-1.5 rounded-full bg-[#171717] px-4 py-2 text-[12px] font-medium text-white transition-colors hover:bg-black">
+                <Link href={REGISTER_URL} className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-4 py-2 text-[14px] font-medium text-white transition-colors hover:bg-black shadow-button">
                     <Rocket className="h-3.5 w-3.5" /> Start with a blank store
                 </Link>
-                <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-[#D9DCD3] bg-white px-4 py-2 text-[12px] font-medium transition-colors hover:bg-[#F3F4F0]">
+                <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-white px-4 py-2 text-[14px] font-medium transition-colors hover:bg-sunken">
                     <Bell className="h-3.5 w-3.5" /> Get notified
                 </a>
             </div>

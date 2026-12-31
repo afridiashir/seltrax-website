@@ -15,7 +15,7 @@ export function DesignGallery({ images, name }: { images: string[]; name: string
 
     if (!main) {
         return (
-            <div className="grid aspect-video place-items-center rounded-2xl border border-[#E4E6DF] bg-[#F3F4F0] text-[#B5B9AD]">
+            <div className="grid aspect-video place-items-center rounded-2xl border border-line bg-sunken text-ink-faint">
                 <ImageOff className="h-8 w-8" aria-label="No preview available" />
             </div>
         )
@@ -27,7 +27,7 @@ export function DesignGallery({ images, name }: { images: string[]; name: string
                 type="button"
                 onClick={() => setOpen(0)}
                 aria-label={`Open ${name} preview full screen`}
-                className="group relative block aspect-video w-full cursor-zoom-in overflow-hidden rounded-2xl border border-[#E4E6DF] bg-[#F3F4F0] shadow-[0_30px_70px_-35px_rgba(0,0,0,0.45)]"
+                className="group relative block aspect-video w-full cursor-zoom-in overflow-hidden rounded-2xl border border-line bg-sunken shadow-[0_30px_70px_-35px_rgba(0,0,0,0.45)]"
             >
                 {/* Main previews are 1920x1080. Older tall screenshots are cropped from the top. */}
                 <Image
@@ -38,7 +38,7 @@ export function DesignGallery({ images, name }: { images: string[]; name: string
                     sizes="(max-width: 1024px) 100vw, 740px"
                     className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
                 />
-                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-[#171717]/85 px-3 py-1.5 text-[11px] font-medium text-white backdrop-blur">
+                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-ink/85 px-3 py-1.5 text-[11px] font-medium text-white backdrop-blur">
                     <Expand className="h-3 w-3" /> {images.length > 1 ? `View all ${images.length} images` : "View full image"}
                 </span>
             </button>
@@ -51,7 +51,7 @@ export function DesignGallery({ images, name }: { images: string[]; name: string
                                 type="button"
                                 onClick={() => setOpen(i + 1)}
                                 aria-label={`Open ${name} image ${i + 2} of ${images.length}`}
-                                className="group relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-xl border border-[#E4E6DF] bg-[#F3F4F0]"
+                                className="group relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-xl border border-line bg-sunken"
                             >
                                 <Image src={src} alt="" fill sizes="(max-width: 1024px) 33vw, 240px" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]" />
                                 {hidden > 0 && i === thumbs.length - 1 && (

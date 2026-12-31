@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { AnimatePresence, motion } from "framer-motion"
 import {
@@ -30,7 +29,7 @@ import {
 import { cn } from "@/lib/utils"
 import { REGISTER_URL } from "@/lib/config"
 import { HomeNavbar } from "@/components/home/navbar"
-import { ACCENT, Container, Flag, Reveal, Serif, h2Class } from "@/components/home/ui"
+import { HeroBackdrop, ACCENT, Container, Flag, Reveal, Display, h2Class, SectionBadge } from "@/components/home/ui"
 
 const DEMO_URL = "https://calendar.app.google/gBGzD46JoktRZFa78"
 const ease = [0.22, 1, 0.36, 1] as const
@@ -67,37 +66,29 @@ const modeMeta: Record<Mode, { label: string; icon: React.ElementType }> = {
 export function CheckoutHero() {
     return (
         <section className="relative">
-            <Image src="/landing/scenery.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[center_40%]" />
-            <div className="absolute inset-x-0 top-0 h-[45%] bg-gradient-to-b from-white/70 to-transparent" />
-            <div
-                className="absolute inset-x-0 bottom-0 h-[55%]"
-                style={{
-                    background:
-                        "linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.12) 20%, rgba(255,255,255,0.38) 40%, rgba(255,255,255,0.68) 58%, rgba(255,255,255,0.9) 74%, #fff 88%, #fff 100%)",
-                }}
-            />
-            <div className="relative z-10">
+            <HeroBackdrop />
+            <div className="relative z-30">
                 <HomeNavbar />
                 <Container className="pb-10 pt-10 text-center lg:pb-16 lg:pt-16">
-                    <motion.span {...float(0)} className="inline-flex items-center gap-1.5 rounded-full bg-[#171717] px-3 py-1 text-[11px] font-medium text-white lg:text-[12px]">
+                    <motion.span {...float(0)} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-[11px] font-medium text-ink-soft lg:text-[12px]">
                         <ShieldCheck className="h-3 w-3" style={{ color: ACCENT }} />
                         Checkout
                     </motion.span>
-                    <motion.h1 {...float(0.05)} className="mx-auto mt-4 max-w-[820px] text-[36px] font-semibold leading-[1.02] tracking-[-0.03em] sm:text-[50px] lg:text-[64px]">
+                    <motion.h1 {...float(0.05)} className="mx-auto mt-4 max-w-[820px] text-[36px] font-semibold leading-[1.08] tracking-[-0.01em] sm:text-[50px] lg:text-[64px]">
                         Frictionless
                         <br />
-                        <Serif>Checkout</Serif>
+                        <Display>checkout</Display>
                     </motion.h1>
-                    <motion.p {...float(0.1)} className="mx-auto mt-4 max-w-[560px] text-[12px] leading-relaxed text-[#3A3D37] lg:text-[15px]">
+                    <motion.p {...float(0.1)} className="mx-auto mt-4 max-w-[560px] text-[14px] leading-relaxed text-ink-soft lg:text-[15px]">
                         One page. A phone number and an address. Cash on delivery already selected. Everything else is a field
                         you decide to require, make optional, or hide — because every extra field on a phone screen is a
                         customer who doesn&apos;t finish.
                     </motion.p>
                     <motion.div {...float(0.15)} className="mt-6 flex flex-wrap items-center justify-center gap-2">
-                        <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-full bg-[#171717] px-5 py-2.5 text-[12px] font-medium text-white transition-colors hover:bg-black lg:text-[14px]">
-                            Start Free Trial <ArrowUpRight className="h-3.5 w-3.5" />
+                        <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-lg bg-ink px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-black shadow-button">
+                            Start free trial <ArrowUpRight className="h-3.5 w-3.5" />
                         </Link>
-                        <a href="#fields" className="inline-flex items-center gap-1 rounded-full bg-white/70 px-4 py-2.5 text-[12px] font-medium backdrop-blur transition-colors hover:bg-white lg:px-5 lg:text-[14px]">
+                        <a href="#fields" className="inline-flex items-center gap-1 rounded-lg border border-line-strong bg-white px-4 py-2.5 text-[14px] font-medium transition-colors hover:bg-surface lg:px-5">
                             Configure the fields
                         </a>
                     </motion.div>
@@ -108,8 +99,8 @@ export function CheckoutHero() {
                             ["0", "accounts to create"],
                         ].map(([n, l]) => (
                             <div key={l}>
-                                <Serif className="block text-[34px] leading-none lg:text-[44px]">{n}</Serif>
-                                <p className="mt-1 text-[10px] text-[#5C6058] lg:text-[12px]">{l}</p>
+                                <Display className="block text-[34px] leading-none lg:text-[44px]">{n}</Display>
+                                <p className="mt-1 text-[10px] text-ink-muted lg:text-[12px]">{l}</p>
                             </div>
                         ))}
                     </motion.div>
@@ -131,41 +122,39 @@ export function FieldConfigurator() {
         <Container>
             <section id="fields" className="scroll-mt-6 pb-6 pt-12 lg:pt-20">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">Your checkout, your fields</Serif>
-                        <span className="block font-semibold">Require It, Make It Optional, or Hide It</span>
-                    </h2>
-                    <p className="mx-auto mt-3 max-w-[560px] text-center text-[11px] text-[#6B6F66] lg:text-[13px]">
+                    <SectionBadge>Your checkout, your fields</SectionBadge>
+                    <h2 className={h2Class}>Require it, make it optional, or hide it</h2>
+                    <p className="mx-auto mt-3 max-w-[560px] text-center text-[11px] text-ink-muted lg:text-[13px]">
                         Flip any field and watch the checkout change. Name and phone stay — a COD order can&apos;t be delivered without them.
                     </p>
                 </Reveal>
 
                 <Reveal className="mt-8 lg:mt-12">
-                    <div className="grid grid-cols-1 gap-4 rounded-2xl border border-[#E4E6DF] bg-[#F6F7F3] p-3 md:grid-cols-[minmax(0,1fr)_300px] lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-6 lg:p-5">
+                    <div className="grid grid-cols-1 gap-4 rounded-2xl border border-line bg-white p-3 md:grid-cols-[minmax(0,1fr)_300px] lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-6 lg:p-5">
                         {/* Settings */}
-                        <div className="rounded-xl bg-white p-3 lg:p-4">
+                        <div className="rounded-xl border border-line-soft bg-surface p-3 lg:p-4">
                             <div className="flex items-center justify-between px-1">
-                                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8A8E84]">Checkout fields</p>
-                                <button type="button" onClick={reset} className="inline-flex items-center gap-1 rounded-full border border-[#D9DCD3] px-2.5 py-1 text-[10px] font-medium transition-colors hover:bg-[#F3F4F0]">
+                                <p className="text-[13px] font-semibold text-ink-subtle">Checkout fields</p>
+                                <button type="button" onClick={reset} className="inline-flex items-center gap-1 rounded-lg border border-line-strong px-2.5 py-1 text-[10px] font-medium transition-colors hover:bg-sunken">
                                     <RotateCcw className="h-3 w-3" /> Defaults
                                 </button>
                             </div>
-                            <ul className="mt-2 divide-y divide-[#EEF0EA]">
+                            <ul className="mt-2 divide-y divide-line-soft">
                                 {fields.map((f) => (
                                     <li key={f.key} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
                                         <div className="min-w-0">
                                             <p className="text-[12px] font-medium lg:text-[13px]">
                                                 {f.label}
-                                                {f.locked && <span className="ml-1.5 inline-flex items-center gap-0.5 rounded-full bg-[#F3F4F0] px-1.5 py-0.5 text-[9px] font-medium text-[#8A8E84]"><Lock className="h-2.5 w-2.5" /> always</span>}
+                                                {f.locked && <span className="ml-1.5 inline-flex items-center gap-0.5 rounded-full bg-sunken px-1.5 py-0.5 text-[9px] font-medium text-ink-subtle"><Lock className="h-2.5 w-2.5" /> always</span>}
                                             </p>
                                         </div>
-                                        <div role="radiogroup" aria-label={`${f.label} mode`} className="flex rounded-full bg-[#F3F4F0] p-0.5">
+                                        <div role="radiogroup" aria-label={`${f.label} mode`} className="flex rounded-lg bg-sunken p-0.5">
                                             {(Object.keys(modeMeta) as Mode[]).map((m) => {
                                                 const on = f.mode === m
                                                 const disabled = !!f.locked && m !== "required"
                                                 const M = modeMeta[m]
                                                 return (
-                                                    <button key={m} type="button" role="radio" aria-checked={on} disabled={disabled} onClick={() => setMode(f.key, m)} className={cn("inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-medium transition-colors lg:text-[11px]", on ? "bg-[#171717] text-white" : "text-[#8A8E84] hover:text-[#171717]", disabled && "cursor-not-allowed opacity-40 hover:text-[#8A8E84]")}>
+                                                    <button key={m} type="button" role="radio" aria-checked={on} disabled={disabled} onClick={() => setMode(f.key, m)} className={cn("inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-medium transition-colors lg:text-[11px]", on ? "bg-ink text-white" : "text-ink-subtle hover:text-ink", disabled && "cursor-not-allowed opacity-40 hover:text-ink-subtle")}>
                                                         <M.icon className="h-3 w-3" /> {M.label}
                                                     </button>
                                                 )
@@ -180,8 +169,8 @@ export function FieldConfigurator() {
                                     { l: "Required", v: String(required.length) },
                                     { l: "Est. time to order", v: `~${seconds}s`, hot: true },
                                 ].map((s) => (
-                                    <div key={s.l} className={cn("rounded-lg p-2.5 lg:p-3", s.hot ? "text-white" : "bg-[#F6F7F3]")} style={s.hot ? { background: ACCENT } : undefined}>
-                                        <p className={cn("text-[9px] lg:text-[10px]", s.hot ? "text-white/70" : "text-[#8A8E84]")}>{s.l}</p>
+                                    <div key={s.l} className={cn("rounded-lg p-2.5 lg:p-3", s.hot ? "text-white" : "bg-surface")} style={s.hot ? { background: ACCENT } : undefined}>
+                                        <p className={cn("text-[9px] lg:text-[10px]", s.hot ? "text-white/70" : "text-ink-subtle")}>{s.l}</p>
                                         <AnimatePresence mode="popLayout" initial={false}>
                                             <motion.p key={s.v} initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -5 }} transition={{ duration: 0.18 }} className="text-[16px] font-semibold tabular-nums lg:text-[20px]">
                                                 {s.v}
@@ -190,23 +179,23 @@ export function FieldConfigurator() {
                                     </div>
                                 ))}
                             </div>
-                            <p className="mt-2 px-1 text-[9.5px] leading-relaxed text-[#8A8E84] lg:text-[10.5px]">
+                            <p className="mt-2 px-1 text-[14px] leading-relaxed text-ink-subtle lg:text-[15px]">
                                 Time estimate is illustrative — typical thumb-typing on a phone, with numeric keyboards for numbers and a picker for city.
                             </p>
                         </div>
 
                         {/* Live preview */}
-                        <div className="flex justify-center rounded-xl bg-white p-4">
+                        <div className="flex justify-center rounded-xl border border-line-soft bg-surface p-4">
                             <div className="w-full max-w-[280px]">
-                                <p className="mb-3 text-center text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8A8E84]">Live preview</p>
-                                <div className="overflow-hidden rounded-[26px] border-[5px] border-[#171717] bg-[#F8F9F6] shadow-[0_24px_50px_-20px_rgba(0,0,0,0.45)]">
-                                    <div className="mx-auto mt-1.5 h-3 w-12 rounded-full bg-[#171717]" />
+                                <p className="mb-3 text-center text-[13px] font-semibold text-ink-subtle">Live preview</p>
+                                <div className="overflow-hidden rounded-[26px] border-[5px] border-ink bg-surface shadow-[0_24px_50px_-20px_rgba(0,0,0,0.45)]">
+                                    <div className="mx-auto mt-1.5 h-3 w-12 rounded-full bg-ink" />
                                     <div className="px-3 pb-4 pt-3">
                                         <div className="flex items-center justify-between text-[9px]">
                                             <span className="font-semibold">Checkout</span>
-                                            <span className="inline-flex items-center gap-1 text-[#8A8E84]"><Lock className="h-2.5 w-2.5" /> Secure</span>
+                                            <span className="inline-flex items-center gap-1 text-ink-subtle"><Lock className="h-2.5 w-2.5" /> Secure</span>
                                         </div>
-                                        <div className="mt-2 flex items-center justify-between rounded-lg bg-white px-2.5 py-2 text-[9px] ring-1 ring-[#EEF0EA]">
+                                        <div className="mt-2 flex items-center justify-between rounded-lg bg-white px-2.5 py-2 text-[9px] ring-1 ring-line-soft">
                                             <span className="flex items-center gap-1.5"><span className="h-5 w-5 rounded bg-[#1F3A5F]" /> Cotton Kurta — Navy · M</span>
                                             <span className="font-semibold">Rs 2,450</span>
                                         </div>
@@ -216,18 +205,18 @@ export function FieldConfigurator() {
                                                     <motion.div key={f.key} layout initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.22, ease }} className="overflow-hidden">
                                                         {f.key === "whatsapp" ? (
                                                             <label className="flex items-center gap-2 px-0.5 py-1 text-[8.5px]">
-                                                                <span className="grid h-3.5 w-3.5 place-items-center rounded border border-[#D9DCD3] bg-white"><Check className="h-2.5 w-2.5" style={{ color: ACCENT }} /></span>
-                                                                Send order updates on WhatsApp <span className="text-[#8A8E84]">(optional)</span>
+                                                                <span className="grid h-3.5 w-3.5 place-items-center rounded border border-line-strong bg-white"><Check className="h-2.5 w-2.5" style={{ color: ACCENT }} /></span>
+                                                                Send order updates on WhatsApp <span className="text-ink-subtle">(optional)</span>
                                                             </label>
                                                         ) : (
-                                                            <div className={cn("rounded-lg bg-white px-2.5 ring-1 ring-[#EEF0EA]", f.kind === "textarea" ? "py-2" : "py-1.5")}>
-                                                                <p className="text-[7.5px] text-[#8A8E84]">
+                                                            <div className={cn("rounded-lg bg-white px-2.5 ring-1 ring-line-soft", f.kind === "textarea" ? "py-2" : "py-1.5")}>
+                                                                <p className="text-[7.5px] text-ink-subtle">
                                                                     {f.label} {f.mode === "optional" && <span>(optional)</span>}
                                                                 </p>
                                                                 <div className="flex items-center justify-between">
-                                                                    <p className={cn("text-[9px]", f.kind === "textarea" && "pb-2")} style={{ color: "#B5B9B0" }}>{f.placeholder}</p>
-                                                                    {f.kind === "tel" && <Keyboard className="h-2.5 w-2.5 text-[#B5B9B0]" />}
-                                                                    {f.kind === "select" && <MapPin className="h-2.5 w-2.5 text-[#B5B9B0]" />}
+                                                                    <p className={cn("text-[9px]", f.kind === "textarea" && "pb-2")} style={{ color: "#A3A3A3" }}>{f.placeholder}</p>
+                                                                    {f.kind === "tel" && <Keyboard className="h-2.5 w-2.5 text-ink-faint" />}
+                                                                    {f.kind === "select" && <MapPin className="h-2.5 w-2.5 text-ink-faint" />}
                                                                 </div>
                                                             </div>
                                                         )}
@@ -240,14 +229,14 @@ export function FieldConfigurator() {
                                                 <span className="inline-flex items-center gap-1 font-medium"><Banknote className="h-3 w-3" /> Cash on Delivery</span>
                                                 <span className="grid h-3 w-3 place-items-center rounded-full bg-white"><Check className="h-2 w-2" style={{ color: ACCENT }} /></span>
                                             </div>
-                                            <div className="flex items-center justify-between rounded-lg bg-white px-2.5 py-1.5 text-[8.5px] ring-1 ring-[#EEF0EA]">
-                                                <span className="inline-flex items-center gap-1 text-[#5C6058]"><CreditCard className="h-3 w-3" /> Pay online</span>
-                                                <span className="h-3 w-3 rounded-full border border-[#D9DCD3]" />
+                                            <div className="flex items-center justify-between rounded-lg bg-white px-2.5 py-1.5 text-[8.5px] ring-1 ring-line-soft">
+                                                <span className="inline-flex items-center gap-1 text-ink-muted"><CreditCard className="h-3 w-3" /> Pay online</span>
+                                                <span className="h-3 w-3 rounded-full border border-line-strong" />
                                             </div>
                                         </div>
-                                        <div className="mt-2 flex justify-between text-[8.5px] text-[#5C6058]"><span>Delivery</span><span>Rs 150</span></div>
+                                        <div className="mt-2 flex justify-between text-[8.5px] text-ink-muted"><span>Delivery</span><span>Rs 150</span></div>
                                         <div className="mt-0.5 flex justify-between text-[9px] font-semibold"><span>Total</span><span>Rs 2,600</span></div>
-                                        <div className="mt-2 rounded-full bg-[#171717] py-2 text-center text-[9px] font-semibold text-white">Place order · Rs 2,600</div>
+                                        <div className="mt-2 rounded-lg bg-ink py-2 text-center text-[9px] font-semibold text-white">Place order · Rs 2,600</div>
                                     </div>
                                 </div>
                             </div>
@@ -277,21 +266,19 @@ export function WhyFast() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">Every second counts</Serif>
-                        <span className="block font-semibold">Why It Converts</span>
-                    </h2>
-                    <p className="mx-auto mt-4 max-w-[560px] text-center text-[12px] leading-relaxed text-[#6B6F66] lg:text-[14px]">
+                    <SectionBadge>Every second counts</SectionBadge>
+                    <h2 className={h2Class}>Why it converts</h2>
+                    <p className="mx-auto mt-4 max-w-[560px] text-center text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">
                         The checkout is where most stores lose the sale they already made. Ours is designed to be finished with one thumb, in under a minute, with nothing to think about.
                     </p>
                 </Reveal>
                 <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-4">
                     {fast.map((f, i) => (
                         <Reveal key={f.title} delay={i * 0.05}>
-                            <div className="h-full rounded-2xl border border-[#E4E6DF] bg-[#F6F7F3] p-5 transition-colors hover:bg-[#F1F3EE]">
-                                <span className="grid h-9 w-9 place-items-center rounded-lg bg-[#171717] text-white"><f.icon className="h-4 w-4" /></span>
+                            <div className="h-full rounded-2xl border border-line bg-white p-5 transition-colors hover:border-line-strong">
+                                <span className="grid h-9 w-9 place-items-center rounded-lg bg-ink text-white"><f.icon className="h-4 w-4" /></span>
                                 <p className="mt-4 text-[13px] font-semibold lg:text-[15px]">{f.title}</p>
-                                <p className="mt-1 text-[10.5px] leading-relaxed text-[#6B6F66] lg:text-[13px]">{f.desc}</p>
+                                <p className="mt-1 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">{f.desc}</p>
                             </div>
                         </Reveal>
                     ))}
@@ -317,22 +304,20 @@ export function FieldControls() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">Every field, every rule</Serif>
-                        <span className="block font-semibold">What You Can Change</span>
-                    </h2>
+                    <SectionBadge>Every field, every rule</SectionBadge>
+                    <h2 className={h2Class}>What you can change</h2>
                 </Reveal>
                 <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-4">
                     {controls.map((c, i) => (
                         <Reveal key={c.title} delay={i * 0.04}>
-                            <div className="h-full rounded-2xl border border-[#E4E6DF] bg-white p-5 lg:p-6">
+                            <div className="h-full rounded-2xl border border-line bg-white p-5 lg:p-6">
                                 <div className="flex items-center gap-2.5">
-                                    <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#171717] text-white"><c.icon className="h-4 w-4" /></span>
+                                    <span className="grid h-8 w-8 place-items-center rounded-lg bg-ink text-white"><c.icon className="h-4 w-4" /></span>
                                     <p className="text-[13px] font-semibold lg:text-[15px]">{c.title}</p>
                                 </div>
                                 <ul className="mt-3 space-y-1.5">
                                     {c.items.map((it) => (
-                                        <li key={it} className="flex items-start gap-2 text-[10.5px] leading-snug text-[#3A3D37] lg:text-[12.5px]">
+                                        <li key={it} className="flex items-start gap-2 text-[10.5px] leading-snug text-ink-soft lg:text-[12.5px]">
                                             <Check className="mt-0.5 h-3 w-3 shrink-0" style={{ color: ACCENT }} /> {it}
                                         </li>
                                     ))}
@@ -373,18 +358,16 @@ export function CheckoutSpec() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">Spec sheet</Serif>
-                        <span className="block font-semibold">The Checkout, Itemised</span>
-                    </h2>
+                    <SectionBadge>Spec sheet</SectionBadge>
+                    <h2 className={h2Class}>The checkout, itemised</h2>
                 </Reveal>
                 <Reveal className="mt-8 lg:mt-12">
-                    <div className="overflow-hidden rounded-2xl border border-[#E4E6DF]">
+                    <div className="overflow-hidden rounded-2xl border border-line bg-white">
                         <table className="w-full border-collapse text-[11px] lg:text-[13px]">
                             <tbody>
                                 {sheet.map(([k, v], i) => (
-                                    <tr key={k} className={i % 2 === 0 ? "bg-white" : "bg-[#F6F7F3]"}>
-                                        <th scope="row" className="w-1/2 px-4 py-3 text-left font-medium text-[#5C6058] lg:px-6">{k}</th>
+                                    <tr key={k} className={i % 2 === 0 ? "bg-white" : "bg-surface"}>
+                                        <th scope="row" className="w-1/2 px-4 py-3 text-left font-medium text-ink-muted lg:px-6">{k}</th>
                                         <td className="px-4 py-3 font-medium lg:px-6">{v}</td>
                                     </tr>
                                 ))}
@@ -410,8 +393,8 @@ const rows: { row: string; s: Cell; sh: Cell; w: Cell }[] = [
 ]
 function CellIcon({ v }: { v: Cell }) {
     if (v === "yes") return <span className="inline-grid h-6 w-6 place-items-center rounded-full text-white" style={{ background: ACCENT }}><Check className="h-3.5 w-3.5" /></span>
-    if (v === "partial") return <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-[#E6E8E2] text-[#5C6058]"><Minus className="h-3.5 w-3.5" /></span>
-    return <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-[#F3F4F0] text-[#8A8E84]"><X className="h-3.5 w-3.5" /></span>
+    if (v === "partial") return <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-line text-ink-muted"><Minus className="h-3.5 w-3.5" /></span>
+    return <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-sunken text-ink-subtle"><X className="h-3.5 w-3.5" /></span>
 }
 
 export function CheckoutComparison() {
@@ -419,29 +402,27 @@ export function CheckoutComparison() {
         <Container>
             <section className="pb-6 pt-14 lg:pt-24">
                 <Reveal>
-                    <h2 className={h2Class}>
-                        <Serif className="block">Side by side</Serif>
-                        <span className="block font-semibold">Checkout on Seltrax vs Elsewhere</span>
-                    </h2>
+                    <SectionBadge>Side by side</SectionBadge>
+                    <h2 className={h2Class}>Checkout on Seltrax vs elsewhere</h2>
                 </Reveal>
                 <Reveal className="mt-8 lg:mt-12">
-                    <div className="overflow-x-auto rounded-2xl border border-[#E4E6DF]">
-                        <table className="w-full min-w-[560px] border-collapse text-[11px] lg:text-[13px]">
+                    <div className="overflow-x-auto rounded-2xl border border-line bg-white">
+                        <table className="w-full sm:min-w-[560px] border-collapse text-[11px] lg:text-[13px]">
                             <thead>
-                                <tr className="border-b border-[#E4E6DF] bg-[#F6F7F3]">
-                                    <th className="px-4 py-3 text-left font-medium text-[#8A8E84] lg:px-6">Checkout</th>
-                                    <th className="px-4 py-3 text-center font-semibold lg:px-6">Seltrax</th>
-                                    <th className="px-4 py-3 text-center font-medium text-[#8A8E84] lg:px-6">Shopify</th>
-                                    <th className="px-4 py-3 text-center font-medium text-[#8A8E84] lg:px-6">WooCommerce</th>
+                                <tr className="border-b border-line bg-surface">
+                                    <th className="py-3 pl-4 pr-1.5 text-left font-medium text-ink-subtle sm:px-4 lg:px-6">Checkout</th>
+                                    <th className="px-1.5 py-3 text-center font-semibold sm:px-4 lg:px-6">Seltrax</th>
+                                    <th className="px-1.5 py-3 text-center font-medium text-ink-subtle sm:px-4 lg:px-6">Shopify</th>
+                                    <th className="px-1.5 py-3 text-center font-medium text-ink-subtle sm:px-4 lg:px-6">WooCommerce</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {rows.map((r) => (
-                                    <tr key={r.row} className="border-b border-[#EEF0EA] last:border-b-0">
-                                        <td className="px-4 py-3 lg:px-6">{r.row}</td>
-                                        <td className="px-4 py-3 text-center lg:px-6"><CellIcon v={r.s} /></td>
-                                        <td className="px-4 py-3 text-center lg:px-6"><CellIcon v={r.sh} /></td>
-                                        <td className="px-4 py-3 text-center lg:px-6"><CellIcon v={r.w} /></td>
+                                    <tr key={r.row} className="border-b border-line-soft last:border-b-0">
+                                        <td className="py-3 pl-4 pr-1.5 sm:px-4 lg:px-6">{r.row}</td>
+                                        <td className="px-1.5 py-3 text-center sm:px-4 lg:px-6"><CellIcon v={r.s} /></td>
+                                        <td className="px-1.5 py-3 text-center sm:px-4 lg:px-6"><CellIcon v={r.sh} /></td>
+                                        <td className="px-1.5 py-3 text-center sm:px-4 lg:px-6"><CellIcon v={r.w} /></td>
                                     </tr>
                                 ))}
                             </tbody>
@@ -469,24 +450,21 @@ export function CheckoutFAQ() {
         <Container>
             <section className="pb-16 pt-14 lg:pb-24 lg:pt-24">
                 <Reveal className="mx-auto max-w-[760px]">
-                    <h2 className={h2Class}>
-                        <Serif className="block">Questions</Serif>
-                        <span className="block font-semibold">About the Checkout</span>
-                    </h2>
-                    <ul className="mt-8">
+                    <SectionBadge>FAQ</SectionBadge>
+                    <h2 className={h2Class}>Questions about the checkout</h2>
+                    <ul className="mt-8 rounded-2xl border border-line bg-white px-5 shadow-card lg:px-7">
                         {faqs.map((f, i) => {
                             const on = open === i
                             return (
-                                <li key={f.q} className={cn(i > 0 && "border-t border-[#EEF0EA]")}>
-                                    <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : i)} className="flex w-full items-start gap-3 py-3.5 text-left text-[12px] font-medium transition-colors hover:text-[#5C6058] lg:py-4 lg:text-[15px]">
-                                        <span className="w-4 shrink-0 tabular-nums lg:w-6">{i + 1}.</span>
+                                <li key={f.q} className={cn(i > 0 && "border-t border-line-soft")}>
+                                    <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : i)} className="flex w-full items-start gap-3 py-3.5 text-left text-[12px] font-medium transition-colors hover:text-ink-muted lg:py-4 lg:text-[15px]">
                                         <span className="flex-1">{f.q}</span>
-                                        <span className="mt-0.5 text-[14px] leading-none text-[#8A8E84] transition-transform lg:text-[18px]" style={{ transform: on ? "rotate(45deg)" : "none" }}>+</span>
+                                        <span className="mt-0.5 text-[14px] leading-none text-ink-subtle transition-transform lg:text-[18px]" style={{ transform: on ? "rotate(45deg)" : "none" }}>+</span>
                                     </button>
                                     <AnimatePresence initial={false}>
                                         {on && (
                                             <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25 }} className="overflow-hidden">
-                                                <p className="pb-4 pl-7 pr-6 text-[11px] leading-relaxed text-[#6B6F66] lg:pl-9 lg:text-[13px]">{f.a}</p>
+                                                <p className="pb-5 pr-6 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">{f.a}</p>
                                             </motion.div>
                                         )}
                                     </AnimatePresence>
@@ -495,13 +473,13 @@ export function CheckoutFAQ() {
                         })}
                     </ul>
                     <div className="mt-8 flex flex-wrap justify-center gap-2">
-                        <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-full bg-[#171717] px-4 py-2 text-[12px] font-medium text-white transition-colors hover:bg-black">
+                        <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-lg bg-ink px-4 py-2 text-[14px] font-medium text-white transition-colors hover:bg-black shadow-button">
                             Set up your checkout <ArrowUpRight className="h-3.5 w-3.5" />
                         </Link>
-                        <Link href="/cash-on-delivery" className="inline-flex items-center gap-1 rounded-full border border-[#D9DCD3] px-4 py-2 text-[12px] font-medium transition-colors hover:bg-[#F3F4F0]">
+                        <Link href="/cash-on-delivery" className="inline-flex items-center gap-1 rounded-lg border border-line-strong px-4 py-2 text-[14px] font-medium transition-colors hover:bg-sunken bg-white">
                             <Flag code="pk" size={14} /> How COD works after the order
                         </Link>
-                        <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-[12px] font-medium text-[#5C6058] hover:text-[#171717]">
+                        <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-[12px] font-medium text-ink-muted hover:text-ink">
                             Book a demo <ArrowUpRight className="h-3.5 w-3.5" />
                         </a>
                     </div>
