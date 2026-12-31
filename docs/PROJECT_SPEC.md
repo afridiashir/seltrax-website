@@ -176,7 +176,7 @@ Mega menus open when a mouse hovers and close 160 ms after it leaves. A tap or t
 #### Core
 | Route | Purpose | Sections |
 |---|---|---|
-| `/` | Homepage | Hero (the admin's orders page on a drawn desktop) → TrustedBrands → OneLink `#how-it-works` → Everywhere (dashboard / app / store tabs) → Bento `#features` → Hub `#integrations` → ClaudeConnector `#claude` → Stories → Testimonial `#reviews` → Moving → ReadyMade `#designs` → Plan `#pricing` → FAQ `#faq` (with FAQPage JSON-LD) → CTAFooter |
+| `/` | Homepage | Hero (a video of the real admin, in a browser window on a photo) → TrustedBrands → OneLink `#how-it-works` → Everywhere (dashboard / app / store tabs) → Bento `#features` → Hub `#integrations` → ClaudeConnector `#claude` → Stories → Testimonial `#reviews` → Moving → ReadyMade `#designs` → Plan `#pricing` → FAQ `#faq` (with FAQPage JSON-LD) → CTAFooter |
 | `/pricing` | Single plan, monthly/yearly toggle | PricingHero (plan card, billing toggle) → Included (9 feature groups) → NeverPay (plus third-party costs not included) → CompareTeaser → PricingFAQ |
 | `/compare` | Seltrax vs Shopify vs WooCommerce | CompareHero (tabs synced to the URL hash) → HeadToHead → FullComparison (scored feature table) → TwelveMonthCost `#cost` (slider calculator) → HonestFit → CompareFAQ |
 | `/about` | Company story | AboutHero → Story → Mission (facts) → Values → AboutCTA. *A `Team` component exists but is not rendered.* |
@@ -302,7 +302,7 @@ The site uses a light theme only.
 - `Logo` (Zap icon + wordmark), `Flag`, `Face`, `Display`, `sectionClass`.
 
 ### 7.4 Recurring UI patterns
-- **Hero:** white page with a faint dot grid, bordered label with an accent icon, headline, subcopy, CTAs. The homepage hero has a photo panel with a drawn desktop instead.
+- **Hero:** white page with a faint dot grid, bordered label with an accent icon, headline, subcopy, CTAs. The homepage hero has a photo panel with a video of the admin instead.
 - **Category rail + grid:** used on designs, integrations, blog and case studies. Horizontal chips on phones, a sticky vertical list from `md`, the selected category stored in the URL hash, counts, and an `aria-live` results area with a designed empty state.
 - **FAQ accordion:** grey rows with a chevron on the homepage, a bordered list with a "+" on inner pages.
 - **Dark CTA band:** an `ink` panel with a white primary button and an outline secondary button.
@@ -328,6 +328,9 @@ The photos in `public/photos/` are free stock photos from Unsplash, cropped and 
 | `tablet.jpg` | timothy muza | https://unsplash.com/photos/6VjPmyMj5KM |
 | `leather.jpg` | Jeff Sheldon | https://unsplash.com/photos/8z2Q6XWLYa4 |
 | `shawl.jpg` | Eli DeFaria | https://unsplash.com/photos/IN6KPUe8j04 |
+
+### 7.7 Hero video
+`public/videos/admin-wide.mp4` (1920×1080) and `admin-phone.mp4` (800×1000, for screens under 640 px) are recordings of admin.seltrax.com with sample data: no real store, customer or courier booking is in them. An order goes from Pending to Confirmed, Processing and Shipped with TCS. No sound. The `.webp` files are the first frame, shown until the video plays. The video loads and plays only while it is on screen, has a pause button, and does not start by itself for visitors who ask for reduced motion. Record it again when the admin's design changes.
 
 ---
 

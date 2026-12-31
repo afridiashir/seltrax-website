@@ -1,83 +1,16 @@
-import type { ReactNode } from "react"
-import {
-    ArrowLeft,
-    ArrowRight,
-    BatteryFull,
-    Calculator,
-    ChevronUp,
-    EllipsisVertical,
-    Folder,
-    Globe,
-    MessageCircle,
-    Minus,
-    Plus,
-    RotateCw,
-    Search,
-    SlidersHorizontal,
-    Square,
-    Star,
-    UserRound,
-    Volume2,
-    Wifi,
-    X,
-    Zap,
-} from "lucide-react"
+import { BatteryFull, Calculator, ChevronUp, Folder, Globe, MessageCircle, Search, Volume2, Wifi, Zap } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { AdminShell, OrdersPage } from "./admin-view"
+import { AdminVideo } from "./admin-video"
 import { Photo } from "./ui"
-
-/* A browser window. `children` fill what's left under the toolbar. */
-export function BrowserWindow({ title, address, className, children }: { title: string; address: string; className?: string; children: ReactNode }) {
-    return (
-        <div className={cn("flex flex-col overflow-hidden rounded-[8px] bg-white text-[#3c4043] shadow-[0_0_0_1px_rgba(17,24,39,0.14),0_24px_48px_-12px_rgba(17,24,39,0.35)]", className)}>
-            <div className="flex h-[34px] shrink-0 items-end bg-[#f0f1f4] pl-1.5 [font-family:ui-sans-serif,system-ui,sans-serif]">
-                <span className="flex h-7 w-[200px] min-w-0 items-center gap-2 rounded-t-[7px] bg-white px-2.5 text-[11px]">
-                    <Zap className="h-3 w-3 shrink-0" color="#5851ea" fill="#5851ea" />
-                    <span className="truncate">{title}</span>
-                    <X className="ml-auto h-2.5 w-2.5 shrink-0" />
-                </span>
-                <Plus className="mx-2.5 mb-[7px] h-3.5 w-3.5 shrink-0" />
-                <span className="mb-[9px] ml-auto hidden items-center gap-6 pr-3 sm:flex">
-                    <Minus className="h-3 w-3" />
-                    <Square className="h-2.5 w-2.5" />
-                    <X className="h-3.5 w-3.5" />
-                </span>
-            </div>
-            <div className="flex h-[37px] shrink-0 items-center gap-3 border-b border-[#e8eaed] px-3 [font-family:ui-sans-serif,system-ui,sans-serif]">
-                <ArrowLeft className="h-3.5 w-3.5" />
-                <ArrowRight className="hidden h-3.5 w-3.5 opacity-40 sm:block" />
-                <RotateCw className="h-3 w-3" />
-                <span className="flex h-[26px] min-w-0 flex-1 items-center gap-3 rounded-full bg-[#f0f1f4] px-3 text-[11px] text-[#202124]">
-                    <SlidersHorizontal className="h-3 w-3 shrink-0" />
-                    <span className="truncate">{address}</span>
-                    <Star className="ml-auto h-3 w-3 shrink-0" />
-                </span>
-                <span className="hidden h-[22px] w-[22px] place-items-center rounded-full bg-[#e8eaed] sm:grid">
-                    <UserRound className="h-3 w-3" />
-                </span>
-                <EllipsisVertical className="hidden h-3.5 w-3.5 sm:block" />
-            </div>
-            <div className="min-h-0 flex-1 overflow-hidden">{children}</div>
-        </div>
-    )
-}
 
 /* Seltrax open on a shop's own computer: photo wallpaper, browser, taskbar. The
    wallpaper is loaded at about half size: it sits far back, so soft is right. */
 export function Desktop({ className }: { className?: string }) {
     return (
-        <div aria-hidden className={cn("relative h-[430px] select-none overflow-hidden rounded-[20px] border border-black/10 sm:h-[540px] lg:h-[664px]", className)}>
+        <div className={cn("relative select-none overflow-hidden rounded-[20px] border border-black/10 px-3 pb-[60px] pt-4 sm:px-8 sm:pb-[76px] sm:pt-8 lg:pb-[92px] lg:pt-12", className)}>
             <Photo src="/photos/shop.jpg" sizes="(min-width: 1242px) 640px, 60vw" wash priority />
-            <BrowserWindow
-                title="Orders"
-                address="admin.seltrax.com/orders"
-                className="absolute inset-x-3 bottom-[60px] top-4 sm:inset-x-8 sm:bottom-[72px] sm:top-8 lg:inset-x-[60px] lg:top-[59px] lg:h-[489px] xl:inset-x-[163px]"
-            >
-                <AdminShell page="Orders">
-                    <OrdersPage />
-                </AdminShell>
-            </BrowserWindow>
             <Taskbar />
+            <AdminVideo className="relative mx-auto max-w-[874px]" />
         </div>
     )
 }
@@ -87,7 +20,7 @@ const running = "after:absolute after:bottom-0 after:h-[3px] after:w-1.5 after:r
 
 function Taskbar() {
     return (
-        <div className="absolute inset-x-0 bottom-0 flex h-11 items-center justify-center border-t border-white/40 bg-[#efeae2]/70 px-3 text-ink backdrop-blur-md">
+        <div aria-hidden className="absolute inset-x-0 bottom-0 flex h-11 items-center justify-center border-t border-white/40 bg-[#efeae2]/70 px-3 text-ink backdrop-blur-md">
             <div className="flex items-center gap-1">
                 <span className={app}>
                     <span className="grid grid-cols-2 gap-[1.5px]">

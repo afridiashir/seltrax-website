@@ -20,22 +20,6 @@ import { cn } from "@/lib/utils"
 /* Still pictures of the Seltrax admin (admin.seltrax.com, light theme) with
    sample data. Colours and labels follow the real screens. */
 
-const tones = {
-    success: "bg-[#d8f5e5] text-[#0e6245]",
-    warning: "bg-[#fdefd3] text-[#8a4507]",
-    info: "bg-[#e3eafd] text-[#2b4acb]",
-}
-type Tone = keyof typeof tones
-
-function Status({ tone, children }: { tone: Tone; children: ReactNode }) {
-    return (
-        <span className={cn("inline-flex h-[17px] items-center gap-1 rounded-[4px] px-1.5 text-[10px] font-medium", tones[tone])}>
-            <span className="h-1 w-1 rounded-full bg-current" />
-            {children}
-        </span>
-    )
-}
-
 const menu: { heading?: string; items: { label: string; icon: LucideIcon }[] }[] = [
     {
         items: [
@@ -95,96 +79,6 @@ export function AdminShell({ page, children }: { page: "Home" | "Orders"; childr
                 <div className="min-h-0 flex-1 overflow-hidden px-3 pt-3 md:px-4">{children}</div>
             </div>
         </div>
-    )
-}
-
-const tabs: [string, number][] = [
-    ["All", 152],
-    ["New", 11],
-    ["To ship", 6],
-    ["On the way", 48],
-    ["Delivered", 81],
-    ["Returns", 0],
-    ["Cancelled", 6],
-]
-
-type Order = { no: number; customer: string; note: string; city: string; paid?: boolean; status: [Tone, string]; courier?: [string, string]; amount: string }
-const orders: Order[] = [
-    { no: 1042, customer: "Hina Raza", note: "First order", city: "Lahore", status: ["info", "Confirmed"], amount: "4,999" },
-    { no: 1041, customer: "Usman Tariq", note: "3rd order", city: "Karachi", status: ["warning", "Pending"], amount: "4,450" },
-    { no: 1040, customer: "Sana Malik", note: "First order", city: "Islamabad", status: ["info", "Shipped"], courier: ["TCS 7790041235", "In transit"], amount: "1,990" },
-    { no: 1039, customer: "Bilal Ahmed", note: "2nd order", city: "Faisalabad", status: ["info", "Shipped"], courier: ["Leopards 5516880", "In transit"], amount: "6,200" },
-    { no: 1038, customer: "Ayesha Khan", note: "First order", city: "Multan", paid: true, status: ["success", "Delivered"], courier: ["TCS 7790041237", "Delivered"], amount: "3,350" },
-    { no: 1037, customer: "Hamza Iqbal", note: "4th order", city: "Peshawar", paid: true, status: ["success", "Delivered"], courier: ["M&P 3084472", "Delivered"], amount: "2,750" },
-    { no: 1036, customer: "Zoya Shah", note: "First order", city: "Rawalpindi", paid: true, status: ["success", "Delivered"], courier: ["TCS 7790041239", "Delivered"], amount: "5,100" },
-]
-
-/* On a phone the city, payment and courier columns drop out. */
-const row = "grid grid-cols-[44px_minmax(0,1fr)_78px_62px] items-center gap-x-2 px-3 md:grid-cols-[44px_minmax(0,1.15fr)_minmax(0,0.9fr)_70px_82px_minmax(0,1.2fr)_62px]"
-const wide = "hidden md:block"
-
-export function OrdersPage() {
-    return (
-        <>
-            <div className="flex items-end justify-between">
-                <div>
-                    <p className="text-[15px] font-semibold leading-tight">Orders</p>
-                    <p className="mt-0.5 text-[#5f6577]">Every order from your online store.</p>
-                </div>
-                <span className="inline-flex h-6 items-center rounded-[5px] bg-[#5851ea] px-2.5 text-[10.5px] font-medium text-white">Create order</span>
-            </div>
-            <div className="mt-3 h-full overflow-hidden rounded-t-[7px] border border-[#e3e6ee] bg-white">
-                <div className="flex gap-4 border-b border-[#e3e6ee] px-3">
-                    {tabs.map(([label, n], i) => (
-                        <span key={label} className={cn("flex h-[31px] shrink-0 items-center gap-1.5 text-[#5f6577]", i === 0 && "border-b-2 border-[#5851ea] font-medium text-[#1a1f36]")}>
-                            {label} <span className={cn("rounded-full bg-[#f2f3f6] px-1.5 text-[9px]", i === 0 && "bg-[#eeedfc] text-[#5851ea]")}>{n}</span>
-                        </span>
-                    ))}
-                </div>
-                <p className="border-b border-[#e3e6ee] bg-[#fafbfc] px-3 py-1.5 text-[10.5px] text-[#5f6577]">
-                    <b className="font-semibold text-[#1a1f36]">152</b> orders <span className="ml-2">Worth</span> <b className="font-semibold text-[#1a1f36]">Rs 420,450</b>
-                    <span className="ml-2 hidden sm:inline">
-                        <b className="font-semibold text-[#8a4507]">Rs 179,600</b> still to collect
-                    </span>
-                </p>
-                <div className={cn(row, "h-[26px] border-b border-[#e3e6ee] text-[10px] font-medium text-[#5f6577]")}>
-                    <span>Order</span>
-                    <span>Customer</span>
-                    <span className={wide}>City</span>
-                    <span className={wide}>Payment</span>
-                    <span>Status</span>
-                    <span className={wide}>Courier</span>
-                    <span className="text-right">Amount</span>
-                </div>
-                {orders.map((o) => (
-                    <div key={o.no} className={cn(row, "h-[37px] border-b border-[#eef0f5]")}>
-                        <span className="font-semibold">#{o.no}</span>
-                        <span className="truncate leading-tight">
-                            {o.customer}
-                            <span className="block text-[9px] text-[#5f6577]">{o.note}</span>
-                        </span>
-                        <span className={cn(wide, "text-[#5f6577]")}>{o.city}</span>
-                        <span className={wide}>
-                            <Status tone={o.paid ? "success" : "warning"}>{o.paid ? "Paid" : "Pending"}</Status>
-                        </span>
-                        <span>
-                            <Status tone={o.status[0]}>{o.status[1]}</Status>
-                        </span>
-                        <span className={cn(wide, "truncate leading-tight text-[#5f6577]")}>
-                            {o.courier ? (
-                                <>
-                                    <span className="text-[10px] text-[#1a1f36]">{o.courier[0]}</span>
-                                    <span className="block text-[9px]">{o.courier[1]}</span>
-                                </>
-                            ) : (
-                                "Not booked"
-                            )}
-                        </span>
-                        <span className="text-right font-medium">Rs {o.amount}</span>
-                    </div>
-                ))}
-            </div>
-        </>
     )
 }
 

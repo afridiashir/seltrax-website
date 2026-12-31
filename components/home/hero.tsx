@@ -1,20 +1,12 @@
 import type { ReactNode } from "react"
 import Link from "next/link"
-import { Gem, Globe, Mail, Shirt, SprayCan, Watch } from "lucide-react"
+import { Globe, Mail } from "lucide-react"
 import { REGISTER_URL } from "@/lib/config"
 import { cn } from "@/lib/utils"
 import { Desktop } from "./desktop"
 import { OrderStatus, RotatingPhoto } from "./hero-loops"
 import { HomeNavbar } from "./navbar"
 import { Container } from "./ui"
-
-/* The design categories, as published by the Templates API. */
-const shops = [
-    { label: "Watch store designs", href: "/designs#watches", icon: Watch },
-    { label: "Fragrance store designs", href: "/designs#fragrances", icon: SprayCan },
-    { label: "Jewellery store designs", href: "/designs#jewelry", icon: Gem },
-    { label: "Fashion store designs", href: "/designs#fashion", icon: Shirt },
-]
 
 const signUp = "flex h-14 w-full items-center justify-center gap-2.5 rounded-[15px] text-[17px] font-medium transition-colors sm:w-[284px] lg:h-[58px] lg:text-[18px]"
 
@@ -74,16 +66,6 @@ export function Hero() {
                             <Globe className="h-3 w-3 text-ink-subtle" />
                         </span>
                     </p>
-
-                    <ul className="mt-4 flex justify-center gap-2">
-                        {shops.map((s) => (
-                            <li key={s.href}>
-                                <Link href={s.href} aria-label={s.label} title={s.label} className="grid h-9 w-9 place-items-center rounded-lg transition-colors hover:bg-sunken">
-                                    <s.icon className="h-[17px] w-[17px]" strokeWidth={2.1} />
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
                 </div>
                 <Desktop className="mt-14 sm:mt-20 lg:mt-[87px]" />
             </Container>

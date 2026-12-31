@@ -6,7 +6,7 @@ import { Menu, ShoppingBag } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { REGISTER_URL } from "@/lib/config"
 import { AdminShell, HomePage } from "./admin-view"
-import { BrowserWindow } from "./desktop"
+import { BrowserWindow } from "./browser-window"
 import { KurtaArt } from "./product-art"
 import { Badge, ButtonLink, Container, Reveal, leadClass, sectionClass, titleClass } from "./ui"
 
