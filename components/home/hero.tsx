@@ -16,9 +16,9 @@ export function Hero() {
             <HomeNavbar />
             <Container>
                 <div className="pt-14 text-center sm:pt-20 lg:pt-[123px]">
-                    <Link href="#connect-ai" className="inline-flex h-[30px] items-center gap-2 rounded-lg border border-line bg-white p-[3px] pr-3 text-[13px] font-medium transition-colors hover:bg-surface">
+                    <Link href="/designs" className="inline-flex h-[30px] items-center gap-2 rounded-lg border border-line bg-white p-[3px] pr-3 text-[13px] font-medium transition-colors hover:bg-surface">
                         <span className="flex h-full items-center rounded-[5px] bg-sunken px-2 text-[11px] tracking-[0.04em]">NEW</span>
-                        Run your store by asking AI
+                        Ready-made store designs
                     </Link>
 
                     <h1 className="mx-auto mt-6 max-w-[560px] text-[clamp(34px,10.4vw,56px)] leading-[1.1] md:max-w-none md:text-[clamp(44px,6.1vw,73px)] lg:mt-[31px] lg:leading-[1.074]">
