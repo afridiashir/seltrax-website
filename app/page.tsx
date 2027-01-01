@@ -1,7 +1,7 @@
 import { AfterOrder } from "@/components/home/after-order";
 import { Bento } from "@/components/home/bento";
 import { TrustedBrands } from "@/components/home/brands";
-import { ClaudeConnector } from "@/components/home/claude";
+import { ConnectAI } from "@/components/home/connect-ai";
 import { CTAFooter } from "@/components/home/cta-footer";
 import { Everywhere } from "@/components/home/everywhere";
 import { FAQ } from "@/components/home/faq";
@@ -10,7 +10,6 @@ import { Hub } from "@/components/home/hub";
 import { Moving } from "@/components/home/moving";
 import { Plan } from "@/components/home/plan";
 import { ReadyMade } from "@/components/home/ready-made";
-import { Stories } from "@/components/home/stories";
 import { Testimonial } from "@/components/home/testimonial";
 import { getBrands } from "@/lib/brands";
 
@@ -25,8 +24,7 @@ export default async function Home() {
       <Everywhere />
       <Bento />
       <Hub />
-      <ClaudeConnector />
-      <Stories />
+      <ConnectAI />
       <Testimonial />
       <Moving />
       <ReadyMade />

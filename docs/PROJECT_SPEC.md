@@ -176,7 +176,7 @@ Mega menus open when a mouse hovers and close 160 ms after it leaves. A tap or t
 #### Core
 | Route | Purpose | Sections |
 |---|---|---|
-| `/` | Homepage | Hero (a video of the real admin, in a browser window on a photo) → TrustedBrands → AfterOrder `#how-it-works` (a phone and a status bar follow one order: confirm, refusal alert, reattempt or reject) → Everywhere (a clickable demo: dashboard / app / store tabs sharing one order) → Bento `#features` (its "Notified at every step" card lists only the notifications the app sends: new order, delivered, returned) → Hub `#integrations` → ClaudeConnector `#claude` → Stories → Testimonial `#reviews` → Moving → ReadyMade `#designs` → Plan `#pricing` → FAQ `#faq` (with FAQPage JSON-LD) → CTAFooter |
+| `/` | Homepage | Hero (a video of the real admin, in a browser window on a photo) → TrustedBrands → AfterOrder `#how-it-works` (a phone and a status bar follow one order: confirm, refusal alert, reattempt or reject) → Everywhere (a clickable demo: dashboard / app / store tabs sharing one order) → Bento `#features` (its "Notified at every step" card lists only the notifications the app sends: new order, delivered, returned) → Hub `#integrations` → ConnectAI `#connect-ai` (pick Claude, ChatGPT, Grok, Perplexity or Mistral to see its steps; all use the same MCP address) → Testimonial `#reviews` → Moving → ReadyMade `#designs` (pick what you sell: a line runs to a real design from the Templates API, one per category, and on to your store) → Plan `#pricing` → FAQ `#faq` (with FAQPage JSON-LD) → CTAFooter |
 | `/pricing` | Single plan, monthly/yearly toggle | PricingHero (plan card, billing toggle) → Included (9 feature groups) → NeverPay (plus third-party costs not included) → CompareTeaser → PricingFAQ |
 | `/compare` | Seltrax vs Shopify vs WooCommerce | CompareHero (tabs synced to the URL hash) → HeadToHead → FullComparison (scored feature table) → TwelveMonthCost `#cost` (slider calculator) → HonestFit → CompareFAQ |
 | `/about` | Company story | AboutHero → Story → Mission (facts) → Values → AboutCTA. *A `Team` component exists but is not rendered.* |
@@ -263,7 +263,7 @@ Migration: `20251231090235_emails`. The table stores **waitlist sign-ups**, not 
 | Robots | Allow `/`, disallow `/api/`, sitemap reference |
 | Social images | `opengraph-image.tsx` generates a 1200×630 image with `next/og`; `twitter-image.tsx` re-exports it |
 | Icons | File convention (`app/icon.png`, `app/apple-icon.png`). **Don't** add `metadata.icons`, because it overrides the file-based icons. |
-| Rules for honest content | Don't add Review structured data until the reviews are real. Don't show logos of companies we have no rights to (integrations without a logo use a monogram, or a plain icon on the homepage). |
+| Rules for honest content | Don't add Review structured data until the reviews are real. Don't show logos of companies we have no rights to (the homepage shows the real logos of the tools Seltrax connects to, from `public/integrations/marks`; the integrations pages still use a monogram where there is no logo). |
 
 ---
 
@@ -316,7 +316,7 @@ The site uses a light theme only.
 - Images use `next/image`. Decorative backgrounds have `alt=""`.
 
 ### 7.6 Photos
-The photos in `public/photos/` are free stock photos from Unsplash, cropped and toned down to match. The ones in the Stories section are backdrops, not pictures of the sellers named there.
+The photos in `public/photos/` are free stock photos from Unsplash, cropped and toned down to match.
 
 | File | Photographer | Source |
 |---|---|---|

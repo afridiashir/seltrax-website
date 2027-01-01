@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { Bot, Gift, MessageCircle, MessagesSquare, MousePointerClick, Music2, Zap, type LucideIcon } from "lucide-react"
+import { Gift, MousePointerClick, Zap, type LucideIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { integrations, type Integration } from "@/components/integrations/data"
 import { Badge, Container, Reveal, sectionClass, titleClass } from "./ui"
@@ -25,33 +25,36 @@ const lines: Record<string, string> = {
     flaship: "Six couriers from one account.",
 }
 
-/* Plain icons for the integrations we have no logo for. Couriers are set in letters. */
+/* The companies' own logos, in /public/integrations/marks. */
+const logos: Record<string, string> = {
+    "google-analytics": "google-analytics.svg",
+    "facebook-pixel": "meta.svg",
+    "tiktok-pixel": "tiktok.svg",
+    "whatsapp-checkout": "whatsapp.svg",
+    "whatsapp-chat": "whatsapp.svg",
+    leopards: "leopards.webp",
+    tcs: "tcs.webp",
+    mp: "mp.webp",
+    flaship: "flaship.webp",
+    claude: "claude.svg",
+}
+
+/* Seltrax's own features have no outside logo, so they get a plain icon. */
 const icons: Record<string, [LucideIcon, string]> = {
-    "tiktok-pixel": [Music2, "#111"],
-    "whatsapp-checkout": [MessageCircle, "#1fa855"],
-    "whatsapp-chat": [MessagesSquare, "#1fa855"],
     "one-click-checkout": [MousePointerClick, "#2b7fff"],
     "free-gift": [Gift, "#7c3aed"],
 }
 
-function Mark({ item, size }: { item: Integration; size: number }) {
-    if (item.slug === "google-analytics")
-        return (
-            <svg viewBox="22 24 52 52" width={size} height={size} aria-hidden>
-                <rect x="24" y="56" width="13" height="18" rx="6.5" fill="#F9AB00" />
-                <rect x="41" y="43" width="13" height="31" rx="6.5" fill="#F9AB00" />
-                <rect x="58" y="26" width="13" height="48" rx="6.5" fill="#E37400" />
-            </svg>
-        )
-    if (item.logo) return <Image src={item.logo} alt="" width={size} height={size} />
-    const [Icon, color] = icons[item.slug] ?? []
-    return Icon ? (
-        <Icon size={size} color={color} strokeWidth={2.2} aria-hidden />
-    ) : (
-        <span aria-hidden className="font-bold leading-none text-ink" style={{ fontSize: size * 0.5 }}>
-            {item.monogram.text}
-        </span>
-    )
+/* Courier logos are wide, so they fill the tile's width instead of the icon size. */
+const wide = ["leopards", "tcs", "mp"]
+
+function Mark({ slug, size }: { slug: string; size: number }) {
+    if (logos[slug]) {
+        const width = wide.includes(slug) ? Math.round(size * 1.6) : size
+        return <Image src={`/integrations/marks/${logos[slug]}`} alt="" width={width} height={size} className="object-contain" style={{ width, height: size }} />
+    }
+    const [Icon, color] = icons[slug]
+    return <Icon size={size} color={color} strokeWidth={2.2} aria-hidden />
 }
 
 /* Geometry of the drawing, in px on a 1178 x 400 canvas. */
@@ -107,7 +110,7 @@ export function Hub() {
                             <li key={item.slug}>
                                 <Row
                                     href={item.comingSoon ? undefined : `/integrations/${item.slug}`}
-                                    logo={<Mark item={item} size={18} />}
+                                    logo={<Mark slug={item.slug} size={23} />}
                                     name={item.name}
                                     note={item.comingSoon ? "Coming soon" : undefined}
                                     line={lines[item.slug] ?? item.tagline}
@@ -115,7 +118,7 @@ export function Hub() {
                             </li>
                         ))}
                         <li>
-                            <Row href="#claude" logo={<Bot className="h-[18px] w-[18px]" />} name="Claude" line="Edits your pages and products when you ask." />
+                            <Row href="#connect-ai" logo={<Mark slug="claude" size={23} />} name="Claude" line="Edits your pages and products when you ask." />
                         </li>
                     </ul>
                 </Reveal>
@@ -126,8 +129,8 @@ export function Hub() {
 
 function Tile({ item, x, y }: { item: Integration; x: number; y: number }) {
     return (
-        <span className="absolute grid h-[45px] w-[45px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[13px] bg-white shadow-[0_0_0_1px_#e5e7eb,0_1px_2px_rgba(17,24,39,0.06)]" style={{ left: `${x}%`, top: y }}>
-            <Mark item={item} size={25} />
+        <span className="absolute grid h-[54px] w-[54px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[15px] bg-white shadow-[0_0_0_1px_#e5e7eb,0_1px_2px_rgba(17,24,39,0.06)]" style={{ left: `${x}%`, top: y }}>
+            <Mark slug={item.slug} size={29} />
         </span>
     )
 }
@@ -135,7 +138,7 @@ function Tile({ item, x, y }: { item: Integration; x: number; y: number }) {
 function Row({ href, logo, name, note, line }: { href?: string; logo: React.ReactNode; name: string; note?: string; line: string }) {
     const body = (
         <>
-            <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-[10px] bg-white shadow-[0_0_0_1px_#e5e7eb,0_1px_2px_rgba(17,24,39,0.05)]">{logo}</span>
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] bg-white shadow-[0_0_0_1px_#e5e7eb,0_1px_2px_rgba(17,24,39,0.05)]">{logo}</span>
             <span className="text-[14px] leading-[19px]">
                 <span className="font-medium text-[#111] group-hover:underline">{name}</span>
                 {note && <span className="ml-2 rounded-[5px] bg-line px-1.5 py-0.5 text-[11px] text-ink-muted">{note}</span>}
