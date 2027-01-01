@@ -170,3 +170,32 @@ h3,
     transform: translateY(-40px) scale(0.86);
   }
 }
+
+/* The clickable demo on the homepage: a ring on the button to press next, and a
+   short flash on every button after a click that hit none of them. */
+.demo-next,
+.demo-flash {
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 0 0 2px #2b7fff;
+}
+.demo-next {
+  animation: demo-next 1.8s ease-out infinite;
+}
+.demo-flash {
+  opacity: 0;
+  background: rgb(43 127 255 / 0.14);
+  animation: demo-flash 0.9s ease-out;
+}
+@keyframes demo-next {
+  from { box-shadow: 0 0 0 2px #2b7fff, 0 0 0 2px rgb(43 127 255 / 0.45); }
+  70%, to { box-shadow: 0 0 0 2px #2b7fff, 0 0 0 11px rgb(43 127 255 / 0); }
+}
+@keyframes demo-flash {
+  from { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-next { animation: none; }
+}

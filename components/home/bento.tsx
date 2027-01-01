@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
-import { Banknote, Check, ChevronDown, Clock3, Eye, Link2, Pencil, Truck } from "lucide-react"
+import { Check, ChevronDown, Clock3, Eye, Gauge, Link2, Pencil, Truck } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { AppIcon } from "./app-screens"
 import { KurtaArt } from "./product-art"
 import { Container, Face, Reveal, sectionClass, titleClass } from "./ui"
 
@@ -28,11 +29,22 @@ export function Bento() {
                     <Tile wide title="Courier booking" desc="Book TCS, Leopards or M&P from the order. The tracking number comes back to it.">
                         <Courier />
                     </Tile>
-                    <Tile wide title="Your own domain" desc="Point the name you own at your store. SSL is set up for you.">
-                        <Domain />
+                    <Tile
+                        wideOnDesktop
+                        title="Faster pages"
+                        desc={
+                            <>
+                                A live Seltrax store scored {speed.scores[0][1]} for performance and {speed.scores[1][1]} for SEO on desktop.{" "}
+                                <a href="https://pagespeed.web.dev/" target="_blank" rel="noopener noreferrer" className="font-medium text-ink underline underline-offset-4 hover:no-underline">
+                                    Test your store on Google PageSpeed
+                                </a>
+                            </>
+                        }
+                    >
+                        <Speed />
                     </Tile>
-                    <Tile title="Cash on delivery" desc="See what's been delivered and how much is still to come in.">
-                        <Cash />
+                    <Tile title="Notified at every step" desc="Your phone tells you when an order comes in, is delivered or comes back, so you can fix a customer's problem early.">
+                        <Alerts />
                     </Tile>
                 </div>
             </Container>
@@ -40,16 +52,16 @@ export function Bento() {
     )
 }
 
-/* `wide` tiles take two thirds of a row on desktop. */
-function Tile({ wide, title, desc, children }: { wide?: boolean; title: string; desc: string; children: ReactNode }) {
+/* `wide` tiles take two thirds of a row on desktop and a whole one on a tablet; `wideOnDesktop` ones half a row on a tablet. */
+function Tile({ wide, wideOnDesktop, title, desc, children }: { wide?: boolean; wideOnDesktop?: boolean; title: string; desc: ReactNode; children: ReactNode }) {
     return (
-        <Reveal className={cn("flex flex-col rounded-[22px] border border-line-soft bg-white p-[7px] lg:min-h-[335px]", wide ? "md:col-span-6 lg:col-span-4" : "md:col-span-3 lg:col-span-2")}>
+        <Reveal className={cn("flex min-w-0 flex-col rounded-[22px] border border-line-soft bg-white p-[7px] lg:min-h-[335px]", wide ? "md:col-span-6" : "md:col-span-3", wide || wideOnDesktop ? "lg:col-span-4" : "lg:col-span-2")}>
             <div aria-hidden className="flex h-[240px] items-center justify-center overflow-hidden rounded-[16px] border border-[#e8eaed] bg-sunken px-4 text-[13px] lg:h-[226px]">
                 {children}
             </div>
             <div className="px-[11px] pb-4 pt-[18px]">
                 <h3 className="text-[16px] leading-[22px]">{title}</h3>
-                <p className={cn("mt-0.5 text-[14px] leading-[19px] text-ink-soft lg:text-[13.5px]", !wide && "max-w-[340px]")}>{desc}</p>
+                <p className={cn("mt-0.5 text-[14px] leading-[19px] text-ink-soft lg:text-[13.5px]", !wide && "max-w-[340px]", wideOnDesktop && "lg:max-w-none")}>{desc}</p>
             </div>
         </Reveal>
     )
@@ -114,9 +126,9 @@ function Checkout() {
 }
 
 const team = [
-    { name: "Amna", part: "Confirms orders", src: "/landing/avatars/a5.jpg" },
-    { name: "Danish", part: "Packs them", src: "/landing/avatars/a2.jpg" },
-    { name: "Rashid", part: "Books couriers", src: "/landing/avatars/a4.jpg" },
+    { name: "Amna", part: "Confirms orders", src: "/photos/team/amna.jpg" },
+    { name: "Danish", part: "Packs them", src: "/photos/team/danish.jpg" },
+    { name: "Rashid", part: "Books couriers", src: "/photos/team/rashid.jpg" },
 ]
 
 function Staff() {
@@ -167,52 +179,78 @@ function Courier() {
     )
 }
 
-/* The records the admin asks for when a store adds www.yourshop.pk. */
-const records = [
-    ["CNAME", "www", "proxy.seltrax.com"],
-    ["TXT", "_seltrax", "seltrax-verify=4f1c…"],
-]
+/* The home page of www.apnatime.store in Lighthouse 13, the tool behind Google PageSpeed:
+   desktop, 2 January 2027, two runs with the same scores. Measure again before
+   changing a number. The card shows a sample address instead of the store's. */
+const speed = {
+    store: "yourstore.seltrax.com",
+    scores: [
+        ["Performance", 94],
+        ["SEO", 100],
+    ],
+    times: [
+        ["First content", "1.0 s"],
+        ["Main content", "1.4 s"],
+        ["Layout shift", "0"],
+    ],
+} as const
 
-function Domain() {
+function Speed() {
     return (
-        <div className="flex h-full w-full items-center gap-3.5 lg:px-1.5">
-            <div className="flex-1 overflow-hidden rounded-[13px] border border-[#d5d8de] bg-line px-3.5 py-4 font-mono text-[12px] leading-[20px] text-ink-soft shadow-[inset_0_1px_3px_rgba(17,24,39,0.1)]">
-                <p className="text-ink-subtle"># Add these two where you bought the name</p>
-                {records.map(([type, name, value]) => (
-                    <p key={type} className="mt-2 grid grid-cols-[52px_72px_1fr]">
-                        <span className="text-ink">{type}</span>
-                        <span>{name}</span>
-                        <span className="truncate">{value}</span>
-                    </p>
-                ))}
-            </div>
-            <div className="hidden h-[195px] w-[182px] shrink-0 overflow-hidden rounded-[13px] border border-line bg-white shadow-key sm:block">
-                <p className="flex h-6 items-center border-b border-line px-2.5 text-[11px] text-ink-soft">www.yourshop.pk</p>
-                <div className="p-2.5">
-                    <span className="block h-2 w-2/3 rounded-full bg-sunken" />
-                    <span className="mt-1.5 block h-2 w-1/2 rounded-full bg-sunken" />
-                    <span className="mt-3 grid grid-cols-2 gap-1.5">
-                        {(["rose", "maroon", "teal", "sage"] as const).map((tone) => (
-                            <span key={tone} className="grid h-[52px] place-items-center rounded-[7px] bg-sunken">
-                                <KurtaArt tone={tone} className="h-[46px] w-[46px]" />
-                            </span>
-                        ))}
+        <div className={cn(panel, "w-full max-w-[540px]")}>
+            <p className="flex h-10 items-center gap-2 border-b border-line px-3.5">
+                <Gauge className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate font-medium">{speed.store}</span>
+                <span className="ml-auto inline-flex h-[19px] shrink-0 items-center rounded-[6px] bg-sunken px-1.5 text-[11px]">Desktop</span>
+            </p>
+            <div className="flex items-center gap-2.5 px-3.5 py-4 lg:gap-8 lg:px-6">
+                {speed.scores.map(([name, score]) => (
+                    <span key={name} className="shrink-0 text-center">
+                        <span className="relative mx-auto grid h-14 w-14 place-items-center text-[18px] lg:h-[72px] lg:w-[72px] lg:text-[22px] font-semibold text-[#0F7A44]">
+                            <svg viewBox="0 0 72 72" className="absolute inset-0 -rotate-90">
+                                <circle cx="36" cy="36" r="32" fill="#E6F4EC" stroke="#cfe9da" strokeWidth="5" />
+                                <circle cx="36" cy="36" r="32" fill="none" stroke="#0F9D58" strokeWidth="5" strokeLinecap="round" pathLength="100" strokeDasharray={`${score} 100`} />
+                            </svg>
+                            <span className="relative">{score}</span>
+                        </span>
+                        <span className="mt-1.5 block text-[11px] lg:text-[12px]">{name}</span>
                     </span>
-                </div>
+                ))}
+                <span className="min-w-0 flex-1 divide-y divide-line">
+                    {speed.times.map(([name, value]) => (
+                        <span key={name} className="flex flex-col py-1 text-[12px] leading-[16px] lg:flex-row lg:justify-between lg:py-2 lg:text-[13px] lg:leading-[19px]">
+                            <span className="text-ink-subtle">{name}</span>
+                            <span className="font-semibold">{value}</span>
+                        </span>
+                    ))}
+                </span>
             </div>
         </div>
     )
 }
 
-function Cash() {
+/* The three notifications the Seltrax app sends, newest first. */
+const alerts = [
+    { title: "Order returned", body: "Order #1038 came back to you.", time: "now" },
+    { title: "Order delivered", body: "Order #1042 was delivered.", time: "2h" },
+    { title: "New order received", body: "Order #1045, Rs 4,999.", time: "3h" },
+]
+
+function Alerts() {
     return (
-        <div className="flex h-[184px] w-full max-w-[275px] flex-col items-center justify-center rounded-[14px] border border-line text-center">
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-white shadow-key ring-1 ring-line">
-                <Banknote className="h-[18px] w-[18px]" />
-            </span>
-            <span className="mt-3 text-[14px] font-semibold">Rs 179,600 still to come in</span>
-            <span className="mt-0.5 text-[12px] text-ink-subtle">from 48 parcels on the way</span>
-            <span className="mt-3 flex h-[25px] items-center rounded-full bg-ink px-3 text-[12px] font-medium text-white">81 delivered</span>
+        <div className="w-full max-w-[290px] space-y-2">
+            {alerts.map((a, i) => (
+                <div key={a.title} className={cn(panel, "flex items-center gap-2.5 p-2.5", i === 0 && "border-ink")}>
+                    <AppIcon className="h-9 w-9 rounded-[10px]" />
+                    <span className="min-w-0 flex-1">
+                        <span className="flex items-baseline justify-between gap-2">
+                            <span className="truncate font-semibold">{a.title}</span>
+                            <span className="text-[11px] text-ink-subtle">{a.time}</span>
+                        </span>
+                        <span className="block truncate text-[12px] leading-[17px] text-ink-subtle">{a.body}</span>
+                    </span>
+                </div>
+            ))}
         </div>
     )
 }

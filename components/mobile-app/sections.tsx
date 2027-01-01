@@ -61,7 +61,7 @@ export function AppHero() {
                             <div className="relative mx-auto w-[230px] overflow-hidden rounded-[32px] border-[6px] border-ink bg-surface shadow-[0_24px_48px_-24px_rgba(0,0,0,0.25)] lg:w-[260px]">
                                 <div className="absolute left-1/2 top-1.5 z-10 h-3 w-14 -translate-x-1/2 rounded-full bg-ink" />
                                 <div className="relative aspect-[9/17.5] w-full">
-                                    <Image src="/mobile-screenshot.jpeg" alt="Seltrax Android app: sales, sessions, conversion and funnel" fill sizes="260px" className="object-cover object-top" />
+                                    <Image src="/screens/app-home.webp" alt="Seltrax Android app: sales, sessions, conversion and average order" fill sizes="260px" className="object-cover object-top" />
                                 </div>
                             </div>
 

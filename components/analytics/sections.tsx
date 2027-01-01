@@ -551,7 +551,7 @@ export function OnYourPhone() {
                         </div>
                         <div className="mx-auto w-[190px] overflow-hidden rounded-[28px] border-[6px] border-ink-soft bg-surface lg:w-[220px]">
                             <div className="relative aspect-[9/17.5] w-full">
-                                <Image src="/mobile-screenshot.jpeg" alt="Seltrax analytics on the Android app" fill sizes="220px" className="object-cover object-top" />
+                                <Image src="/screens/app-home.webp" alt="Seltrax analytics on the Android app" fill sizes="220px" className="object-cover object-top" />
                             </div>
                         </div>
                     </div>

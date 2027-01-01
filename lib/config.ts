@@ -10,6 +10,9 @@ export const REGISTER_URL =
 // is set, download buttons render as "coming soon" instead of linking nowhere.
 export const ANDROID_APP_URL = process.env.NEXT_PUBLIC_ANDROID_APP_URL ?? "";
 
+// The app's Google Play listing.
+export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.seltrax.mobile";
+
 // Platform health report proxied by /api/health and rendered on /health.
 export const HEALTH_URL =
     process.env.HEALTH_URL ?? "https://api.seltrax.com/health/all";

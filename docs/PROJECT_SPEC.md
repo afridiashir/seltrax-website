@@ -91,7 +91,7 @@ lib/
 prisma/
   schema.prisma  migrations/
 public/
-  landing/ photos/ brands/ integrations/ mobile-first-storefront/  Seltrax.png  mobile-screenshot.jpeg
+  landing/ photos/ screens/ brands/ integrations/ mobile-first-storefront/  Seltrax.png  mobile-screenshot.jpeg
 ```
 
 ### 3.2 Page composition pattern
@@ -176,7 +176,7 @@ Mega menus open when a mouse hovers and close 160 ms after it leaves. A tap or t
 #### Core
 | Route | Purpose | Sections |
 |---|---|---|
-| `/` | Homepage | Hero (a video of the real admin, in a browser window on a photo) → TrustedBrands → AfterOrder `#how-it-works` (a phone and a status bar follow one order: confirm, refusal alert, reattempt or reject) → Everywhere (dashboard / app / store tabs) → Bento `#features` → Hub `#integrations` → ClaudeConnector `#claude` → Stories → Testimonial `#reviews` → Moving → ReadyMade `#designs` → Plan `#pricing` → FAQ `#faq` (with FAQPage JSON-LD) → CTAFooter |
+| `/` | Homepage | Hero (a video of the real admin, in a browser window on a photo) → TrustedBrands → AfterOrder `#how-it-works` (a phone and a status bar follow one order: confirm, refusal alert, reattempt or reject) → Everywhere (a clickable demo: dashboard / app / store tabs sharing one order) → Bento `#features` (its "Notified at every step" card lists only the notifications the app sends: new order, delivered, returned) → Hub `#integrations` → ClaudeConnector `#claude` → Stories → Testimonial `#reviews` → Moving → ReadyMade `#designs` → Plan `#pricing` → FAQ `#faq` (with FAQPage JSON-LD) → CTAFooter |
 | `/pricing` | Single plan, monthly/yearly toggle | PricingHero (plan card, billing toggle) → Included (9 feature groups) → NeverPay (plus third-party costs not included) → CompareTeaser → PricingFAQ |
 | `/compare` | Seltrax vs Shopify vs WooCommerce | CompareHero (tabs synced to the URL hash) → HeadToHead → FullComparison (scored feature table) → TwelveMonthCost `#cost` (slider calculator) → HonestFit → CompareFAQ |
 | `/about` | Company story | AboutHero → Story → Mission (facts) → Values → AboutCTA. *A `Team` component exists but is not rendered.* |
@@ -330,8 +330,23 @@ The photos in `public/photos/` are free stock photos from Unsplash, cropped and 
 | `shawl.jpg` | Eli DeFaria | https://unsplash.com/photos/IN6KPUe8j04 |
 | `lake.jpg` (phone wallpaper) | Daniel Roe | https://unsplash.com/photos/lpjb_UMOyx8 |
 
+The staff faces in `public/photos/team/` are free photos from Pexels, cropped. They stand for sample staff, not real users.
+
+| File | Photographer | Source |
+|---|---|---|
+| `amna.jpg` | Muneeb Malhotra (Lahore) | https://www.pexels.com/photo/20382082/ |
+| `danish.jpg` | Adnan Mughal (Lahore) | https://www.pexels.com/photo/8758985/ |
+| `rashid.jpg` | Hamza Awan | https://www.pexels.com/photo/35562718/ |
+| `sana.jpg` | MK (Lahore) | https://www.pexels.com/photo/22064201/ |
+| `zainab.jpg` | Muneeb Malhotra (Lahore) | https://www.pexels.com/photo/25288453/ |
+
 ### 7.7 Hero video
 `public/videos/admin-wide.mp4` (1920×1080) and `admin-phone.mp4` (800×1000, for screens under 640 px) are recordings of admin.seltrax.com with sample data: no real store, customer or courier booking is in them. An order goes from Pending to Confirmed, Processing and Shipped with TCS. No sound. The `.webp` files are the first frame, shown until the video plays. The video loads and plays only while it is on screen, has a pause button, and does not start by itself for visitors who ask for reduced motion. Record it again when the admin's design changes.
+
+### 7.8 Product screenshots and the clickable demo
+`public/screens/app-home.webp` is the mobile app's Home, the same picture as on the Play Store (`apps/mobile/store-listing/screenshots-raw/home.png` in the product repo), used on `/mobile-app` and `/analytics`.
+
+The Everywhere section is a working demo of one sample store. The dashboard (`admin-demo.tsx`) is made of pictures of the live admin in `public/screens/demo/` (desktop, tablet and phone), with click areas given in percent. The app (`app-demo.tsx`) is drawn from the mobile app's own styles, and the store (`store-demo.tsx`) is a sample shop. Order #1042 is shared: placing it in the store makes it Pending, and confirming it in the app or the dashboard confirms it in both. Figures are in `demo-data.ts` and must match the pictures.
 
 ---
 

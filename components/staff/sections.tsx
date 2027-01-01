@@ -44,7 +44,7 @@ const float = (delay: number) => ({
 
 /* ---- Hero ------------------------------------------------------------------ */
 
-const heroTeam = ["/landing/avatars/a1.jpg", "/landing/avatars/a2.jpg", "/landing/avatars/a3.jpg", "/landing/avatars/a4.jpg", "/landing/avatars/a5.jpg"]
+const heroTeam = ["/photos/team/zainab.jpg", "/photos/team/danish.jpg", "/photos/team/sana.jpg", "/photos/team/rashid.jpg", "/photos/team/amna.jpg"]
 
 export function StaffHero() {
     return (
@@ -127,11 +127,11 @@ const presets: Record<Exclude<RoleKey, "custom">, { label: string; icon: React.E
 
 type Member = { id: number; name: string; photo: string; role: RoleKey; perms: Record<AreaKey, Level> }
 const people = [
-    { name: "Hamza Iqbal", photo: "/landing/avatars/a2.jpg" },
-    { name: "Sana Malik", photo: "/landing/avatars/a3.jpg" },
-    { name: "Bilal Ahmed", photo: "/landing/avatars/a4.jpg" },
-    { name: "Hira Malik", photo: "/landing/avatars/a5.jpg" },
-    { name: "Zainab Raza", photo: "/landing/avatars/a1.jpg" },
+    { name: "Hamza Iqbal", photo: "/photos/team/danish.jpg" },
+    { name: "Sana Malik", photo: "/photos/team/sana.jpg" },
+    { name: "Bilal Ahmed", photo: "/photos/team/rashid.jpg" },
+    { name: "Hira Malik", photo: "/photos/team/amna.jpg" },
+    { name: "Zainab Raza", photo: "/photos/team/zainab.jpg" },
 ]
 const seedTeam: Member[] = [
     { id: 1, ...people[0], role: "manager", perms: { ...presets.manager.perms } },

@@ -9,7 +9,7 @@ import { Phone } from "./phone"
 import { Container, Reveal, sectionClass, titleClass } from "./ui"
 
 const steps = [
-    { title: "Confirm it before you ship", desc: "Message the customer on WhatsApp from the order, or call and confirm it yourself.", Screen: ConfirmScreen },
+    { title: "Confirm it before you ship", desc: "See the items, address and total, then message the customer on WhatsApp or call them.", Screen: ConfirmScreen },
     { title: "Refused? Your phone tells you", desc: "You get a notification, so you know before you open any courier portal.", Screen: LockScreen },
     { title: "Try again, or bring it back", desc: "Ask for another delivery attempt or reject it from Seltrax, without opening another portal.", Screen: RefusedScreen },
 ]
@@ -17,11 +17,12 @@ const steps = [
 /* The same order from start to end: which step, how far into it, how many
    stages of the bar are done, and for how long. */
 const frames = [
-    { step: 0, beat: 0, done: 0, ms: 1900 },
+    { step: 0, beat: 0, done: 0, ms: 3200 },
     { step: 0, beat: 1, done: 0, ms: 300 },
-    { step: 0, beat: 2, done: 0, ms: 1300 },
+    { step: 0, beat: 2, done: 0, ms: 2600 },
     { step: 0, beat: 3, done: 0, ms: 1700 },
-    { step: 0, beat: 4, done: 1, ms: 2300 },
+    { step: 0, beat: 4, done: 1, ms: 1800 },
+    { step: 0, beat: 5, done: 1, ms: 1400 },
     { step: 1, beat: 0, done: 2, ms: 1300 },
     { step: 1, beat: 1, done: 3, ms: 3200 },
     { step: 1, beat: 2, done: 3, ms: 300 },
@@ -30,7 +31,7 @@ const frames = [
     { step: 2, beat: 2, done: 4, ms: 3600 },
 ]
 /* Where each step comes to rest. */
-const rest = [4, 6, 10]
+const rest = [5, 7, 11]
 
 export function AfterOrder() {
     const panel = useRef<HTMLDivElement>(null)

@@ -15,7 +15,6 @@ import {
     Phone,
     PhoneMissed,
     RefreshCw,
-    ShoppingCart,
     Signal,
     TriangleAlert,
     Truck,
@@ -41,7 +40,7 @@ const nunito = localFont({
 const WIDTH = 360
 const SHOWN = 252
 
-function AppScreen({ className, children }: { className?: string; children: ReactNode }) {
+export function AppScreen({ className, children }: { className?: string; children: ReactNode }) {
     return (
         <div
             className={cn(nunito.className, "relative flex origin-top-left flex-col overflow-hidden text-[14px] font-normal leading-[20px] tracking-normal text-[#1B1B1B]", className)}
@@ -52,7 +51,7 @@ function AppScreen({ className, children }: { className?: string; children: Reac
     )
 }
 
-function StatusBar({ time, className }: { time: string; className?: string }) {
+export function StatusBar({ time, className }: { time: string; className?: string }) {
     return (
         <p className={cn("relative flex h-[46px] shrink-0 items-center justify-between px-7 pt-1.5 text-[14px] font-semibold text-[#5b5b5b]", className)}>
             {time}
@@ -67,13 +66,23 @@ function StatusBar({ time, className }: { time: string; className?: string }) {
 }
 
 /* The app's icon, as on the Play Store. */
-function AppIcon({ className }: { className?: string }) {
+export function AppIcon({ className }: { className?: string }) {
     return (
         <span className={cn("grid shrink-0 place-items-center bg-[#E6F4FE]", className)}>
             <svg viewBox="350 279 380 522" className="h-[52%]" aria-hidden>
                 <path d="M564 279v213h166L516 801V587H350Z" fill="#2F5FDF" />
             </svg>
         </span>
+    )
+}
+
+/* A button where the screen can be used, plain text where it only plays. */
+function Tap({ onClick, label, className, children }: { onClick?: () => void; label?: string; className?: string; children: ReactNode }) {
+    if (!onClick) return <span className={className}>{children}</span>
+    return (
+        <button type="button" aria-label={label} onClick={onClick} className={className}>
+            {children}
+        </button>
     )
 }
 
@@ -134,6 +143,8 @@ function OrderPage({
     primary,
     pressed,
     toast,
+    onPrimary,
+    onBack,
     children,
 }: {
     time: string
@@ -145,13 +156,17 @@ function OrderPage({
     primary: string
     pressed?: boolean
     toast?: string
+    onPrimary?: () => void
+    onBack?: () => void
     children: ReactNode
 }) {
     return (
         <AppScreen className="bg-[#f5f5f7]">
             <StatusBar time={time} />
             <p className="relative flex h-[52px] shrink-0 items-center justify-center gap-1.5 border-b border-black/[0.08] text-[16px] font-bold">
-                <ArrowLeft className="absolute left-[18px] h-5 w-5" />
+                <Tap onClick={onBack} label="Back to orders" className="absolute left-2 grid h-10 w-10 place-items-center">
+                    <ArrowLeft className="h-5 w-5" />
+                </Tap>
                 #1042 <Copy className="h-[13px] w-[13px] text-[#737373]" />
             </p>
             {alert && (
@@ -180,7 +195,10 @@ function OrderPage({
                 <span className="flex h-[46px] items-center gap-1.5 rounded-[12px] border border-black/[0.08] px-4">
                     <Secondary className="h-[18px] w-[18px]" /> {secondaryLabel}
                 </span>
-                <span className={cn("grid h-[46px] flex-1 place-items-center rounded-[12px] bg-[#2B7FFF] text-white transition duration-150", pressed && "scale-[0.97] opacity-80")}>{primary}</span>
+                <Tap onClick={onPrimary} className={cn("relative grid h-[46px] flex-1 place-items-center rounded-[12px] bg-[#2B7FFF] text-white transition duration-150", pressed && "scale-[0.97] opacity-80")}>
+                    {primary}
+                    {onPrimary && <span className="demo-next" />}
+                </Tap>
                 <span className="absolute bottom-2 left-1/2 h-1 w-24 -translate-x-1/2 rounded-full bg-black/60" />
             </div>
             {toast && (
@@ -192,13 +210,23 @@ function OrderPage({
     )
 }
 
-const placed: Event = ["Order placed", "3 minutes ago", ShoppingCart]
+function SummaryRow({ name, value, bold }: { name: string; value: string; bold?: boolean }) {
+    return (
+        <span className={cn("flex items-center justify-between py-[3px]", bold ? "font-bold" : "font-semibold")}>
+            <span className={cn("text-[13px]", !bold && "font-normal text-[#737373]")}>{name}</span>
+            {value}
+        </span>
+    )
+}
 
-/* The order, its WhatsApp button, the chat, and the order again, confirmed. */
+/* The order with its details, its WhatsApp button, the chat, and the order
+   again, confirmed. The toast leaves at the end, so the total stays readable. */
 export function ConfirmScreen({ beat }: { beat: number }) {
     if (beat === 2 || beat === 3) return <Chat answered={beat === 3} />
-    const confirmed = beat > 3
+    return <OrderDetails confirmed={beat > 3} toast={beat === 4} messaging={beat === 1} />
+}
 
+export function OrderDetails({ confirmed, toast, messaging, onConfirm, onBack }: { confirmed: boolean; toast?: boolean; messaging?: boolean; onConfirm?: () => void; onBack?: () => void }) {
     return (
         <OrderPage
             time="10:24"
@@ -207,14 +235,16 @@ export function ConfirmScreen({ beat }: { beat: number }) {
             secondary={Ellipsis}
             secondaryLabel="More"
             primary={confirmed ? "Mark Processing" : "Confirm Order"}
-            toast={confirmed ? "Order status updated to CONFIRMED" : undefined}
+            toast={toast ? "Order status updated to CONFIRMED" : undefined}
+            onPrimary={confirmed ? undefined : onConfirm}
+            onBack={onBack}
         >
             <Card title="Customer" icon={User} action="Edit">
                 <span className="block text-[11px] font-semibold leading-[15px] tracking-[0.3px] text-[#737373]">Name</span>
                 <span className="flex items-center justify-between font-bold">
                     Hina Raza <Copy className="h-3.5 w-3.5 text-[#737373]" />
                 </span>
-                <span className="mt-3 flex items-center gap-2">
+                <span className="mt-2 flex items-center gap-2">
                     <span className="flex-1">
                         <span className="block text-[11px] font-semibold leading-[15px] tracking-[0.3px] text-[#737373]">Phone</span>
                         0300 1234567
@@ -223,9 +253,16 @@ export function ConfirmScreen({ beat }: { beat: number }) {
                     <span className="grid h-[34px] w-[34px] place-items-center rounded-full bg-black/[0.04]">
                         <Phone className="h-[15px] w-[15px] text-[#2B7FFF]" />
                     </span>
-                    <span className={cn("grid h-[34px] w-[34px] place-items-center rounded-full bg-black/[0.04] transition duration-150", beat === 1 && "scale-90 bg-[#10B981]/25")}>
+                    <span className={cn("grid h-[34px] w-[34px] place-items-center rounded-full bg-black/[0.04] transition duration-150", messaging && "scale-90 bg-[#10B981]/25")}>
                         <MessageCircle className="h-[15px] w-[15px] text-[#10B981]" />
                     </span>
+                </span>
+                <span className="mt-2 flex items-center gap-2 border-t border-black/[0.08] pt-2">
+                    <span className="flex-1">
+                        <span className="block text-[11px] font-semibold leading-[15px] tracking-[0.3px] text-[#737373]">Shipping address</span>
+                        House 12, Street 4, Gulberg, Lahore
+                    </span>
+                    <Copy className="h-3.5 w-3.5 text-[#737373]" />
                 </span>
             </Card>
             <Card title="Items (1)" icon={Package} action="Edit">
@@ -238,7 +275,11 @@ export function ConfirmScreen({ beat }: { beat: number }) {
                     <span className="font-bold">Rs 4,999</span>
                 </span>
             </Card>
-            <Timeline events={confirmed ? [["Order confirmed", "just now", CircleCheck], placed] : [placed]} />
+            <Card title="Summary">
+                <SummaryRow name="Shipping" value="Rs 0" />
+                <span className="my-1 block h-px bg-black/[0.08]" />
+                <SummaryRow name="Total" value="Rs 4,999" bold />
+            </Card>
         </OrderPage>
     )
 }
@@ -258,7 +299,22 @@ function Chat({ answered }: { answered: boolean }) {
                 </p>
             </div>
             <div className="flex-1 space-y-2.5 p-4">
-                <p className="ml-auto w-fit max-w-[84%] rounded-[12px] rounded-tr-[3px] bg-[#d9fdd3] px-3 py-2">Hi Hina, this is Mehr Studio about your order #1042. Shall we send it?</p>
+                <div className="ml-auto w-fit max-w-[88%] space-y-2.5 rounded-[12px] rounded-tr-[3px] bg-[#d9fdd3] px-3 py-2">
+                    <p>Hi Hina, this is Mehr Studio. Please confirm your order:</p>
+                    <p>
+                        <b className="font-bold">Order #1042</b>
+                        <br />
+                        Handwoven shawl × 1
+                        <br />
+                        Total: Rs 4,999, cash on delivery
+                    </p>
+                    <p>
+                        <b className="font-bold">Deliver to</b>
+                        <br />
+                        House 12, Street 4, Gulberg, Lahore
+                    </p>
+                    <p>Shall we send it?</p>
+                </div>
                 {answered && <p className={cn("w-fit rounded-[12px] rounded-tl-[3px] bg-white px-3 py-2", arrive)}>Yes, please send it.</p>}
             </div>
             <div className="flex gap-2 p-3 pb-7">
