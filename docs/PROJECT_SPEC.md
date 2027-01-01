@@ -132,7 +132,7 @@ There is no CMS. Publishing content means editing these files and deploying.
 | `APP_URL` | `NEXT_PUBLIC_APP_URL` | `https://admin.seltrax.com` |
 | `LOGIN_URL` | `NEXT_PUBLIC_LOGIN_URL` | `${APP_URL}/login` |
 | `REGISTER_URL` | `NEXT_PUBLIC_REGISTER_URL` | `${APP_URL}/register` |
-| `ANDROID_APP_URL` | `NEXT_PUBLIC_ANDROID_APP_URL` | `""` (buttons show "Coming soon to Android") |
+| `PLAY_STORE_URL` | none | The app's Google Play listing |
 | `HEALTH_URL` | `HEALTH_URL` | `https://api.seltrax.com/health/all` |
 
 Server-only secrets:
@@ -176,7 +176,7 @@ Mega menus open when a mouse hovers and close 160 ms after it leaves. A tap or t
 #### Core
 | Route | Purpose | Sections |
 |---|---|---|
-| `/` | Homepage | Hero (a video of the real admin, in a browser window on a photo) → TrustedBrands → AfterOrder `#how-it-works` (a phone and a status bar follow one order: confirm, refusal alert, reattempt or reject) → Everywhere (a clickable demo: dashboard / app / store tabs sharing one order) → Bento `#features` (its "Notified at every step" card lists only the notifications the app sends: new order, delivered, returned) → Hub `#integrations` → ConnectAI `#connect-ai` (pick Claude, ChatGPT, Grok, Perplexity or Mistral to see its steps; all use the same MCP address) → Testimonial `#reviews` → Moving → ReadyMade `#designs` (pick what you sell: a line runs to a real design from the Templates API, one per category, and on to your store) → Plan `#pricing` → FAQ `#faq` (with FAQPage JSON-LD) → CTAFooter |
+| `/` | Homepage | Hero (a video of the real admin, in a browser window on a photo) → TrustedBrands → AfterOrder `#how-it-works` (a phone and a status bar follow one order: confirm, refusal alert, reattempt or reject; the last two are marked "Coming soon") → Everywhere (a clickable demo: dashboard / app / store tabs sharing one order) → Bento `#features` (its "Notified at every step" card lists only the notifications the app sends: new order, delivered, returned) → Hub `#integrations` → ConnectAI `#connect-ai` (pick Claude, ChatGPT, Grok, Perplexity or Mistral to see its steps; all use the same MCP address) → Testimonial `#reviews` → Moving → ReadyMade `#designs` (pick what you sell: a line runs to a real design from the Templates API, one per category, and on to your store) → Plan `#pricing` → FAQ `#faq` (with FAQPage JSON-LD) → CTAFooter |
 | `/pricing` | Single plan, monthly/yearly toggle | PricingHero (plan card, billing toggle) → Included (9 feature groups) → NeverPay (plus third-party costs not included) → CompareTeaser → PricingFAQ |
 | `/compare` | Seltrax vs Shopify vs WooCommerce | CompareHero (tabs synced to the URL hash) → HeadToHead → FullComparison (scored feature table) → TwelveMonthCost `#cost` (slider calculator) → HonestFit → CompareFAQ |
 | `/about` | Company story | AboutHero → Story → Mission (facts) → Values → AboutCTA. *A `Team` component exists but is not rendered.* |
@@ -195,7 +195,7 @@ Mega menus open when a mouse hovers and close 160 ms after it leaves. A tap or t
 | `/orders` | COD-staged order inbox | OrdersInbox |
 | `/analytics` | Sales, funnel, delivered revenue | Interactive Dashboard |
 | `/staff-accounts` | Unlimited staff, per-area permissions | TeamBuilder; per-seat CostCompare |
-| `/mobile-app` | Android app | AndroidButton (env-gated), features, 3 steps |
+| `/mobile-app` | Android app | AndroidButton (opens Google Play), features, 3 steps |
 | `/migrate` | Move from Shopify/WooCommerce | Migration Wizard; CostAfter |
 | `/launch` | Go live in minutes | LaunchSimulator |
 | `/integrations` | Integration directory | Search + category rail (URL hash) |
@@ -415,7 +415,6 @@ npm install
 # .env.local
 #   DATABASE_URL=postgresql://...        (only needed for /api/waitlist)
 #   RESEND_API_KEY=re_...                (only needed for /api/waitlist)
-#   NEXT_PUBLIC_ANDROID_APP_URL=...      (optional)
 npx prisma generate                      # regenerate lib/generated/prisma after schema changes
 npx prisma migrate dev                   # apply migrations locally
 npm run dev                              # http://localhost:3000

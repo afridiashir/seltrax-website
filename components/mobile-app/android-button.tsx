@@ -1,9 +1,8 @@
-import { ArrowDownToLine } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { ANDROID_APP_URL } from "@/lib/config"
+import { PLAY_STORE_URL } from "@/lib/config"
 
-/* Download CTA. Links to ANDROID_APP_URL when configured; otherwise a disabled
-   "coming soon" pill so the page never ships with a dead link. */
+/* Download CTA: opens the app on Google Play. */
 export function AndroidButton({ size = "md", className }: { size?: "md" | "lg"; className?: string }) {
     const base = cn(
         "inline-flex items-center gap-2 rounded-lg font-medium transition-colors",
@@ -11,20 +10,11 @@ export function AndroidButton({ size = "md", className }: { size?: "md" | "lg"; 
         className,
     )
 
-    if (!ANDROID_APP_URL) {
-        return (
-            <span aria-disabled className={cn(base, "cursor-not-allowed bg-ink/70 text-white")}>
-                <AndroidMark className={size === "lg" ? "h-5 w-5" : "h-4 w-4"} />
-                Coming soon to Android
-            </span>
-        )
-    }
-
     return (
-        <a href={ANDROID_APP_URL} className={cn(base, "bg-ink text-white shadow-button hover:bg-black")}>
+        <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className={cn(base, "bg-ink text-white shadow-button hover:bg-black")}>
             <AndroidMark className={size === "lg" ? "h-5 w-5" : "h-4 w-4"} />
             Download for Android
-            <ArrowDownToLine className={size === "lg" ? "h-4 w-4" : "h-3.5 w-3.5"} />
+            <ArrowUpRight className={size === "lg" ? "h-4 w-4" : "h-3.5 w-3.5"} />
         </a>
     )
 }

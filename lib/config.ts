@@ -6,10 +6,6 @@ export const LOGIN_URL =
 export const REGISTER_URL =
     process.env.NEXT_PUBLIC_REGISTER_URL ?? `${APP_URL}/register`;
 
-// Android app download (APK or Play Store listing). Until NEXT_PUBLIC_ANDROID_APP_URL
-// is set, download buttons render as "coming soon" instead of linking nowhere.
-export const ANDROID_APP_URL = process.env.NEXT_PUBLIC_ANDROID_APP_URL ?? "";
-
 // The app's Google Play listing.
 export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.seltrax.mobile";
 
