@@ -1,3 +1,4 @@
+import { AfterOrder } from "@/components/home/after-order";
 import { Bento } from "@/components/home/bento";
 import { TrustedBrands } from "@/components/home/brands";
 import { ClaudeConnector } from "@/components/home/claude";
@@ -7,7 +8,6 @@ import { FAQ } from "@/components/home/faq";
 import { Hero } from "@/components/home/hero";
 import { Hub } from "@/components/home/hub";
 import { Moving } from "@/components/home/moving";
-import { OneLink } from "@/components/home/one-link";
 import { Plan } from "@/components/home/plan";
 import { ReadyMade } from "@/components/home/ready-made";
 import { Stories } from "@/components/home/stories";
@@ -21,7 +21,7 @@ export default async function Home() {
     <main className="min-h-screen bg-canvas text-ink">
       <Hero />
       <TrustedBrands brands={brands} />
-      <OneLink />
+      <AfterOrder />
       <Everywhere />
       <Bento />
       <Hub />

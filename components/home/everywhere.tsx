@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils"
 import { REGISTER_URL } from "@/lib/config"
 import { AdminShell, HomePage } from "./admin-view"
 import { BrowserWindow } from "./browser-window"
+import { Phone } from "./phone"
 import { KurtaArt } from "./product-art"
 import { Badge, ButtonLink, Container, Reveal, leadClass, sectionClass, titleClass } from "./ui"
 
@@ -99,17 +100,9 @@ function Dashboard() {
     )
 }
 
-function Phone({ children }: { children: React.ReactNode }) {
-    return (
-        <div className="absolute left-1/2 top-8 h-[560px] w-[262px] -translate-x-1/2 rounded-[42px] bg-[#161616] p-[9px] shadow-[0_24px_60px_-10px_rgba(17,24,39,0.35)] before:absolute before:-left-0.5 before:top-[118px] before:h-11 before:w-1 before:rounded-l before:bg-[#161616] after:absolute after:-right-0.5 after:top-[132px] after:h-[62px] after:w-1 after:rounded-r after:bg-[#161616]">
-            <div className="relative h-full overflow-hidden rounded-[33px] bg-white">{children}</div>
-        </div>
-    )
-}
-
 function App() {
     return (
-        <Phone>
+        <Phone className="left-1/2 top-8 -translate-x-1/2">
             <Image src="/mobile-screenshot.jpeg" alt="The Seltrax app showing a store's sales, visitors and conversion for the week" width={738} height={1600} sizes="262px" className="h-auto w-full" />
         </Phone>
     )
@@ -124,7 +117,7 @@ const shelf = [
 
 function Shop() {
     return (
-        <Phone>
+        <Phone className="left-1/2 top-8 -translate-x-1/2">
             <div role="img" aria-label="A sample clothing store on a phone" className="flex h-full flex-col">
                 <p className="flex items-center justify-between px-5 pb-1 pt-3 text-[11px] font-semibold">
                     9:41 <span className="absolute left-1/2 top-2 h-[21px] w-[72px] -translate-x-1/2 rounded-full bg-black" /> 5G

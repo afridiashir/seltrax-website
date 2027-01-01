@@ -155,10 +155,18 @@ h3,
   letter-spacing: 0;
 }
 
-/* A card swapping in place (components/home/one-link.tsx). */
+/* A card swapping in place (components/home/after-order.tsx). */
 @keyframes card-in {
   from {
     opacity: 0;
     transform: translateY(8px);
+  }
+}
+
+/* An app opening from the notification that was tapped (same file). */
+@keyframes app-open {
+  from {
+    opacity: 0;
+    transform: translateY(-40px) scale(0.86);
   }
 }

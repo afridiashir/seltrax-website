@@ -52,7 +52,7 @@ The site repeats these consistently, and new copy should follow them:
 | Class utils | `clsx` + `tailwind-merge` (`cn()` in `lib/utils.ts`) | |
 | Database | PostgreSQL through Prisma 7 with the `@prisma/adapter-pg` driver adapter | ^7.2 |
 | Email | Resend, with React email templates | ^6.6 |
-| Fonts | `next/font/local`: Cal Sans 2 (`app/fonts/CalSans.woff2`, SIL Open Font License) for all text | |
+| Fonts | `next/font/local`: Cal Sans 2 (`app/fonts/CalSans.woff2`, SIL Open Font License) for all text, and the mobile app's Nunito (same licence) inside the phone on the homepage | |
 | Analytics | Google Analytics 4 (`G-LD6SF4KEX4`), loaded `afterInteractive` | |
 | Lint | ESLint 9 with `eslint-config-next` (core-web-vitals + typescript) | |
 
@@ -67,7 +67,7 @@ The site repeats these consistently, and new copy should follow them:
 ```
 app/
   layout.tsx              Root layout: fonts, metadata, GA4, JSON-LD, TopLoader, MotionProvider
-  fonts/                  Cal Sans and its licence; the two .ttf files are only for the share image
+  fonts/                  Cal Sans and Nunito with their licences; the two .ttf files are only for the share image
   page.tsx                Homepage
   (products)/             Route group (no URL segment) for product/feature pages
     analytics/ cash-on-delivery/ checkout/ courier-dispatch/ designs/
@@ -176,7 +176,7 @@ Mega menus open when a mouse hovers and close 160 ms after it leaves. A tap or t
 #### Core
 | Route | Purpose | Sections |
 |---|---|---|
-| `/` | Homepage | Hero (a video of the real admin, in a browser window on a photo) → TrustedBrands → OneLink `#how-it-works` → Everywhere (dashboard / app / store tabs) → Bento `#features` → Hub `#integrations` → ClaudeConnector `#claude` → Stories → Testimonial `#reviews` → Moving → ReadyMade `#designs` → Plan `#pricing` → FAQ `#faq` (with FAQPage JSON-LD) → CTAFooter |
+| `/` | Homepage | Hero (a video of the real admin, in a browser window on a photo) → TrustedBrands → AfterOrder `#how-it-works` (a phone and a status bar follow one order: confirm, refusal alert, reattempt or reject) → Everywhere (dashboard / app / store tabs) → Bento `#features` → Hub `#integrations` → ClaudeConnector `#claude` → Stories → Testimonial `#reviews` → Moving → ReadyMade `#designs` → Plan `#pricing` → FAQ `#faq` (with FAQPage JSON-LD) → CTAFooter |
 | `/pricing` | Single plan, monthly/yearly toggle | PricingHero (plan card, billing toggle) → Included (9 feature groups) → NeverPay (plus third-party costs not included) → CompareTeaser → PricingFAQ |
 | `/compare` | Seltrax vs Shopify vs WooCommerce | CompareHero (tabs synced to the URL hash) → HeadToHead → FullComparison (scored feature table) → TwelveMonthCost `#cost` (slider calculator) → HonestFit → CompareFAQ |
 | `/about` | Company story | AboutHero → Story → Mission (facts) → Values → AboutCTA. *A `Team` component exists but is not rendered.* |
@@ -328,6 +328,7 @@ The photos in `public/photos/` are free stock photos from Unsplash, cropped and 
 | `tablet.jpg` | timothy muza | https://unsplash.com/photos/6VjPmyMj5KM |
 | `leather.jpg` | Jeff Sheldon | https://unsplash.com/photos/8z2Q6XWLYa4 |
 | `shawl.jpg` | Eli DeFaria | https://unsplash.com/photos/IN6KPUe8j04 |
+| `lake.jpg` (phone wallpaper) | Daniel Roe | https://unsplash.com/photos/lpjb_UMOyx8 |
 
 ### 7.7 Hero video
 `public/videos/admin-wide.mp4` (1920×1080) and `admin-phone.mp4` (800×1000, for screens under 640 px) are recordings of admin.seltrax.com with sample data: no real store, customer or courier booking is in them. An order goes from Pending to Confirmed, Processing and Shipped with TCS. No sound. The `.webp` files are the first frame, shown until the video plays. The video loads and plays only while it is on screen, has a pause button, and does not start by itself for visitors who ask for reduced motion. Record it again when the admin's design changes.

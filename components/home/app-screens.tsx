@@ -1,0 +1,325 @@
+import type { ReactNode } from "react"
+import Image from "next/image"
+import localFont from "next/font/local"
+import {
+    Activity,
+    ArrowLeft,
+    BatteryMedium,
+    CircleCheck,
+    Copy,
+    Ellipsis,
+    MessageCircle,
+    Mic,
+    Package,
+    Pencil,
+    Phone,
+    PhoneMissed,
+    RefreshCw,
+    ShoppingCart,
+    Signal,
+    TriangleAlert,
+    Truck,
+    Undo2,
+    User,
+    Wifi,
+    type LucideIcon,
+} from "lucide-react"
+import { cn } from "@/lib/utils"
+
+/* Screens of the Seltrax mobile app with sample data. Font, colours, sizes and
+   icons are the app's own (apps/mobile, OrderDetailScreen), laid out at its
+   360 px width and scaled down to fit the phone. */
+const nunito = localFont({
+    src: [
+        { path: "../../app/fonts/Nunito-400.woff2", weight: "400" },
+        { path: "../../app/fonts/Nunito-600.woff2", weight: "600" },
+        { path: "../../app/fonts/Nunito-700.woff2", weight: "700" },
+    ],
+    preload: false,
+})
+
+const WIDTH = 360
+const SHOWN = 252
+
+function AppScreen({ className, children }: { className?: string; children: ReactNode }) {
+    return (
+        <div
+            className={cn(nunito.className, "relative flex origin-top-left flex-col overflow-hidden text-[14px] font-normal leading-[20px] tracking-normal text-[#1B1B1B]", className)}
+            style={{ width: WIDTH, height: `${(WIDTH / SHOWN) * 100}%`, transform: `scale(${SHOWN / WIDTH})` }}
+        >
+            {children}
+        </div>
+    )
+}
+
+function StatusBar({ time, className }: { time: string; className?: string }) {
+    return (
+        <p className={cn("relative flex h-[46px] shrink-0 items-center justify-between px-7 pt-1.5 text-[14px] font-semibold text-[#5b5b5b]", className)}>
+            {time}
+            <span className="absolute left-1/2 top-[13px] h-[22px] w-[22px] -translate-x-1/2 rounded-full bg-black" />
+            <span className="flex items-center gap-1.5">
+                <Wifi className="h-4 w-4" />
+                <Signal className="h-4 w-4" />
+                <BatteryMedium className="h-5 w-5" />
+            </span>
+        </p>
+    )
+}
+
+/* The app's icon, as on the Play Store. */
+function AppIcon({ className }: { className?: string }) {
+    return (
+        <span className={cn("grid shrink-0 place-items-center bg-[#E6F4FE]", className)}>
+            <svg viewBox="350 279 380 522" className="h-[52%]" aria-hidden>
+                <path d="M564 279v213h166L516 801V587H350Z" fill="#2F5FDF" />
+            </svg>
+        </span>
+    )
+}
+
+const label = "text-[12px] font-semibold uppercase leading-[16px] tracking-[0.4px] text-[#737373]"
+const arrive = "transition duration-300 ease-out starting:translate-y-2 starting:opacity-0"
+
+function Card({ title, icon: Icon, action, className, children }: { title?: string; icon?: LucideIcon; action?: string; className?: string; children: ReactNode }) {
+    return (
+        <div className={cn("mx-4 mt-2.5 rounded-[14px] border border-black/[0.08] bg-white p-4", className)}>
+            {title && (
+                <p className={cn(label, "mb-2.5 flex items-center gap-1.5")}>
+                    {Icon && <Icon className="h-3.5 w-3.5" />} {title}
+                    {action && <span className="ml-auto text-[13px] font-bold normal-case tracking-normal text-[#2B7FFF]">{action}</span>}
+                </p>
+            )}
+            {children}
+        </div>
+    )
+}
+
+function Badge({ color, children }: { color: string; children: ReactNode }) {
+    return (
+        <span className="mt-1 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[12px] font-semibold leading-[16px]" style={{ color, background: `${color}1A` }}>
+            {children}
+        </span>
+    )
+}
+
+type Event = [message: string, time: string, icon: LucideIcon]
+
+function Timeline({ events }: { events: Event[] }) {
+    return (
+        <Card title="Timeline" icon={Activity}>
+            {events.map(([message, time, Icon], i) => (
+                <div key={message} className={cn("relative flex gap-3", i < events.length - 1 && "pb-3.5", arrive)}>
+                    {i < events.length - 1 && <span className="absolute bottom-0.5 left-[14px] top-[30px] w-px bg-black/10" />}
+                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-black/[0.08] bg-black/[0.04]">
+                        <Icon className="h-[13px] w-[13px] text-[#2B7FFF]" />
+                    </span>
+                    <span>
+                        <span className="block text-[13px] font-semibold leading-[17px]">{message}</span>
+                        <span className="block text-[11px] leading-[15px] text-[#737373]">{time}</span>
+                    </span>
+                </div>
+            ))}
+        </Card>
+    )
+}
+
+/* The order page: header, status, whatever is passed in, and the bar at the bottom. */
+function OrderPage({
+    time,
+    status,
+    color,
+    alert,
+    secondary: Secondary,
+    secondaryLabel,
+    primary,
+    pressed,
+    toast,
+    children,
+}: {
+    time: string
+    status: string
+    color: string
+    alert?: ReactNode
+    secondary: LucideIcon
+    secondaryLabel: string
+    primary: string
+    pressed?: boolean
+    toast?: string
+    children: ReactNode
+}) {
+    return (
+        <AppScreen className="bg-[#f5f5f7]">
+            <StatusBar time={time} />
+            <p className="relative flex h-[52px] shrink-0 items-center justify-center gap-1.5 border-b border-black/[0.08] text-[16px] font-bold">
+                <ArrowLeft className="absolute left-[18px] h-5 w-5" />
+                #1042 <Copy className="h-[13px] w-[13px] text-[#737373]" />
+            </p>
+            {alert && (
+                <p className="mx-4 mt-4 flex gap-2 rounded-[12px] border border-[#F59E0B]/35 bg-[#F59E0B]/[0.12] p-3 text-[13px] leading-[19px] text-[#B45309]">
+                    <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" />
+                    <span>{alert}</span>
+                </p>
+            )}
+            <Card className={alert ? undefined : "mt-4"}>
+                <div className="flex justify-between">
+                    <span>
+                        <span className={cn(label, "block")}>Order status</span>
+                        <Badge color={color}>{status}</Badge>
+                    </span>
+                    <span className="text-right">
+                        <span className={cn(label, "block")}>Payment</span>
+                        <Badge color="#F59E0B">
+                            Pending <Pencil className="h-[11px] w-[11px]" />
+                        </Badge>
+                    </span>
+                </div>
+                <p className="mt-3 text-[12px] leading-[16px] text-[#737373]">Placed Dec 12, 2026, 10:21 AM</p>
+            </Card>
+            {children}
+            <div className="absolute inset-x-0 bottom-0 flex gap-2.5 border-t border-black/[0.08] bg-white px-4 pb-7 pt-3 font-bold">
+                <span className="flex h-[46px] items-center gap-1.5 rounded-[12px] border border-black/[0.08] px-4">
+                    <Secondary className="h-[18px] w-[18px]" /> {secondaryLabel}
+                </span>
+                <span className={cn("grid h-[46px] flex-1 place-items-center rounded-[12px] bg-[#2B7FFF] text-white transition duration-150", pressed && "scale-[0.97] opacity-80")}>{primary}</span>
+                <span className="absolute bottom-2 left-1/2 h-1 w-24 -translate-x-1/2 rounded-full bg-black/60" />
+            </div>
+            {toast && (
+                <p className={cn("absolute inset-x-6 bottom-[100px] flex items-center gap-2 rounded-[12px] bg-[#111]/[0.92] px-3.5 py-3 text-[13px] font-semibold text-white", arrive)}>
+                    <CircleCheck className="h-4 w-4" /> {toast}
+                </p>
+            )}
+        </AppScreen>
+    )
+}
+
+const placed: Event = ["Order placed", "3 minutes ago", ShoppingCart]
+
+/* The order, its WhatsApp button, the chat, and the order again, confirmed. */
+export function ConfirmScreen({ beat }: { beat: number }) {
+    if (beat === 2 || beat === 3) return <Chat answered={beat === 3} />
+    const confirmed = beat > 3
+
+    return (
+        <OrderPage
+            time="10:24"
+            status={confirmed ? "Confirmed" : "Pending"}
+            color={confirmed ? "#3B82F6" : "#F59E0B"}
+            secondary={Ellipsis}
+            secondaryLabel="More"
+            primary={confirmed ? "Mark Processing" : "Confirm Order"}
+            toast={confirmed ? "Order status updated to CONFIRMED" : undefined}
+        >
+            <Card title="Customer" icon={User} action="Edit">
+                <span className="block text-[11px] font-semibold leading-[15px] tracking-[0.3px] text-[#737373]">Name</span>
+                <span className="flex items-center justify-between font-bold">
+                    Hina Raza <Copy className="h-3.5 w-3.5 text-[#737373]" />
+                </span>
+                <span className="mt-3 flex items-center gap-2">
+                    <span className="flex-1">
+                        <span className="block text-[11px] font-semibold leading-[15px] tracking-[0.3px] text-[#737373]">Phone</span>
+                        0300 1234567
+                    </span>
+                    <Copy className="mr-1 h-3.5 w-3.5 text-[#737373]" />
+                    <span className="grid h-[34px] w-[34px] place-items-center rounded-full bg-black/[0.04]">
+                        <Phone className="h-[15px] w-[15px] text-[#2B7FFF]" />
+                    </span>
+                    <span className={cn("grid h-[34px] w-[34px] place-items-center rounded-full bg-black/[0.04] transition duration-150", beat === 1 && "scale-90 bg-[#10B981]/25")}>
+                        <MessageCircle className="h-[15px] w-[15px] text-[#10B981]" />
+                    </span>
+                </span>
+            </Card>
+            <Card title="Items (1)" icon={Package} action="Edit">
+                <span className="flex items-center gap-3">
+                    <Image src="/photos/shawl.jpg" alt="" width={48} height={48} sizes="48px" className="h-12 w-12 rounded-[10px] object-cover" />
+                    <span className="flex-1">
+                        <span className="block font-semibold">Handwoven shawl</span>
+                        <span className="block text-[12px] leading-[16px] text-[#737373]">Rs 4,999 × 1</span>
+                    </span>
+                    <span className="font-bold">Rs 4,999</span>
+                </span>
+            </Card>
+            <Timeline events={confirmed ? [["Order confirmed", "just now", CircleCheck], placed] : [placed]} />
+        </OrderPage>
+    )
+}
+
+function Chat({ answered }: { answered: boolean }) {
+    return (
+        <AppScreen className="bg-[#efeae2] text-[15px]">
+            <div className="bg-white">
+                <StatusBar time="10:24" />
+                <p className="flex items-center gap-3 px-4 pb-3">
+                    <ArrowLeft className="h-5 w-5" />
+                    <span className="grid h-9 w-9 place-items-center rounded-full bg-[#dfe5e7] text-[#8696a0]">
+                        <User className="h-5 w-5" />
+                    </span>
+                    <span className="text-[16px] font-bold">Hina Raza</span>
+                    <Phone className="ml-auto h-5 w-5" />
+                </p>
+            </div>
+            <div className="flex-1 space-y-2.5 p-4">
+                <p className="ml-auto w-fit max-w-[84%] rounded-[12px] rounded-tr-[3px] bg-[#d9fdd3] px-3 py-2">Hi Hina, this is Mehr Studio about your order #1042. Shall we send it?</p>
+                {answered && <p className={cn("w-fit rounded-[12px] rounded-tl-[3px] bg-white px-3 py-2", arrive)}>Yes, please send it.</p>}
+            </div>
+            <div className="flex gap-2 p-3 pb-7">
+                <span className="flex h-11 flex-1 items-center rounded-full bg-white px-4 text-[#8696a0]">Message</span>
+                <span className="grid h-11 w-11 place-items-center rounded-full bg-[#1fa855] text-white">
+                    <Mic className="h-5 w-5" />
+                </span>
+            </div>
+        </AppScreen>
+    )
+}
+
+export function LockScreen({ beat }: { beat: number }) {
+    return (
+        <AppScreen className="bg-ink text-white">
+            <Image src="/photos/lake.jpg" alt="" fill sizes="400px" className="object-cover" />
+            <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.3),transparent_60%)]" />
+            <StatusBar time="16:12" className="text-white" />
+            <p className="relative mt-10 text-center text-[92px] font-semibold leading-[92px] tracking-[-2px]">16:12</p>
+            <p className="relative mt-2 text-center text-[17px] font-semibold">Tue, Dec 15</p>
+            {beat > 0 && (
+                <div className={cn("relative mx-3.5 mt-12 flex gap-3 rounded-[24px] bg-white/95 p-4 text-[#1B1B1B] transition duration-500 ease-out starting:-translate-y-8 starting:opacity-0", beat > 1 && "scale-[0.97]")}>
+                    <AppIcon className="h-10 w-10 rounded-full" />
+                    <span className="min-w-0 flex-1">
+                        <span className="block text-[12px] leading-[16px] text-[#737373]">Seltrax · now</span>
+                        <span className="block text-[15px] font-bold leading-[20px]">Order #1042 was refused</span>
+                        <span className="mt-0.5 block text-[14px] leading-[19px] text-[#4b4b4b]">Hina Raza didn&apos;t pick up the call, as reported by TCS.</span>
+                    </span>
+                </div>
+            )}
+            <span className="absolute bottom-2 left-1/2 h-1 w-24 -translate-x-1/2 rounded-full bg-white/80" />
+        </AppScreen>
+    )
+}
+
+const refused: Event[] = [
+    ["Customer didn't pick up the call", "just now", PhoneMissed],
+    ["Booked with TCS", "2 days ago", Truck],
+    ["Order confirmed", "3 days ago", CircleCheck],
+]
+
+export function RefusedScreen({ beat }: { beat: number }) {
+    const asked = beat > 1
+
+    return (
+        <OrderPage
+            time="16:12"
+            status="Shipped"
+            color="#06B6D4"
+            alert={
+                <>
+                    <b className="font-bold">Refused.</b> Hina Raza didn&apos;t pick up the rider&apos;s call. Try the delivery again, or reject it and get the parcel back.
+                </>
+            }
+            secondary={Undo2}
+            secondaryLabel="Reject"
+            primary="Reattempt"
+            pressed={beat === 1}
+            toast={asked ? "Reattempt request sent to TCS" : undefined}
+        >
+            <Timeline events={asked ? [["Reattempt requested", "just now", RefreshCw], ...refused] : refused} />
+        </OrderPage>
+    )
+}

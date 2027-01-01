@@ -68,9 +68,8 @@ export const bookingAutofill: { k: string; v: string }[] = [
 ]
 
 export const courierLimits = [
-    "Delivery status is marked by hand: click Mark as Delivered when it arrives, or Mark as Returning and then Return Received if it comes back.",
+    "If you type in a tracking number yourself, mark that order as delivered or returned by hand. Parcels booked from Seltrax follow the courier's status on their own.",
     "Cancelling an order doesn't cancel the courier booking — cancel that in the courier's own portal.",
-    "Orders are booked one at a time. Booking several in one click is coming soon.",
 ]
 
 export const courierNotes: Note[] = [
