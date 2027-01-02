@@ -8,7 +8,7 @@ import { rs } from "@/components/analytics/chart"
 import { FAQ, Heading, Results, Stem, type Tone } from "@/components/home/connected"
 import { HomeNavbar } from "@/components/home/navbar"
 import { Phone } from "@/components/home/phone"
-import { ButtonLink, Container, Photo, Reveal, leadClass, sectionClass } from "@/components/home/ui"
+import { ButtonLink, Container, Reveal, leadClass, sectionClass } from "@/components/home/ui"
 import { Wires } from "@/components/home/wires"
 import { CheckoutsScreen } from "@/components/mobile-app/screens"
 import { Story } from "./story"
@@ -100,8 +100,10 @@ export function FromPhone() {
                     The same list is in the Seltrax app, with the same message ready to go.
                 </Heading>
                 <Reveal delay={0.08} className="mt-9 grid grid-cols-1 lg:mt-[50px] lg:grid-cols-[430px_110px_minmax(0,1fr)]">
-                    <div className="relative h-[610px] overflow-hidden rounded-[26px]">
-                        <Photo src="/photos/shawl.jpg" sizes="(min-width: 1024px) 430px, 100vw" />
+                    <div className="relative h-[610px] overflow-hidden rounded-[26px] bg-[linear-gradient(180deg,#eaf3ff,#a9ccff)]">
+                        {[400, 580, 780].map((size) => (
+                            <span key={size} aria-hidden className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/25" style={{ width: size, height: size }} />
+                        ))}
                         <Phone className="left-1/2 top-[25px] w-[270px] -translate-x-1/2">
                             <CheckoutsScreen />
                         </Phone>

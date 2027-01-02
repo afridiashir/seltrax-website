@@ -333,6 +333,12 @@ The photos in `public/photos/` are free stock photos from Unsplash, cropped and 
 | `shawl.jpg` | Eli DeFaria | https://unsplash.com/photos/IN6KPUe8j04 |
 | `lake.jpg` (phone wallpaper) | Daniel Roe | https://unsplash.com/photos/lpjb_UMOyx8 |
 
+One is from Pexels, used on `/win-back` and in the first menu:
+
+| File | Photographer | Source |
+|---|---|---|
+| `velvet-suit.jpg` (the sample product) | Muneeb Malhotra (Lahore) | https://www.pexels.com/photo/41370496/ |
+
 The staff faces in `public/photos/team/` are free photos from Pexels, cropped. They stand for sample staff, not real users.
 
 | File | Photographer | Source |

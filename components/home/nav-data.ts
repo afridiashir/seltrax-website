@@ -30,8 +30,8 @@ export const DEMO_URL = "https://calendar.app.google/gBGzD46JoktRZFa78"
 
 export type NavLink = { title: string; desc: string; href: string; icon: LucideIcon; external?: boolean }
 export type NavGroup = { label: string; blurb: string; links: NavLink[] }
-/* A card in the first menu: a large one with a drawing (`art`), or a smaller one with a photo, which can have a `phone` in front. */
-export type NavCard = NavLink & { art?: "orders" | "ai"; image?: string; phone?: string; isNew?: boolean }
+/* A card in the first menu: `large` or small, with a drawing (`art`) or a photo with a `phone` in front. */
+export type NavCard = NavLink & { art?: "orders" | "ai" | "cart" | "profit"; large?: boolean; image?: string; phone?: string; isNew?: boolean }
 export type NavItem =
     | { label: string; kind: "cards"; cards: NavCard[]; news: { title: string; href: string } }
     | { label: string; kind: "mega"; groups: NavGroup[]; cta: { title: string; desc: string; href: string; label: string } }
@@ -43,10 +43,10 @@ export const NAV: NavItem[] = [
         label: "Why Seltrax",
         kind: "cards",
         cards: [
-            { title: "Cash on delivery", desc: "Confirm the order, book the courier and see what's left to collect.", href: "/cash-on-delivery", icon: Banknote, art: "orders" },
-            { title: "Run your store with AI", desc: "Ask Claude to change a page, a price or a menu.", href: "/ai", icon: Sparkles, art: "ai", isNew: true },
-            { title: "Win back lost orders", desc: "Send the cart to people who left at checkout.", href: "/win-back", icon: Undo2, image: "/photos/shawl.jpg", isNew: true },
-            { title: "Your real profit", desc: "What's left on every order after costs.", href: "/analytics", icon: BarChart3, image: "/photos/desk.jpg" },
+            { title: "Cash on delivery", desc: "Confirm the order, book the courier and see what's left to collect.", href: "/cash-on-delivery", icon: Banknote, art: "orders", large: true },
+            { title: "Run your store with AI", desc: "Ask Claude to change a page, a price or a menu.", href: "/ai", icon: Sparkles, art: "ai", large: true, isNew: true },
+            { title: "Win back lost orders", desc: "Send the cart to people who left at checkout.", href: "/win-back", icon: Undo2, art: "cart", isNew: true },
+            { title: "Your real profit", desc: "What's left on every order after costs.", href: "/analytics", icon: BarChart3, art: "profit" },
             { title: "Mobile app", desc: "Your orders and sales on your Android phone.", href: "/mobile-app", icon: Smartphone, image: "/photos/lake.jpg", phone: "/screens/app-home.webp" },
         ],
         news: { title: "Pick a ready-made design for what you sell", href: "/designs" },

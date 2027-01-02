@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 import type { NavCard, NavItem } from "./nav-data"
 import { KurtaArt } from "./product-art"
 
-const arts: Record<NonNullable<NavCard["art"]>, () => ReactNode> = { orders: OrdersArt, ai: AIArt }
+const arts: Record<NonNullable<NavCard["art"]>, () => ReactNode> = { orders: OrdersArt, ai: AIArt, cart: CartArt, profit: ProfitArt }
 
 /* The first menu: two large cards, three smaller ones and a line of news. */
 export function CardsPanel({ item, onNavigate }: { item: Extract<NavItem, { kind: "cards" }>; onNavigate: () => void }) {
@@ -15,9 +15,9 @@ export function CardsPanel({ item, onNavigate }: { item: Extract<NavItem, { kind
                 {item.cards.map((card) => {
                     const Art = card.art && arts[card.art]
                     return (
-                        <li key={card.title} className={card.art ? "col-span-3" : "col-span-2"}>
+                        <li key={card.title} className={card.large ? "col-span-3" : "col-span-2"}>
                             <a href={card.href} onClick={onNavigate} className="group block h-full rounded-[18px] p-2 pb-3 transition-colors hover:bg-[#f4f5f6]">
-                                <span aria-hidden className={cn("relative block overflow-hidden rounded-[12px] bg-[#f1f2f4]", card.art ? "h-[126px]" : "h-[112px] shadow-key")}>
+                                <span aria-hidden className={cn("relative block overflow-hidden rounded-[12px] bg-[#f1f2f4]", card.large ? "h-[126px]" : "h-[112px]")}>
                                     {Art && <Art />}
                                     {card.image && <Image src={card.image} alt="" fill sizes="230px" className="object-cover" />}
                                     {card.phone && (
@@ -120,6 +120,53 @@ function AIArt() {
                             <KurtaArt tone={t} className="mx-auto h-[52px]" />
                         </span>
                     ))}
+                </span>
+            </span>
+        </span>
+    )
+}
+
+/* A cart left at checkout, and the WhatsApp message that brings it back. */
+function CartArt() {
+    return (
+        <span className="absolute inset-0 text-[8px] leading-[11px]">
+            <span className="absolute left-3 right-6 top-2.5 flex items-center gap-2 rounded-[9px] bg-white p-1.5 shadow-key">
+                <Image src="/photos/velvet-suit.jpg" alt="" width={24} height={30} className="h-[30px] w-6 rounded-[5px] object-cover" />
+                <span className="min-w-0 flex-1">
+                    <b className="block truncate font-semibold">Bilal Ahmed</b>
+                    <span className="block truncate text-[7px] text-ink-subtle">Velvet suit, Rs 4,999</span>
+                </span>
+                <span className="shrink-0 self-start text-[6.5px] text-[#a35b00]">1h ago</span>
+            </span>
+            <span className="absolute left-9 top-[52px] h-[16px] w-[1.5px] bg-ink" />
+            <span className="absolute bottom-2.5 left-6 right-3 flex items-center gap-2 rounded-[9px] rounded-bl-[2px] bg-[#d9fdd3] p-1.5 shadow-key">
+                <Image src="/integrations/marks/whatsapp.svg" alt="" width={16} height={16} className="shrink-0" />
+                <span>
+                    You left some items.
+                    <span className="block text-[#0b63ce] underline">mehrstudio.seltrax.com</span>
+                </span>
+            </span>
+        </span>
+    )
+}
+
+/* What's left of one order. */
+function ProfitArt() {
+    return (
+        <span className="absolute inset-0 text-[8px] leading-[11px]">
+            <span className="absolute inset-x-5 top-2 block overflow-hidden rounded-[9px] bg-white shadow-key">
+                <b className="block px-2.5 py-1.5 font-semibold">Order #1042</b>
+                {[
+                    ["Sale", "Rs 4,999"],
+                    ["Cost of the kurta", "− Rs 2,800"],
+                ].map(([k, v]) => (
+                    <span key={k} className="flex justify-between border-t border-line-soft px-2.5 py-1.5">
+                        <span className="text-ink-subtle">{k}</span>
+                        <span className="tabular-nums">{v}</span>
+                    </span>
+                ))}
+                <span className="flex items-center justify-between bg-[#e5f4eb] px-2.5 py-2 font-semibold text-[#0b6b3a]">
+                    Your profit <span className="text-[11px] tabular-nums">Rs 2,199</span>
                 </span>
             </span>
         </span>

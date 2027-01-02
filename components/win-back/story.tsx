@@ -30,7 +30,7 @@ const recovered = [
     { name: "Zara Siddiqui", phone: "0301 2223344", cart: "Winter shawl", left: "#1040", total: "Rs 4,999" },
     { name: "Hamza Ali", phone: "0312 5556677", cart: "Teal kurta + 1 more", left: "#1031", total: "Rs 7,200" },
 ]
-const bilal = { name: "Bilal Ahmed", phone: "0300 1234567", cart: "Winter shawl", total: "Rs 4,999" }
+const bilal = { name: "Bilal Ahmed", phone: "0300 1234567", cart: "Velvet suit", total: "Rs 4,999" }
 
 const columns = "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-4 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1.2fr)_64px_76px_104px]"
 
@@ -190,15 +190,16 @@ function ShopCheckout({ back, onOrder }: { back: boolean; onOrder: () => void })
             <p className="border-b border-line-soft px-4 pb-2.5 pt-2.5 text-[15px] font-semibold">Mehr Studio</p>
             <div className="flex flex-1 flex-col px-4 pb-6 pt-3.5">
                 <p className="flex items-center gap-3">
-                    <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-[10px]">
-                        <Image src="/photos/shawl.jpg" alt="" fill sizes="48px" className="object-cover" />
+                    <span className="relative h-[90px] w-[72px] shrink-0 overflow-hidden rounded-[10px]">
+                        <Image src="/photos/velvet-suit.jpg" alt="" fill sizes="72px" className="object-cover" />
                     </span>
                     <span>
-                        <b className="block text-[14px] font-semibold">Winter shawl</b>
-                        <span className="text-ink-subtle">1 × Rs 4,999</span>
+                        <b className="block text-[14px] font-semibold">Velvet suit</b>
+                        <span className="block text-ink-subtle">Purple, medium</span>
+                        <span className="block text-ink-subtle">1 × Rs 4,999</span>
                     </span>
                 </p>
-                <dl className="mt-3.5 space-y-2">
+                <dl className="mt-3.5 space-y-1.5">
                     {fields.map(([k, v]) => (
                         <div key={k} className="rounded-[10px] border border-line px-3 py-1.5">
                             <dt className="text-[11.5px] leading-[15px] text-ink-subtle">{k}</dt>
@@ -225,10 +226,13 @@ function Ordered() {
     return (
         <div className="flex h-full flex-col items-center px-5 text-center">
             <Clock />
-            <span className="mt-[130px] grid h-16 w-16 place-items-center rounded-full bg-[#e5f4eb] text-[#0b6b3a]">
-                <Check className="h-7 w-7" strokeWidth={2.6} aria-hidden />
+            <span className="relative mt-[62px] block h-[200px] w-[160px]">
+                <Image src="/photos/velvet-suit.jpg" alt="" fill sizes="160px" className="rounded-[18px] object-cover" />
+                <span className="absolute -bottom-4 left-1/2 grid h-11 w-11 -translate-x-1/2 place-items-center rounded-full border-[3px] border-white bg-[#15803d] text-white">
+                    <Check className="h-5 w-5" strokeWidth={2.8} aria-hidden />
+                </span>
             </span>
-            <b className="mt-4 text-[19px] font-semibold leading-[25px]">Thank you, Bilal</b>
+            <b className="mt-8 text-[19px] font-semibold leading-[25px]">Thank you, Bilal</b>
             <p className="mt-1 text-[14px] leading-[20px] text-ink-subtle">
                 Your order #1043 is placed.
                 <br />
