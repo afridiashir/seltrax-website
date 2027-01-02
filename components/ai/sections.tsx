@@ -3,12 +3,11 @@
 import * as React from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { motion } from "framer-motion"
 import { ArrowUp, Check, CircleCheck, ClipboardList, Copy, FolderOpen, History, ImageIcon, LoaderCircle, Lock, Menu, Package, Palette, Settings, Truck, Users } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { REGISTER_URL } from "@/lib/config"
 import { BrowserWindow } from "@/components/home/browser-window"
-import { FAQ, Heading, Results, Stem, Swap } from "@/components/home/connected"
+import { FAQ, Heading, Join, Results, Stem, Step, Swap, stepCard } from "@/components/home/connected"
 import { HomeNavbar } from "@/components/home/navbar"
 import { KurtaArt } from "@/components/home/product-art"
 import { ButtonLink, Container, Reveal, leadClass, sectionClass } from "@/components/home/ui"
@@ -283,25 +282,6 @@ export function PutBack() {
 /* ---- Connect ------------------------------------------------------------------- */
 
 const canDo = ["Change your pages, design and menus", "Create and edit products and collections", "Restore a saved design"]
-const cardClass = "flex flex-col lg:min-h-[388px] rounded-[26px] border bg-white p-5 transition-[border-color,box-shadow] duration-300"
-
-function Join({ on }: { on: boolean }) {
-    return (
-        <span aria-hidden className="relative mx-auto h-8 w-[2px] self-center overflow-hidden bg-[#cfd2d8] lg:h-[2px] lg:w-full">
-            <motion.span initial={false} animate={{ scaleX: on ? 1 : 0, scaleY: on ? 1 : 0 }} transition={{ duration: 0.45 }} className="absolute inset-0 origin-top-left bg-ink" />
-        </span>
-    )
-}
-
-function Step({ n, title }: { n: number; title: string }) {
-    return (
-        <h3 className="mb-4 flex items-center gap-2.5 text-[18px] leading-[24px]">
-            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink text-[13px] font-semibold text-white">{n}</span>
-            {title}
-        </h3>
-    )
-}
-
 export function Connect() {
     const [copied, setCopied] = React.useState(false)
     const [stage, setStage] = React.useState(0) // 0 add, 1 allow, 2 connected
@@ -325,7 +305,7 @@ export function Connect() {
                     No code and nothing to install. You need a Seltrax store and a Claude account.
                 </Heading>
                 <Reveal delay={0.08} className="mt-9 grid grid-cols-1 lg:mt-[50px] lg:grid-cols-[minmax(0,1fr)_44px_minmax(0,1fr)_44px_minmax(0,1fr)]">
-                    <div className={cn(cardClass, stage === 0 ? "border-ink shadow-float" : "border-line shadow-key")}>
+                    <div className={cn(stepCard, stage === 0 ? "border-ink shadow-float" : "border-line shadow-key")}>
                         <Step n={1} title="Add it in Claude" />
                         <ol className="space-y-2.5 text-[15px] leading-[21px] text-ink-muted">
                             <li>
@@ -343,7 +323,7 @@ export function Connect() {
                         </button>
                     </div>
                     <Join on={stage > 0} />
-                    <div className={cn(cardClass, stage === 1 ? "border-ink shadow-float" : "border-line shadow-key")}>
+                    <div className={cn(stepCard, stage === 1 ? "border-ink shadow-float" : "border-line shadow-key")}>
                         <Step n={2} title="Allow one store" />
                         <p className="text-[15px] leading-[21px] text-ink-muted">Press Connect in Claude, sign in to Seltrax and choose the store.</p>
                         <div role="group" aria-label="Store" className="mt-3 space-y-1.5">
@@ -367,7 +347,7 @@ export function Connect() {
                         </button>
                     </div>
                     <Join on={stage === 2} />
-                    <div className={cn(cardClass, stage === 2 ? "border-ink shadow-float" : "border-line shadow-key")}>
+                    <div className={cn(stepCard, stage === 2 ? "border-ink shadow-float" : "border-line shadow-key")}>
                         <Step n={3} title="Start asking" />
                         <p className="text-[15px] leading-[21px] text-ink-muted">Claude shows up in your admin, in Settings under Connected apps.</p>
                         <div aria-live="polite" className="my-4 flex flex-1 flex-col justify-center rounded-[14px] border border-line p-4">

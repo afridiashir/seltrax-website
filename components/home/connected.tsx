@@ -91,3 +91,23 @@ export function FAQ({ title, items }: { title: string; items: { q: string; a: st
         </Container>
     )
 }
+
+/* Three cards joined in a row: the line fills once a step is done. */
+export const stepCard = "flex flex-col lg:min-h-[388px] rounded-[26px] border bg-white p-5 transition-[border-color,box-shadow] duration-300"
+
+export function Join({ on }: { on: boolean }) {
+    return (
+        <span aria-hidden className="relative mx-auto h-8 w-[2px] self-center overflow-hidden bg-[#cfd2d8] lg:h-[2px] lg:w-full">
+            <motion.span initial={false} animate={{ scaleX: on ? 1 : 0, scaleY: on ? 1 : 0 }} transition={{ duration: 0.45 }} className="absolute inset-0 origin-top-left bg-ink" />
+        </span>
+    )
+}
+
+export function Step({ n, title }: { n: number; title: string }) {
+    return (
+        <h3 className="mb-4 flex items-center gap-2.5 text-[18px] leading-[24px]">
+            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink text-[13px] font-semibold text-white">{n}</span>
+            {title}
+        </h3>
+    )
+}

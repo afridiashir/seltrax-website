@@ -186,7 +186,7 @@ Mega menus open when a mouse hovers and close 160 ms after it leaves. A tap or t
 #### Product and feature pages (`app/(products)/`)
 | Route | Headline feature | Interactive element |
 |---|---|---|
-| `/designs` | Ready-made designs by category | Category rail (URL hash), empty state until designs are added |
+| `/designs` | Ready-made designs | Directory (what you sell, wired to the design cards it filters) → GoLive (three joined steps) → FAQ. Each design page runs its demo store in a frame (`#try`). `/designs#watches` opens on a category |
 | `/mobile-first` | 360px-first storefronts | DeviceSimulator |
 | `/page-speed` | Faster load times | Load race in the hero; revenue Calculator |
 | `/page-builder` | Build any page from sections | LiveBuilder |

@@ -7,6 +7,7 @@ import { HomeNavbar } from "@/components/home/navbar"
 import { HeroBackdrop, ACCENT, Container, Reveal, Display, h2Class, SectionBadge } from "@/components/home/ui"
 import { slugify } from "./data"
 import { DesignGallery } from "./gallery"
+import { TryStore } from "./try-store"
 
 /* What each page in a design is for. Page names come from the API; one that
    isn't listed here still shows, just without the line of explanation. */
@@ -44,7 +45,7 @@ const features = [
 
 const steps = [
     { title: "Create your store", desc: "Sign up with Seltrax. No credit card needed to start." },
-    { title: "Install the design", desc: "In the admin, open Website → Install Theme and choose this template." },
+    { title: "Install the design", desc: "In your admin, open Website, browse the designs and press Use this design on this one." },
     { title: "Add your brand and publish", desc: "Put in your logo and products, then go live." },
 ]
 
@@ -93,6 +94,7 @@ export function DesignDetail({ design, related }: { design: PublicTemplate; rela
         ...extras,
     ]
     const nav = [
+        design.demoUrl && { id: "try", label: "Try it" },
         included.length > 0 && { id: "included", label: "What's included" },
         { id: "features", label: "Features" },
         { id: "setup", label: "Setup" },
@@ -154,7 +156,7 @@ export function DesignDetail({ design, related }: { design: PublicTemplate; rela
                 </div>
             </header>
 
-            <div className="sticky top-[72px] z-20 lg:top-[84px] border-y border-line-soft bg-white/90 backdrop-blur">
+            <div className="border-y border-line-soft">
                 <Container className="flex items-center gap-4 py-2.5">
                     <nav aria-label="On this page" className="min-w-0 flex-1 overflow-x-auto">
                         <ul className="flex gap-1">
@@ -174,6 +176,15 @@ export function DesignDetail({ design, related }: { design: PublicTemplate; rela
             </div>
 
             <Container>
+                {design.demoUrl && (
+                    <section id="try" className="scroll-mt-16 pt-16 lg:pt-24">
+                        <Heading serif="Try it">Walk through {design.name}</Heading>
+                        <Reveal className="mt-8 lg:mt-10">
+                            <TryStore design={design} />
+                        </Reveal>
+                    </section>
+                )}
+
                 {included.length > 0 && (
                     <section id="included" className="scroll-mt-16 pt-16 lg:pt-24">
                         <Heading serif="Ready to fill">What comes with {design.name}</Heading>
