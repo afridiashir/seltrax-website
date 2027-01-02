@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils"
 import { LOGIN_URL, REGISTER_URL } from "@/lib/config"
 import { DEMO_URL, NAV, type NavGroup, type NavItem, type NavLink } from "./nav-data"
 import { Logo, primaryButton, secondaryButton } from "./ui"
+import { CardsPanel } from "./why-menu"
 
 const ease = [0.22, 1, 0.36, 1] as const
 const CLOSE_DELAY = 160
@@ -110,10 +111,11 @@ export function HomeNavbar() {
                                                     animate={{ opacity: 1, y: 0 }}
                                                     exit={{ opacity: 0, y: -6 }}
                                                     transition={{ duration: 0.22, ease }}
-                                                    className="absolute inset-x-0 top-full pt-2 font-normal"
+                                                    className={cn("absolute top-full pt-2 font-normal", item.kind === "cards" ? "left-0 w-[690px]" : "inset-x-0")}
                                                 >
                                                     <div className="overflow-hidden rounded-[22px] border border-line bg-white shadow-float">
-                                                        {item.kind === "mega" ? <MegaPanel item={item} onNavigate={() => setOpen(null)} /> : <ListPanel links={item.links} onNavigate={() => setOpen(null)} />}
+                                                        {item.kind === "cards" && <CardsPanel item={item} onNavigate={() => setOpen(null)} />}
+                                                        {item.kind === "mega" && <MegaPanel item={item} onNavigate={() => setOpen(null)} />}
                                                     </div>
                                                 </motion.div>
                                             )}
@@ -213,18 +215,6 @@ function MegaPanel({ item, onNavigate }: { item: Extract<NavItem, { kind: "mega"
     )
 }
 
-function ListPanel({ links, onNavigate }: { links: NavLink[]; onNavigate: () => void }) {
-    return (
-        <ul className="grid grid-cols-2 gap-1 p-4 lg:grid-cols-4 lg:p-5">
-            {links.map((l) => (
-                <li key={l.title}>
-                    <NavLinkRow link={l} onNavigate={onNavigate} />
-                </li>
-            ))}
-        </ul>
-    )
-}
-
 function NavLinkRow({ link, onNavigate }: { link: NavLink; onNavigate: () => void }) {
     return (
         <a
@@ -281,7 +271,7 @@ function MobileMenu({ onNavigate }: { onNavigate: () => void }) {
                                     className="overflow-hidden"
                                 >
                                     <div className="pb-2">
-                                        {(item.kind === "mega" ? item.groups : [{ label: "", blurb: "", links: item.links }]).map((g) => (
+                                        {(item.kind === "mega" ? item.groups : [{ label: "", blurb: "", links: item.cards }]).map((g) => (
                                             <div key={g.label || item.label} className="px-1 pt-1">
                                                 {g.label && <p className="px-2 pb-1 pt-2 text-[13px] font-semibold text-ink-subtle">{g.label}</p>}
                                                 {g.links.map((l) => (

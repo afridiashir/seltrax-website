@@ -108,7 +108,7 @@ function Product() {
     )
 }
 
-function Checkout() {
+export function Checkout() {
     return (
         <div className="w-full max-w-[256px]">
             <div className={cn(panel, "space-y-2 p-3")}>
@@ -150,7 +150,7 @@ function Staff() {
 
 const stepIcon = "grid h-[26px] w-[26px] shrink-0 place-items-center rounded-[8px] bg-ink text-white"
 
-function Courier() {
+export function Courier() {
     return (
         <div className="w-full max-w-[292px]">
             <div className={panel}>
@@ -236,7 +236,7 @@ const alerts = [
     { title: "New order received", body: "Order #1045, Rs 4,999.", time: "3h" },
 ]
 
-function Alerts() {
+export function Alerts() {
     return (
         <div className="w-full max-w-[290px] space-y-2">
             {alerts.map((a, i) => (

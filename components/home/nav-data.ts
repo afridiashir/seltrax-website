@@ -28,13 +28,27 @@ export const DEMO_URL = "https://calendar.app.google/gBGzD46JoktRZFa78"
 
 export type NavLink = { title: string; desc: string; href: string; icon: LucideIcon; external?: boolean }
 export type NavGroup = { label: string; blurb: string; links: NavLink[] }
+/* A card in the first menu: a large one with a drawing (`art`), or a smaller one with a photo. */
+export type NavCard = NavLink & { art?: "orders" | "app"; image?: string; isNew?: boolean }
 export type NavItem =
+    | { label: string; kind: "cards"; cards: NavCard[]; news: { title: string; href: string } }
     | { label: string; kind: "mega"; groups: NavGroup[]; cta: { title: string; desc: string; href: string; label: string } }
-    | { label: string; kind: "list"; links: NavLink[] }
     | { label: string; kind: "link"; href: string }
 
 /* Links point at sections that exist on the page (or the real app URLs). */
 export const NAV: NavItem[] = [
+    {
+        label: "Why Seltrax",
+        kind: "cards",
+        cards: [
+            { title: "Cash on delivery", desc: "Confirm the order, book the courier and track the cash, all in one place.", href: "/cash-on-delivery", icon: Banknote, art: "orders" },
+            { title: "Mobile app", desc: "Your orders and sales on your Android phone.", href: "/mobile-app", icon: Smartphone, art: "app" },
+            { title: "Ready-made designs", desc: "Pick a design for what you sell.", href: "/designs", icon: Palette, image: "/photos/shop.jpg", isNew: true },
+            { title: "Compare", desc: "Seltrax next to Shopify and WooCommerce.", href: "/compare", icon: Scale, image: "/photos/desk.jpg" },
+            { title: "Move your shop", desc: "Bring your products, customers and orders.", href: "/migrate", icon: ArrowLeftRight, image: "/photos/parcels.jpg" },
+        ],
+        news: { title: "Connect your store with any AI", href: "/#connect-ai" },
+    },
     {
         label: "Product",
         kind: "mega",
@@ -81,9 +95,19 @@ export const NAV: NavItem[] = [
         cta: { title: "Your store could be live tonight", desc: "Rs 1,999/month, everything included, cancel anytime.", href: REGISTER_URL, label: "Create your store" },
     },
     {
-        label: "Company",
+        label: "Resources",
         kind: "mega",
         groups: [
+            {
+                label: "Learn",
+                blurb: "Guides, stories and live status.",
+                links: [
+                    { title: "Blog", desc: "Guides on COD, couriers, store design and growth.", href: "/blog", icon: Newspaper },
+                    { title: "Case studies", desc: "How sellers launched and grew on Seltrax.", href: "/case-studies", icon: Trophy },
+                    { title: "Help & demo", desc: "Guides by topic, or book a walkthrough with the team.", href: "/help", icon: LifeBuoy },
+                    { title: "Platform status", desc: "Live uptime and incident history.", href: "/health", icon: Activity, external: true },
+                ],
+            },
             {
                 label: "About Seltrax",
                 blurb: "Why we built a commerce platform for Pakistani sellers.",
@@ -105,17 +129,5 @@ export const NAV: NavItem[] = [
         ],
         cta: { title: "Prefer to see it first?", desc: "Book a demo and we'll set up a sample store with you.", href: DEMO_URL, label: "Book a demo" },
     },
-    {
-        label: "Resources",
-        kind: "list",
-        links: [
-            { title: "Blog", desc: "Guides on COD, couriers, store design and growth.", href: "/blog", icon: Newspaper },
-            { title: "Case studies", desc: "How sellers launched and grew on Seltrax.", href: "/case-studies", icon: Trophy },
-            { title: "Help & demo", desc: "Guides by topic, or book a walkthrough with the team.", href: "/help", icon: LifeBuoy },
-            { title: "Platform status", desc: "Live uptime and incident history.", href: "/health", icon: Activity, external: true },
-        ],
-    },
-    { label: "Designs", kind: "link", href: "/designs" },
-    { label: "Integrations", kind: "link", href: "/integrations" },
     { label: "Pricing", kind: "link", href: "/pricing" },
 ]

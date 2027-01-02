@@ -117,7 +117,7 @@ Content that repeats as a collection lives in typed TypeScript data files. The l
 | Store designs (12 categories, 0 designs) | `components/designs/data.ts` | `/designs` |
 | Blog posts (5 categories, 0 posts) | `components/resources/blog-data.ts` | `/blog` |
 | Case studies (6 categories, 0 entries) | `components/resources/case-studies-data.ts` | `/case-studies` |
-| Navigation | `components/home/nav-data.ts` | Desktop mega menu and mobile menu |
+| Navigation | `components/home/nav-data.ts` | Desktop menus and mobile menu. "Why Seltrax" is a panel of picture cards (`why-menu.tsx`) laid out like the first menu on cal.com |
 
 There is no CMS. Publishing content means editing these files and deploying.
 
@@ -154,17 +154,18 @@ Other hard-coded values:
 
 ### 4.1 Navigation structure
 **Header** (`components/home/navbar.tsx`, data in `nav-data.ts`):
+- **Why Seltrax** picture cards: Cash on delivery, Mobile app, Designs, Compare, Migrate, and a line of news
 - **Product** mega menu, in four groups:
   - *Storefront:* Designs, Mobile-first, Page speed, Page builder
   - *Selling:* Cash on Delivery, Courier dispatch, Checkout, Orders
   - *Manage:* Analytics, Staff accounts, Mobile app
   - *Grow:* Migrate, Integrations, Launch in minutes
   - CTA card: "Create your store"
-- **Company** mega menu:
+- **Resources** mega menu:
+  - *Learn:* Blog, Case studies, Help & demo, Platform status (external)
   - *About Seltrax:* About, Compare, Reviews
   - *Get in touch:* Book a demo, Login, Create your store
-- **Resources** list: Blog, Case studies, Help & demo, Platform status (external)
-- **Designs**, **Integrations**, **Pricing** (direct links)
+- **Pricing** (direct link)
 - Right side: **Book a demo**, **Sign in** and **Get started**
 
 Mega menus open when a mouse hovers and close 160 ms after it leaves. A tap or the Enter key toggles them, and Escape or a press outside closes them. Below `lg` the nav becomes an accordion sheet.
@@ -177,7 +178,7 @@ Mega menus open when a mouse hovers and close 160 ms after it leaves. A tap or t
 | Route | Purpose | Sections |
 |---|---|---|
 | `/` | Homepage | Hero (a video of the real admin, in a browser window on a photo) → TrustedBrands → AfterOrder `#how-it-works` (a phone and a status bar follow one order: confirm, refusal alert, reattempt or reject; the last two are marked "Coming soon") → Everywhere (a clickable demo: dashboard / app / store tabs sharing one order) → Bento `#features` (its "Notified at every step" card lists only the notifications the app sends: new order, delivered, returned) → Hub `#integrations` → ConnectAI `#connect-ai` (pick Claude, ChatGPT, Grok, Perplexity or Mistral to see its steps; all use the same MCP address) → Testimonial `#reviews` → Moving → ReadyMade `#designs` (pick what you sell: a line runs to a real design from the Templates API, one per category, and on to your store) → Plan `#pricing` → FAQ `#faq` (with FAQPage JSON-LD) → CTAFooter |
-| `/pricing` | Single plan, monthly/yearly toggle | PricingHero (plan card, billing toggle) → Included (9 feature groups) → NeverPay (plus third-party costs not included) → CompareTeaser → PricingFAQ |
+| `/pricing` | Single plan, monthly/yearly toggle | PricingBody (shares the billing toggle): PricingHero (plan card wired to the 8 parts it covers) → OneOrder (5 steps of one order and the features each uses) → Bill (Seltrax receipt + third-party costs) → YourSum (type in current costs, sample amounts prefilled); then PricingFAQ → CTAFooter |
 | `/compare` | Seltrax vs Shopify vs WooCommerce | CompareHero (tabs synced to the URL hash) → HeadToHead → FullComparison (scored feature table) → TwelveMonthCost `#cost` (slider calculator) → HonestFit → CompareFAQ |
 | `/about` | Company story | AboutHero → Story → Mission (facts) → Values → AboutCTA. *A `Team` component exists but is not rendered.* |
 | `/reviews` | Seller reviews | Featured review plus a masonry grid filterable by topic |

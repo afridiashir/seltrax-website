@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { CompareTeaser, Included, NeverPay, PricingFAQ, PricingHero } from "@/components/pricing/sections";
+import { PricingBody, PricingFAQ } from "@/components/pricing/sections";
+import { getTemplates } from "@/lib/templates-api";
 import { CTAFooter } from "@/components/home/cta-footer";
 
 export const metadata: Metadata = {
@@ -9,13 +10,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/pricing" },
 };
 
-export default function PricingPage() {
+export default async function PricingPage() {
+  // Stone Wrist shows another company's watch, so it stays out, as on the homepage.
+  const { templates } = await getTemplates();
+  const designs = templates.filter((t) => t.slug !== "stone-wrist" && t.previewImages.length > 0).map((t) => t.previewImages[0]);
+
   return (
     <main className="min-h-screen bg-canvas text-ink">
-      <PricingHero />
-      <Included />
-      <NeverPay />
-      <CompareTeaser />
+      <PricingBody designs={designs} />
       <PricingFAQ />
       <CTAFooter />
     </main>

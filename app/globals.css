@@ -199,3 +199,12 @@ h3,
 @media (prefers-reduced-motion: reduce) {
   .demo-next { animation: none; }
 }
+
+/* A short pulse that runs along a connecting line on the pricing page. */
+.wire-pulse { stroke-dasharray: 26 900; stroke-dashoffset: 26; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .wire-pulse { opacity: 1; animation: wire-pulse 3.6s ease-in-out infinite; }
+}
+@keyframes wire-pulse {
+  55%, 100% { stroke-dashoffset: -460; }
+}
