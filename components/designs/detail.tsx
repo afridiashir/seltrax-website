@@ -29,7 +29,7 @@ const features = [
     {
         title: "Made for phones",
         href: "/mobile-first",
-        items: ["Laid out for small screens first", "Add to cart stays within thumb reach", "Show or hide any section on phones", "Separate column counts for phone and desktop"],
+        items: ["Laid out for small screens first", "Product photos your customers can swipe", "A separate banner photo for phones", "Separate column counts for phone and desktop"],
     },
     {
         title: "Checkout and COD",

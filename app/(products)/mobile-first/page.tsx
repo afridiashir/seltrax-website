@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Comparison, DetailSections, DeviceSimulator, SpecSheet, StorefrontFAQ, StorefrontHero } from "@/components/storefront/sections";
+import { PhonePhotos, PhoneSales, PhoneSettings, StorefrontFAQ, StorefrontHero } from "@/components/storefront/sections";
 import { CTAFooter } from "@/components/home/cta-footer";
 
 export const metadata: Metadata = {
-  title: "Mobile-first Storefronts — Seltrax",
+  title: "Online stores made for phones | Seltrax",
   description:
-    "What mobile-first actually means on Seltrax: 360px-first layouts, a load budget (LCP < 2.5s on 4G), 44px tap targets, automatic AVIF/WebP images and a one-page cash-on-delivery checkout.",
+    "80% of online buyers in Pakistan shop on a phone. Seltrax stores are made for that screen: photos to swipe, a short order form, cash on delivery and no account.",
   alternates: { canonical: "/mobile-first" },
 };
 
@@ -13,10 +13,9 @@ export default function MobileFirstPage() {
   return (
     <main className="min-h-screen bg-canvas text-ink">
       <StorefrontHero />
-      <DeviceSimulator />
-      <DetailSections />
-      <SpecSheet />
-      <Comparison />
+      <PhoneSales />
+      <PhoneSettings />
+      <PhonePhotos />
       <StorefrontFAQ />
       <CTAFooter />
     </main>

@@ -60,7 +60,7 @@ export const NAV: NavItem[] = [
                 blurb: "Themes, speed and a store that works on every screen.",
                 links: [
                     { title: "Designs", desc: "Ready-made store designs by category — watches, fragrances, clothing and more.", href: "/designs", icon: Palette },
-                    { title: "Mobile-first storefronts", desc: "360px-first layouts, a load budget and a one-thumb COD checkout.", href: "/mobile-first", icon: Smartphone },
+                    { title: "Mobile-first storefronts", desc: "80% of online buyers shop on a phone. Your store is made for it.", href: "/mobile-first", icon: Smartphone },
                     { title: "Page speed", desc: "One JSON-rendered theme, zero plugins — about 2x faster than Shopify.", href: "/page-speed", icon: Gauge },
                     { title: "Page builder", desc: "Build any page, stack sections in any order, change every setting — no theme required.", href: "/page-builder", icon: LayoutTemplate },
                 ],

@@ -79,7 +79,7 @@ export const sitePages: SitePage[] = [
     {
         path: "/mobile-first",
         title: "Mobile-first storefronts",
-        summary: "360px-first layouts, a load budget and a one-thumb COD checkout.",
+        summary: "Stores made for the phone, where 80% of online buyers in Pakistan shop.",
         group: "Storefront",
         priority: 0.8,
         changeFrequency: "monthly",

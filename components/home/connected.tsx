@@ -92,6 +92,18 @@ export function FAQ({ title, items }: { title: string; items: { q: string; a: st
     )
 }
 
+/* A slider with its value. */
+export function Slide({ label, shown, ...input }: { label: string; shown: string } & React.InputHTMLAttributes<HTMLInputElement>) {
+    return (
+        <label className="block">
+            <span className="flex items-baseline justify-between gap-3 text-[15px] leading-[20px]">
+                {label} <b className="shrink-0 text-[18px] font-semibold tabular-nums">{shown}</b>
+            </span>
+            <input type="range" aria-valuetext={shown} className="mt-3 h-6 w-full cursor-pointer accent-[#242424]" {...input} />
+        </label>
+    )
+}
+
 /* Three cards joined in a row: the line fills once a step is done. */
 export const stepCard = "flex flex-col lg:min-h-[388px] rounded-[26px] border bg-white p-5 transition-[border-color,box-shadow] duration-300"
 

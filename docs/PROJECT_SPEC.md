@@ -187,7 +187,7 @@ Mega menus open when a mouse hovers and close 160 ms after it leaves. A tap or t
 | Route | Headline feature | Interactive element |
 |---|---|---|
 | `/designs` | Ready-made designs | Directory (what you sell, wired to the design cards it filters) → GoLive (three joined steps) → FAQ. Each design page runs its demo store in a frame (`#try`). `/designs#watches` opens on a category |
-| `/mobile-first` | 360px-first storefronts | DeviceSimulator |
+| `/mobile-first` | Stores made for phones | Hero (one sale on a phone, four steps wired to it) → PhoneSales (calculator on the 80% figure, source PCMI 2024) → PhoneSettings → PhonePhotos → FAQ |
 | `/page-speed` | Faster load times | Load race in the hero; revenue Calculator |
 | `/page-builder` | Build any page from sections | LiveBuilder |
 | `/cash-on-delivery` | Cash on delivery, start to finish | CODHero (working Board: an order moves New → To ship → On the way → Delivered → Paid) → Ask (the customer's answer wired to order, stock, courier) → BookAll (bulk booking) → Follows (courier status; refusal alerts marked coming soon) → Collect (cash still to collect per courier) → Pixels (what each shopper step sends to Meta, TikTok and Google Analytics; the delivered/returned step needs the product feature to ship) → CODFAQ. Copies the admin's orders list |

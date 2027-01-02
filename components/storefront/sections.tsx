@@ -2,486 +2,242 @@
 
 import * as React from "react"
 import Image from "next/image"
-import Link from "next/link"
-import { AnimatePresence, motion } from "framer-motion"
-import {
-    ArrowUpRight,
-    Check,
-    CreditCard,
-    Gauge,
-    ImageIcon,
-    LayoutPanelTop,
-    Minus,
-    Search,
-    Smartphone,
-    Wifi,
-    X,
-} from "lucide-react"
+import { ClipboardList, Images, LogOut, Megaphone, Monitor, PartyPopper, Smartphone } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { REGISTER_URL } from "@/lib/config"
+import { rs } from "@/components/analytics/chart"
+import { FAQ, Heading, Join, Results, Slide, Stem, Step, stepCard } from "@/components/home/connected"
 import { HomeNavbar } from "@/components/home/navbar"
-import { HeroBackdrop, ACCENT, Container, Photo, Reveal, Display, h2Class, SectionBadge } from "@/components/home/ui"
+import { Phone } from "@/components/home/phone"
+import { ButtonLink, Container, Reveal, leadClass, sectionClass } from "@/components/home/ui"
+import { Wires } from "@/components/home/wires"
+import { HomeScreen, Journey, type Look } from "./phone-store"
 
-const DEMO_URL = "https://calendar.app.google/gBGzD46JoktRZFa78"
-const ease = [0.22, 1, 0.36, 1] as const
-const float = (delay: number) => ({
-    initial: { opacity: 0, y: 24 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.7, delay, ease },
-})
+const joined = cn(sectionClass, "pt-0 sm:pt-0 lg:pt-0")
 
-/* ---- Hero -------------------------------------------------------------- */
-
-export function StorefrontHero() {
+function Stage({ children }: { children: React.ReactNode }) {
     return (
-        <section className="relative">
-            <HeroBackdrop />
-            <div className="relative z-30">
-                <HomeNavbar />
-                <Container className="grid grid-cols-1 items-center gap-10 pb-10 pt-10 md:grid-cols-2 md:gap-8 lg:pb-16 lg:pt-16">
-                    <div className="text-center md:text-left">
-                        <motion.span {...float(0)} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-[11px] font-medium text-ink-soft lg:text-[12px]">
-                            <Smartphone className="h-3 w-3" style={{ color: ACCENT }} />
-                            Mobile-first storefronts
-                        </motion.span>
-                        <motion.h1 {...float(0.05)} className="mt-4 text-[34px] font-semibold leading-[1.05] tracking-[-0.01em] sm:text-[48px] lg:text-[60px]">
-                            Built for the phone{" "}
-                            <Display>in your customer&apos;s hand</Display>
-                        </motion.h1>
-                        <motion.p {...float(0.1)} className="mx-auto mt-4 max-w-[440px] text-[14px] leading-relaxed text-ink-soft md:mx-0 lg:text-[15px]">
-                            Most of your buyers will never see your store on a desktop. Seltrax storefronts are designed
-                            at 360px first, then scaled up — not the other way round. Here is exactly what that means.
-                        </motion.p>
-                        <motion.div {...float(0.15)} className="mt-6 flex flex-wrap items-center justify-center gap-2 md:justify-start">
-                            <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-lg bg-ink px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-black shadow-button">
-                                Start free trial <ArrowUpRight className="h-3.5 w-3.5" />
-                            </Link>
-                            <a href="#spec-sheet" className="inline-flex items-center gap-1 rounded-lg border border-line-strong bg-white px-4 py-2.5 text-[14px] font-medium transition-colors hover:bg-surface lg:px-5">
-                                Read the spec sheet
-                            </a>
-                        </motion.div>
-                        <motion.ul {...float(0.2)} className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-1.5 text-[10px] text-ink-muted md:justify-start lg:text-[12px]">
-                            {["360px-first layouts", "LCP under 2.5s on 4G", "44px tap targets", "One-thumb COD checkout"].map((t) => (
-                                <li key={t} className="inline-flex items-center gap-1">
-                                    <Check className="h-3 w-3" style={{ color: ACCENT }} /> {t}
-                                </li>
-                            ))}
-                        </motion.ul>
-                    </div>
-
-                    <motion.div {...float(0.2)} className="mx-auto w-full max-w-[420px]">
-                            <Phone width={240} className="mx-auto lg:hidden" />
-                            <Phone width={270} className="mx-auto hidden lg:block" />
-                    </motion.div>
-                </Container>
-            </div>
-        </section>
-    )
-}
-
-/* Storefront screenshots live in public/mobile-first-storefront (400×705 phone, 1046×800 tablet). */
-const SHOT_PHONE = "/mobile-first-storefront/mobile.webp"
-const SHOT_TABLET = "/mobile-first-storefront/tab.webp"
-
-function Phone({ width, className, screenshot = SHOT_PHONE }: { width: number; className?: string; screenshot?: string }) {
-    return (
-        <div
-            className={cn("relative overflow-hidden rounded-[32px] border-[6px] border-ink bg-white pt-6 shadow-[0_24px_48px_-24px_rgba(0,0,0,0.25)]", className)}
-            style={{ width }}
-        >
-            <div className="absolute left-1/2 top-1.5 z-10 h-3 w-14 -translate-x-1/2 rounded-full bg-ink" />
-            <div className="relative w-full" style={{ aspectRatio: "400 / 705" }}>
-                <Image src={screenshot} alt="A Seltrax storefront on a phone" fill sizes={`${width}px`} className="object-cover object-top" />
-            </div>
+        <div className="relative h-[610px] overflow-hidden rounded-[26px] bg-[linear-gradient(180deg,#eaf3ff,#a9ccff)]">
+            {[400, 580, 780].map((size) => (
+                <span key={size} aria-hidden className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/25" style={{ width: size, height: size }} />
+            ))}
+            <Phone className="left-1/2 top-[25px] w-[270px] -translate-x-1/2">{children}</Phone>
         </div>
     )
 }
 
-/* ---- Device simulator ------------------------------------------------- */
+/* ---- Hero: one sale, all of it on a phone ------------------------------------------- */
 
-const devices = [
-    { name: "Small phone", w: 360, note: "Budget Android — the width we design at first" },
-    { name: "iPhone", w: 390, note: "iPhone 12–15 logical width" },
-    { name: "Large phone", w: 430, note: "Plus / Max Android and iPhone" },
-    { name: "Tablet", w: 768, note: "iPad portrait — the full product grid opens up" },
+const steps = [
+    { icon: Megaphone, title: "They tap your ad", note: "It opens the product itself, in the browser. Nothing to install." },
+    { icon: Images, title: "They swipe the photos", note: "Photos, price and sizes, laid out for one hand." },
+    { icon: ClipboardList, title: "They fill a short form", note: "Name, phone, address and city. No account, no password." },
+    { icon: PartyPopper, title: "You have an order", note: "Cash on delivery, in your admin and on your own phone." },
 ]
 
-export function DeviceSimulator() {
-    const [i, setI] = React.useState(0)
-    const d = devices[i]
-    const frame = Math.min(d.w, 430) // the phone frame caps at large-phone size; tablet shows in a wider frame below
-
+export function StorefrontHero() {
+    const [step, setStep] = React.useState(0)
     return (
-        <Container>
-            <section className="pb-6 pt-12 lg:pt-20">
-                <Reveal>
-                    <h2 className={h2Class}>One storefront, every screen width</h2>
-                    <p className="mx-auto mt-3 max-w-[520px] text-center text-[11px] text-ink-muted lg:text-[13px]">
-                        The layout is fluid between breakpoints, not just swapped at them. Pick a width to see the same store reflow.
+        <section>
+            <HomeNavbar />
+            <Container className="pb-8 pt-12 sm:pt-16 lg:pt-[84px]">
+                <div className="text-center">
+                    <h1 className="text-[clamp(31px,9.2vw,56px)] leading-[1.06] lg:text-[68px]">
+                        80% of online buyers
+                        <br />
+                        shop on a phone.
+                    </h1>
+                    <p className={cn(leadClass, "mx-auto mt-4 max-w-[620px] text-balance")}>So that&apos;s the screen your Seltrax store is made for, from the first tap to the order.</p>
+                    <div className="mt-6 flex flex-wrap justify-center gap-2">
+                        <ButtonLink href={REGISTER_URL}>Create your store</ButtonLink>
+                        <ButtonLink href="/designs" light>
+                            See the designs
+                        </ButtonLink>
+                    </div>
+                    <p className="mt-4 text-[14px] leading-[20px] text-ink-subtle">
+                        Pakistan, 2024. Source:{" "}
+                        <a href="https://paymentscmi.com/insights/pakistan-ecommerce-market-data/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-ink">
+                            PCMI
+                        </a>
                     </p>
-                </Reveal>
+                </div>
 
-                <Reveal className="mt-8 lg:mt-10">
-                    <div role="tablist" className="mx-auto flex w-fit max-w-full flex-wrap justify-center gap-1 rounded-lg bg-sunken p-1">
-                        {devices.map((x, k) => (
-                            <button
-                                key={x.name}
-                                role="tab"
-                                aria-selected={i === k}
-                                onClick={() => setI(k)}
-                                className={cn("relative rounded-lg px-3 py-1.5 text-[11px] font-medium lg:px-4 lg:text-[13px]", i === k ? "text-ink" : "text-ink-subtle hover:text-ink")}
-                            >
-                                {i === k && <motion.span layoutId="device-pill" className="absolute inset-0 rounded-lg bg-white shadow-sm" transition={{ duration: 0.25, ease }} />}
-                                <span className="relative">
-                                    {x.name} <span className="text-ink-subtle">· {x.w}px</span>
-                                </span>
-                            </button>
+                <div className="mt-11 grid grid-cols-1 lg:mt-14 lg:grid-cols-[430px_110px_minmax(0,1fr)]">
+                    <ol className="grid grid-cols-4 gap-1.5 max-lg:pb-4 lg:auto-rows-fr lg:grid-cols-1 lg:gap-0">
+                        {steps.map((s, i) => (
+                            <li key={s.title} className="lg:py-[6px]">
+                                <button type="button" aria-pressed={i === step} aria-label={s.title} onClick={() => setStep(i)} className={cn("flex h-full w-full items-center justify-center rounded-[16px] border bg-white py-3 text-left shadow-key transition-colors lg:justify-start lg:gap-4 lg:rounded-[20px] lg:px-6 lg:py-4", i === step ? "border-ink" : "border-line hover:border-[#a9adb6]")}>
+                                    <s.icon className={cn("h-6 w-6 shrink-0", i !== step && "text-ink-subtle lg:text-ink")} strokeWidth={1.7} aria-hidden />
+                                    <span className="max-lg:hidden">
+                                        <b className="block text-[18px] font-semibold leading-[25px]">{s.title}</b>
+                                        <span className="block text-[15px] leading-[21px] text-ink-subtle">{s.note}</span>
+                                    </span>
+                                </button>
+                            </li>
                         ))}
-                    </div>
-
-                    <div className="relative mt-8 overflow-hidden rounded-2xl bg-sunken">
-                        <Photo src="/photos/shop.jpg" sizes="(min-width: 1242px) 640px, 60vw" wash />
-                        <div className="relative flex min-h-[520px] items-end justify-center px-4 pt-10 lg:min-h-[640px]">
-                            <motion.div
-                                key={d.w}
-                                initial={{ opacity: 0, y: 16 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.35, ease }}
-                                className="w-full"
-                                style={{ maxWidth: d.w >= 768 ? 640 : frame * 0.72 }}
-                            >
-                                <div className="mx-auto overflow-hidden rounded-t-[26px] border-[6px] border-b-0 border-ink bg-white shadow-[0_24px_48px_-24px_rgba(0,0,0,0.25)]">
-                                    <div className="relative" style={{ aspectRatio: d.w >= 768 ? "1046 / 800" : "400 / 705" }}>
-                                        <Image
-                                            src={d.w >= 768 ? SHOT_TABLET : SHOT_PHONE}
-                                            alt={d.w >= 768 ? "A Seltrax storefront on a tablet" : "A Seltrax storefront on a phone"}
-                                            fill
-                                            sizes="640px"
-                                            className="object-cover object-top"
-                                        />
-                                    </div>
-                                </div>
-                            </motion.div>
-                            <div className="absolute left-4 top-4 rounded-full bg-white/85 px-3 py-1 text-[10px] font-medium backdrop-blur lg:text-[12px]">
-                                {d.w}px · {d.note}
-                            </div>
-                        </div>
-                    </div>
-                </Reveal>
-            </section>
-        </Container>
+                    </ol>
+                    <p aria-live="polite" className="min-h-[68px] pb-4 text-center text-[15px] leading-[21px] text-ink-subtle lg:hidden">
+                        <b className="block text-[18px] font-semibold leading-[25px] text-ink">{steps[step].title}</b>
+                        {steps[step].note}
+                    </p>
+                    <Wires count={4} rows="left" picked={step} />
+                    <Stage>
+                        <Journey step={step} onStep={setStep} />
+                    </Stage>
+                </div>
+            </Container>
+        </section>
     )
 }
 
-/* ---- Detail sections --------------------------------------------------- */
+/* ---- What the 80% is worth ------------------------------------------------------------- */
 
-type Detail = { icon: React.ElementType; kicker: string; title: string; intro: string; specs: { k: string; v: string }[] }
-
-const details: Detail[] = [
-    {
-        icon: LayoutPanelTop,
-        kicker: "Layout",
-        title: "Designed at 360px, then scaled up",
-        intro: "Every template starts as a single-column phone layout. Larger screens add columns; they never squeeze a desktop grid down.",
-        specs: [
-            { k: "Base breakpoint", v: "360px (single column)" },
-            { k: "Breakpoints", v: "640 · 1024 · 1280px" },
-            { k: "Product grid", v: "2 cols on phones, 3–4 from tablet" },
-            { k: "Type scale", v: "Fluid 14–18px body, clamp() headings" },
-            { k: "Tap targets", v: "≥ 44 × 44px, ≥ 8px apart" },
-            { k: "Safe areas", v: "env(safe-area-inset-*) respected" },
-            { k: "Sticky bar", v: "Add-to-cart pinned to the thumb zone" },
-            { k: "Menus", v: "Bottom-sheet nav and filters, no hover states" },
-        ],
-    },
-    {
-        icon: Gauge,
-        kicker: "Performance",
-        title: "A load budget, not a hope",
-        intro: "Storefronts ship with a fixed budget so a store on a mid-range Android on 4G opens before the customer's thumb leaves the screen.",
-        specs: [
-            { k: "LCP target", v: "< 2.5s on 4G, mid-range Android" },
-            { k: "CLS target", v: "< 0.1 — every image has reserved space" },
-            { k: "INP target", v: "< 200ms" },
-            { k: "Critical CSS", v: "Inlined; the rest deferred" },
-            { k: "JavaScript", v: "Deferred, split per page, no theme plugins" },
-            { k: "Fonts", v: "Subset, preloaded, font-display: swap" },
-            { k: "Caching", v: "Edge-cached HTML, immutable hashed assets" },
-            { k: "Third parties", v: "Pixel / Analytics loaded after interaction" },
-        ],
-    },
-    {
-        icon: ImageIcon,
-        kicker: "Images",
-        title: "Product photos that don't cost the sale",
-        intro: "Photos are the heaviest thing on any store page. Each one is resized, converted and lazy-loaded automatically when you upload it.",
-        specs: [
-            { k: "Formats", v: "AVIF / WebP with JPEG fallback" },
-            { k: "Sizes", v: "srcset at 320 · 640 · 960 · 1280 · 1920w" },
-            { k: "Loading", v: "Lazy below the fold, eager for the hero" },
-            { k: "Placeholders", v: "Blurred preview while the full image loads" },
-            { k: "Aspect ratios", v: "1:1 or 4:5 enforced, no layout shift" },
-            { k: "Gallery", v: "Swipe with momentum, pinch-to-zoom" },
-            { k: "Compression", v: "Quality 75–80, visually lossless" },
-        ],
-    },
-    {
-        icon: CreditCard,
-        kicker: "Checkout",
-        title: "One thumb, one screen, cash on delivery",
-        intro: "The checkout is a single page built around how Pakistan buys: phone number first, COD selected by default, no account required.",
-        specs: [
-            { k: "Steps", v: "1 page — contact, address, confirm" },
-            { k: "Fields", v: "Name · phone · city · address (4 fields)" },
-            { k: "Keyboards", v: "inputmode=tel / numeric per field" },
-            { k: "Autofill", v: "autocomplete attributes on every field" },
-            { k: "Input size", v: "16px min — no iOS zoom on focus" },
-            { k: "Payment", v: "COD default; other methods optional" },
-            { k: "Account", v: "Guest checkout, no password" },
-            { k: "Errors", v: "Inline, next to the field, before submit" },
-        ],
-    },
-    {
-        icon: Wifi,
-        kicker: "Network",
-        title: "Fine on 3G, fast on 4G",
-        intro: "Pages are small and resilient, so a flaky connection slows the store down instead of breaking it.",
-        specs: [
-            { k: "Page weight", v: "< 500KB on first view, typical product page" },
-            { k: "Requests", v: "< 30 on first view" },
-            { k: "Compression", v: "Brotli for text, HTTP/2 multiplexing" },
-            { k: "Forms", v: "Retry-safe; a double tap never double-orders" },
-            { k: "Fallbacks", v: "Content renders before JS arrives" },
-            { k: "Offline", v: "Cached shell and last-seen pages" },
-        ],
-    },
-    {
-        icon: Search,
-        kicker: "Search & SEO",
-        title: "Found on a phone, too",
-        intro: "Google indexes the mobile version of your store. Every page is built so that version is the complete one.",
-        specs: [
-            { k: "Markup", v: "Semantic HTML, one H1 per page" },
-            { k: "Structured data", v: "Product, Offer, BreadcrumbList, Organization" },
-            { k: "Meta", v: "Canonical, Open Graph, Twitter cards per page" },
-            { k: "Sitemap", v: "Generated automatically, robots.txt included" },
-            { k: "Mobile-friendly", v: "Passes Google's mobile usability checks" },
-            { k: "Accessibility", v: "Labels, focus order, contrast ≥ 4.5:1" },
-        ],
-    },
-]
-
-export function DetailSections() {
+export function PhoneSales() {
+    const [sales, setSales] = React.useState(500000)
+    const [lost, setLost] = React.useState(10)
+    const phone = sales * 0.8
     return (
-        <Container>
-            <section className="pb-6 pt-12 lg:pt-20">
-                <Reveal>
-                    <SectionBadge>The hard details</SectionBadge>
-                    <h2 className={h2Class}>What mobile-first actually means</h2>
+        <section className={sectionClass}>
+            <Container>
+                <Heading badge="Your sales" lines={["Lose phone buyers,", "lose most of your sales."]}>
+                    Put in your own numbers. When a store is hard to use on a small screen, this is the money that walks away.
+                </Heading>
+                <Reveal delay={0.08} className="mt-9 grid grid-cols-1 lg:mt-[50px] lg:grid-cols-[430px_110px_minmax(0,1fr)]">
+                    <div className="space-y-8 self-center rounded-[26px] border border-ink bg-white p-5 shadow-float sm:p-7">
+                        <Slide label="Online sales in a month" shown={rs(sales)} min={50000} max={3000000} step={50000} value={sales} onChange={(e) => setSales(+e.target.value)} />
+                        <Slide label="Phone buyers who give up" shown={`${lost} in 100`} min={0} max={50} step={5} value={lost} onChange={(e) => setLost(+e.target.value)} />
+                    </div>
+                    <Wires count={3} rows="right" out />
+                    <Stem />
+                    <Results
+                        items={[
+                            { icon: Smartphone, name: "From phones", value: `${rs(phone)} a month`, note: "80% of your sales", tone: "good" },
+                            { icon: Monitor, name: "From computers", value: `${rs(sales - phone)} a month`, note: "The other 20%", tone: "wait" },
+                            { icon: LogOut, name: "At risk when phones are hard work", value: `${rs((phone * lost) / 100)} a month`, note: `If ${lost} in 100 phone buyers leave before they order`, tone: lost ? "bad" : "good" },
+                        ]}
+                    />
                 </Reveal>
+                <p className="mt-5 text-balance text-center text-[14px] leading-[20px] text-ink-subtle">This uses the 80% average for Pakistan. Your own store may be higher or lower.</p>
+            </Container>
+        </section>
+    )
+}
 
-                <div className="mt-10 space-y-6 lg:mt-14 lg:space-y-8">
-                    {details.map((d, i) => (
-                        <Reveal key={d.title} delay={0.04}>
-                            <article className={cn("grid grid-cols-1 gap-6 rounded-2xl border border-line bg-white p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-10 lg:p-8", i % 2 === 1 && "md:[&>*:first-child]:order-2")}>
-                                <div>
-                                    <span className="grid h-9 w-9 place-items-center rounded-lg bg-ink text-white">
-                                        <d.icon className="h-4 w-4" />
-                                    </span>
-                                    <p className="mt-4 text-[13px] font-semibold text-ink-subtle">{d.kicker}</p>
-                                    <h3 className="mt-1 text-[20px] font-semibold leading-tight tracking-[-0.02em] lg:text-[26px]">{d.title}</h3>
-                                    <p className="mt-3 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">{d.intro}</p>
-                                </div>
-                                <dl className="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
-                                    {d.specs.map((s) => (
-                                        <div key={s.k} className="flex items-baseline justify-between gap-3 border-b border-line py-2.5 text-[11px] lg:text-[12.5px]">
-                                            <dt className="shrink-0 text-ink-subtle">{s.k}</dt>
-                                            <dd className="text-right font-medium tabular-nums">{s.v}</dd>
-                                        </div>
-                                    ))}
-                                </dl>
-                            </article>
-                        </Reveal>
+/* ---- The seller's phone settings --------------------------------------------------------- */
+
+function Setting<T extends string | number | boolean>({ name, note, value, options, onPick }: { name: string; note: string; value: T; options: { label: string; value: T }[]; onPick: (value: T) => void }) {
+    return (
+        <li className="lg:py-[6px]">
+            <div className="flex h-full flex-col justify-center rounded-[20px] border border-line bg-white px-5 py-4 shadow-key sm:px-6">
+                <p className="text-[18px] font-semibold leading-[25px]">{name}</p>
+                <p className="text-[15px] leading-[21px] text-ink-subtle">{note}</p>
+                <div role="group" aria-label={name} className="mt-3 grid auto-cols-fr grid-flow-col rounded-[13px] bg-sunken p-1">
+                    {options.map((o) => (
+                        <button key={o.label} type="button" aria-pressed={o.value === value} onClick={() => onPick(o.value)} className={cn("h-10 rounded-[10px] text-[15px] font-medium transition-colors", o.value === value ? "bg-white shadow-key" : "text-ink-subtle hover:text-ink")}>
+                            {o.label}
+                        </button>
                     ))}
                 </div>
-            </section>
-        </Container>
+            </div>
+        </li>
     )
 }
 
-/* ---- Spec sheet ----------------------------------------------------------- */
-
-const sheet = [
-    ["Design baseline", "360 × 640px viewport, single column"],
-    ["Breakpoints", "sm 640px · md 1024px · lg 1280px"],
-    ["Minimum tap target", "44 × 44px (48px on primary actions)"],
-    ["Minimum body text", "14px; inputs 16px"],
-    ["Line length", "45–75 characters on phones"],
-    ["Largest Contentful Paint", "< 2.5s (4G, mid-range Android)"],
-    ["Cumulative Layout Shift", "< 0.1"],
-    ["Interaction to Next Paint", "< 200ms"],
-    ["First-view page weight", "< 500KB, < 30 requests"],
-    ["Image formats", "AVIF → WebP → JPEG fallback"],
-    ["Image widths served", "320 / 640 / 960 / 1280 / 1920"],
-    ["Checkout fields", "4 (name, phone, city, address)"],
-    ["Checkout pages", "1"],
-    ["Default payment", "Cash on Delivery"],
-    ["Structured data", "Product · Offer · BreadcrumbList · Organization"],
-    ["Colour contrast", "≥ 4.5:1 text, ≥ 3:1 UI"],
-]
-
-export function SpecSheet() {
+export function PhoneSettings() {
+    const [look, setLook] = React.useState<Look>({ photo: "phone", tall: true, row: 2 })
+    const set = (change: Partial<Look>) => setLook((l) => ({ ...l, ...change }))
     return (
-        <Container>
-            <section id="spec-sheet" className="scroll-mt-6 pb-6 pt-12 lg:pt-20">
-                <Reveal>
-                    <SectionBadge>Spec sheet</SectionBadge>
-                    <h2 className={h2Class}>The numbers we build to</h2>
+        <section className={joined}>
+            <Container>
+                <Heading badge="Your settings" lines={["Phones get", "their own settings."]}>
+                    Change how the store looks on a phone, and the computer version stays as it was. Try it.
+                </Heading>
+                <Reveal delay={0.08} className="mt-9 grid grid-cols-1 lg:mt-[50px] lg:grid-cols-[430px_110px_minmax(0,1fr)]">
+                    <ul className="grid auto-rows-fr gap-2 lg:gap-0">
+                        <Setting name="Banner photo" note="Share the computer one, or add one that suits a tall screen." value={look.photo} onPick={(photo) => set({ photo })} options={[{ label: "Shared", value: "computer" }, { label: "Its own", value: "phone" }]} />
+                        <Setting name="Banner height" note="Show more of the photo, or more products." value={look.tall} onPick={(tall) => set({ tall })} options={[{ label: "Short", value: false }, { label: "Tall", value: true }]} />
+                        <Setting name="Products in a row" note="One big one, or up to three side by side." value={look.row} onPick={(row) => set({ row })} options={([1, 2, 3] as const).map((n) => ({ label: String(n), value: n }))} />
+                    </ul>
+                    <Wires count={3} rows="left" />
+                    <Stem />
+                    <Stage>
+                        <div role="img" aria-label="Your store's home page on a phone" className="h-full">
+                            <HomeScreen {...look} />
+                        </div>
+                    </Stage>
                 </Reveal>
-                <Reveal className="mt-8 lg:mt-12">
-                    <div className="overflow-hidden rounded-2xl border border-line bg-white">
-                        <table className="w-full border-collapse text-[11px] lg:text-[13px]">
-                            <tbody>
-                                {sheet.map(([k, v], i) => (
-                                    <tr key={k} className={cn(i % 2 === 0 ? "bg-white" : "bg-surface")}>
-                                        <th scope="row" className="w-1/2 px-4 py-3 text-left font-medium text-ink-muted lg:px-6">
-                                            {k}
-                                        </th>
-                                        <td className="px-4 py-3 font-medium tabular-nums lg:px-6">{v}</td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
-                </Reveal>
-            </section>
-        </Container>
+                <p className="mt-5 text-balance text-center text-[14px] leading-[20px] text-ink-subtle">The editor has a phone view too, so you see it the way a buyer does.</p>
+            </Container>
+        </section>
     )
 }
 
-/* ---- Mobile-first vs desktop-shrunk ------------------------------------- */
+/* ---- Photos --------------------------------------------------------------------------------- */
 
-type Cell = "yes" | "no" | "partial"
-const compare: { row: string; mf: Cell; shrunk: Cell }[] = [
-    { row: "Single-column layout designed first", mf: "yes", shrunk: "no" },
-    { row: "Thumb-zone add-to-cart", mf: "yes", shrunk: "no" },
-    { row: "Images sized for the screen, not the desktop", mf: "yes", shrunk: "partial" },
-    { row: "Hover-free navigation", mf: "yes", shrunk: "no" },
-    { row: "Phone-first, COD-default checkout", mf: "yes", shrunk: "no" },
-    { row: "Numeric keyboards on numeric fields", mf: "yes", shrunk: "partial" },
-    { row: "Load budget enforced", mf: "yes", shrunk: "no" },
-    { row: "Mobile version is the complete version", mf: "yes", shrunk: "partial" },
-]
-
-function CellIcon({ v }: { v: Cell }) {
-    if (v === "yes")
-        return (
-            <span className="inline-grid h-6 w-6 place-items-center rounded-full text-white" style={{ background: ACCENT }}>
-                <Check className="h-3.5 w-3.5" />
-            </span>
-        )
-    if (v === "partial")
-        return (
-            <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-line text-ink-muted">
-                <Minus className="h-3.5 w-3.5" />
-            </span>
-        )
-    return (
-        <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-sunken text-ink-subtle">
-            <X className="h-3.5 w-3.5" />
+export function PhonePhotos() {
+    const photo = (className: string, sizes: string) => (
+        <span className={cn("relative block overflow-hidden", className)}>
+            <Image src="/photos/velvet-suit.jpg" alt="" fill sizes={sizes} className="object-cover object-top" />
         </span>
     )
-}
-
-export function Comparison() {
+    const text = "mt-4 text-[15px] leading-[21px] text-ink-muted"
+    const frame = "flex h-[230px] items-center justify-center gap-5 rounded-[16px] bg-sunken"
     return (
-        <Container>
-            <section className="pb-6 pt-12 lg:pt-20">
-                <Reveal>
-                    <h2 className={h2Class}>Mobile-first vs a desktop site shrunk down</h2>
-                </Reveal>
-                <Reveal className="mt-8 lg:mt-12">
-                    <div className="overflow-x-auto rounded-2xl border border-line bg-white">
-                        <table className="w-full sm:min-w-[520px] border-collapse text-[11px] lg:text-[13px]">
-                            <thead>
-                                <tr className="border-b border-line bg-surface">
-                                    <th className="py-3 pl-4 pr-1.5 text-left font-medium text-ink-subtle sm:px-4 lg:px-6">What the customer gets</th>
-                                    <th className="px-1.5 py-3 text-center font-semibold sm:px-4 lg:px-6">Seltrax</th>
-                                    <th className="px-1.5 py-3 text-center font-medium text-ink-subtle sm:px-4 lg:px-6">Typical &ldquo;responsive&rdquo; theme</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {compare.map((r) => (
-                                    <tr key={r.row} className="border-b border-line-soft last:border-b-0">
-                                        <td className="py-3 pl-4 pr-1.5 sm:px-4 lg:px-6">{r.row}</td>
-                                        <td className="px-1.5 py-3 text-center sm:px-4 lg:px-6">
-                                            <CellIcon v={r.mf} />
-                                        </td>
-                                        <td className="px-1.5 py-3 text-center sm:px-4 lg:px-6">
-                                            <CellIcon v={r.shrunk} />
-                                        </td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
+        <section className={joined}>
+            <Container>
+                <Heading badge="Image optimizer" lines={["Built-in image optimizer.", "Nothing to worry about."]}>
+                    Upload your photos as they are. Seltrax makes them light enough for phones, with no extra app and no extra cost.
+                </Heading>
+                <Reveal delay={0.08} className="mt-9 grid grid-cols-1 lg:mt-[50px] lg:grid-cols-[minmax(0,1fr)_44px_minmax(0,1fr)_44px_minmax(0,1fr)]">
+                    <div className={cn(stepCard, "border-line shadow-key lg:min-h-0")}>
+                        <Step n={1} title="Take the photo" />
+                        <div className={frame}>
+                            <span className="rounded-[22px] bg-[#161616] p-1.5">{photo("h-[186px] w-[98px] rounded-[17px]", "98px")}</span>
+                        </div>
+                        <p className={text}>A phone camera is fine. Photos from an iPhone are turned into a format every browser can show.</p>
+                    </div>
+                    <Join on />
+                    <div className={cn(stepCard, "border-line shadow-key lg:min-h-0")}>
+                        <Step n={2} title="Seltrax optimizes it" />
+                        <div className={frame}>
+                            <div className="w-[210px] rounded-[16px] border border-line bg-white p-3 shadow-key">
+                                {photo("h-[112px] w-full rounded-[10px]", "190px")}
+                                <p className="mt-2.5 text-[14px] font-semibold leading-[18px]">velvet-suit.webp</p>
+                                <p className="text-[13px] leading-[18px] text-[#0b6b3a]">Optimized</p>
+                            </div>
+                        </div>
+                        <p className={text}>Upload it in your admin. It&apos;s made smaller on the way in, and it stays sharp.</p>
+                    </div>
+                    <Join on />
+                    <div className={cn(stepCard, "border-line shadow-key lg:min-h-0")}>
+                        <Step n={3} title="It fits the screen" />
+                        <div className={cn(frame, "items-end pb-6")}>
+                            <span className="rounded-[10px] bg-[#161616] p-1.5">{photo("h-[120px] w-[170px] rounded-[5px]", "170px")}</span>
+                            <span className="rounded-[13px] bg-[#161616] p-1">{photo("h-[112px] w-[56px] rounded-[9px]", "56px")}</span>
+                        </div>
+                        <p className={text}>On your product pages, a phone gets a phone-sized photo, so it doesn&apos;t spend data on a computer-sized one.</p>
                     </div>
                 </Reveal>
-            </section>
-        </Container>
+                <div className="mt-6 flex justify-center">
+                    <ButtonLink href="/page-speed" light>
+                        More about speed
+                    </ButtonLink>
+                </div>
+            </Container>
+        </section>
     )
 }
 
-/* ---- FAQ ------------------------------------------------------------------ */
+/* ---- FAQ --------------------------------------------------------------------------------------- */
 
 const faqs = [
-    { q: "Does mobile-first mean the desktop version is worse?", a: "No. Larger screens get more columns, wider galleries and side-by-side layouts. Starting from the phone just guarantees nothing important is hidden or squeezed on the screen most customers actually use." },
-    { q: "Can I check my own store's speed?", a: "Yes — run your store URL through Google PageSpeed Insights and look at the Mobile tab. The targets on this page (LCP, CLS, INP) are the same ones it reports." },
-    { q: "What happens to my product photos when I upload them?", a: "They are resized into several widths, converted to AVIF and WebP with a JPEG fallback, given a blurred placeholder, and served lazily below the fold. You upload one file; the store picks the right one per device." },
-    { q: "Do I need to do anything to make my store mobile-friendly?", a: "No. Every design, every page and the checkout are mobile-first out of the box. Keep product photos at 1:1 or 4:5 and titles reasonably short, and the rest is handled." },
+    { q: "Do I have to build a separate phone version?", a: "No. It's one store. Every design already fits phones, tablets and computers, and you can adjust the phone version where you want to." },
+    { q: "Do I need to shrink my photos first?", a: "No. The image optimizer is built in and always on. Upload the photo you have, and Seltrax makes it lighter for you." },
+    { q: "Do my customers need an app?", a: "No. Your store opens in the browser on any phone. They can come from an ad, a WhatsApp message or a Google search." },
+    { q: "Do buyers have to make an account?", a: "No. They can order as a guest." },
+    { q: "Can the order form be in Urdu?", a: "Yes, the quick order form can. Turn it on in your admin, then write the name of each box yourself, choose which boxes to show, and decide which ones must be filled in." },
+    { q: "Where does the 80% come from?", a: "From PCMI, a payments research company. It found that 80% of online shopping in Pakistan in 2024 was done on mobile devices and 20% on computers." },
+    { q: "Can I run my store from my phone too?", a: "Yes. The Seltrax app for Android has your orders, products and customers." },
 ]
 
-export function StorefrontFAQ() {
-    const [open, setOpen] = React.useState<number | null>(0)
-    return (
-        <Container>
-            <section className="pb-16 pt-12 lg:pb-24 lg:pt-20">
-                <Reveal>
-                    <SectionBadge>FAQ</SectionBadge>
-                    <h2 className={h2Class}>Questions about mobile-first</h2>
-                </Reveal>
-                <Reveal className="mx-auto mt-8 max-w-[760px] lg:mt-12">
-                    <ul className="rounded-2xl border border-line bg-white px-5 shadow-card lg:px-7">
-                        {faqs.map((f, i) => {
-                            const on = open === i
-                            return (
-                                <li key={f.q} className={cn(i > 0 && "border-t border-line-soft")}>
-                                    <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : i)} className="flex w-full items-start gap-3 py-3.5 text-left text-[12px] font-medium transition-colors hover:text-ink-muted lg:py-4 lg:text-[15px]">
-                                        <span className="flex-1">{f.q}</span>
-                                        <span className="mt-0.5 text-[14px] leading-none text-ink-subtle transition-transform lg:text-[18px]" style={{ transform: on ? "rotate(45deg)" : "none" }}>
-                                            +
-                                        </span>
-                                    </button>
-                                    <AnimatePresence initial={false}>
-                                        {on && (
-                                            <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25 }} className="overflow-hidden">
-                                                <p className="pb-5 pr-6 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">{f.a}</p>
-                                            </motion.div>
-                                        )}
-                                    </AnimatePresence>
-                                </li>
-                            )
-                        })}
-                    </ul>
-                    <div className="mt-8 flex flex-wrap justify-center gap-2">
-                        <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-lg bg-ink px-4 py-2 text-[14px] font-medium text-white transition-colors hover:bg-black shadow-button">
-                            Create your store <ArrowUpRight className="h-3.5 w-3.5" />
-                        </Link>
-                        <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-line-strong px-4 py-2 text-[14px] font-medium transition-colors hover:bg-sunken bg-white">
-                            Book a demo <ArrowUpRight className="h-3.5 w-3.5" />
-                        </a>
-                    </div>
-                </Reveal>
-            </section>
-        </Container>
-    )
-}
+export const StorefrontFAQ = () => <FAQ title="Questions about phone shopping" items={faqs} />

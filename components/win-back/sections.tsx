@@ -5,7 +5,7 @@ import { ClipboardList, Coins, Copy, MessageCircle, MousePointerClick, PackageCh
 import { cn } from "@/lib/utils"
 import { REGISTER_URL } from "@/lib/config"
 import { rs } from "@/components/analytics/chart"
-import { FAQ, Heading, Results, Stem, type Tone } from "@/components/home/connected"
+import { FAQ, Heading, Results, Slide, Stem, type Tone } from "@/components/home/connected"
 import { HomeNavbar } from "@/components/home/navbar"
 import { Phone } from "@/components/home/phone"
 import { ButtonLink, Container, Reveal, leadClass, sectionClass } from "@/components/home/ui"
@@ -124,17 +124,6 @@ export function FromPhone() {
 }
 
 /* ---- What it could bring back ------------------------------------------------------ */
-
-function Slide({ label, shown, ...input }: { label: string; shown: string } & React.InputHTMLAttributes<HTMLInputElement>) {
-    return (
-        <label className="block">
-            <span className="flex items-baseline justify-between gap-3 text-[15px] leading-[20px]">
-                {label} <b className="shrink-0 text-[18px] font-semibold tabular-nums">{shown}</b>
-            </span>
-            <input type="range" aria-valuetext={shown} className="mt-3 h-6 w-full cursor-pointer accent-[#242424]" {...input} />
-        </label>
-    )
-}
 
 export function Worth() {
     const [left, setLeft] = React.useState(40)
