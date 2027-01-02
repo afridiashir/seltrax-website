@@ -208,3 +208,12 @@ h3,
 @keyframes wire-pulse {
   55%, 100% { stroke-dashoffset: -460; }
 }
+
+/* The ring around the newest visitor on the analytics page's map. */
+.map-burst { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .map-burst { animation: map-burst 2s ease-out infinite; }
+}
+@keyframes map-burst {
+  to { transform: scale(4); opacity: 0; }
+}

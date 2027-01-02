@@ -194,9 +194,9 @@ Mega menus open when a mouse hovers and close 160 ms after it leaves. A tap or t
 | `/courier-dispatch` | TCS / Leopards / M&P booking | Dispatch console; LabelPreview; Tracking timeline |
 | `/checkout` | One-page, phone-first checkout | FieldConfigurator (required/optional/hidden) |
 | `/orders` | COD-staged order inbox | OrdersInbox |
-| `/analytics` | Sales, funnel, delivered revenue | Interactive Dashboard |
+| `/analytics` | Live View, Traffic, dashboard and reports, as they are in the admin | AnalyticsHero (interactive Dashboard; a picked figure lights up its source) → OneOrder (order #1042 through Live View, Traffic, dashboard, reports) → IfItComesBack (delivered/returned switch wired to 4 figures) → Reports (all 29, `reports-data.ts`) → OnYourPhone → AnalyticsFAQ |
 | `/staff-accounts` | Unlimited staff, per-area permissions | TeamBuilder; per-seat CostCompare |
-| `/mobile-app` | Android app | AndroidButton (opens Google Play), features, 3 steps |
+| `/mobile-app` | Android app | AppHero (working phone wired to 8 parts) → OneOrder (order #1042, the phone follows the scroll) → InStep (stock stepper wired to store, dashboard and team) → AppMore → GetApp (3 steps, Play Store QR) → AppFAQ. Screens in `components/mobile-app/screens.tsx` copy the real app with sample data |
 | `/migrate` | Move from Shopify/WooCommerce | Migration Wizard; CostAfter |
 | `/launch` | Go live in minutes | LaunchSimulator |
 | `/integrations` | Integration directory | Search + category rail (URL hash) |
@@ -345,7 +345,7 @@ The staff faces in `public/photos/team/` are free photos from Pexels, cropped. T
 `public/videos/admin-wide.mp4` (1920×1080) and `admin-phone.mp4` (800×1000, for screens under 640 px) are recordings of admin.seltrax.com with sample data: no real store, customer or courier booking is in them. An order goes from Pending to Confirmed, Processing and Shipped with TCS. No sound. The `.webp` files are the first frame, shown until the video plays. The video loads and plays only while it is on screen, has a pause button, and does not start by itself for visitors who ask for reduced motion. Record it again when the admin's design changes.
 
 ### 7.8 Product screenshots and the clickable demo
-`public/screens/app-home.webp` is the mobile app's Home, the same picture as on the Play Store (`apps/mobile/store-listing/screenshots-raw/home.png` in the product repo), used on `/mobile-app` and `/analytics`.
+`public/screens/app-home.webp` is the mobile app's Home, the same picture as on the Play Store (`apps/mobile/store-listing/screenshots-raw/home.png` in the product repo), used on `/analytics`. `app-live.webp` is its Live View, from `live.png` in the same folder.
 
 The Everywhere section is a working demo of one sample store. The dashboard (`admin-demo.tsx`) is made of pictures of the live admin in `public/screens/demo/` (desktop, tablet and phone), with click areas given in percent. The app (`app-demo.tsx`) is drawn from the mobile app's own styles, and the store (`store-demo.tsx`) is a sample shop. Order #1042 is shared: placing it in the store makes it Pending, and confirming it in the app or the dashboard confirms it in both. Figures are in `demo-data.ts` and must match the pictures.
 

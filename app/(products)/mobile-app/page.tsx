@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { AppFeatures, AppHero, AppSteps } from "@/components/mobile-app/sections";
+import { AppFAQ, AppHero, AppMore, GetApp, InStep, OneOrder } from "@/components/mobile-app/sections";
 import { CTAFooter } from "@/components/home/cta-footer";
 
 export const metadata: Metadata = {
-  title: "Seltrax for Android — Your Store in Your Pocket",
+  title: "Seltrax for Android: your whole shop in your hand",
   description:
-    "Live sales, sessions and conversion, every order and its dispatch status, and your team — the whole Seltrax dashboard on your phone.",
+    "Hear every new order, confirm it on WhatsApp, book the courier, update stock and see who is in your store right now. The Seltrax app for Android, included in the plan.",
   alternates: { canonical: "/mobile-app" },
 };
 
@@ -13,8 +13,11 @@ export default function MobileAppPage() {
   return (
     <main className="min-h-screen bg-canvas text-ink">
       <AppHero />
-      <AppFeatures />
-      <AppSteps />
+      <OneOrder />
+      <InStep />
+      <AppMore />
+      <GetApp />
+      <AppFAQ />
       <CTAFooter />
     </main>
   );

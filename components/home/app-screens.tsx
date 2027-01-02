@@ -87,7 +87,7 @@ function Tap({ onClick, label, className, children }: { onClick?: () => void; la
 }
 
 const label = "text-[12px] font-semibold uppercase leading-[16px] tracking-[0.4px] text-[#737373]"
-const arrive = "transition duration-300 ease-out starting:translate-y-2 starting:opacity-0"
+export const arrive = "transition duration-300 ease-out starting:translate-y-2 starting:opacity-0"
 
 function Card({ title, icon: Icon, action, className, children }: { title?: string; icon?: LucideIcon; action?: string; className?: string; children: ReactNode }) {
     return (
@@ -111,9 +111,9 @@ function Badge({ color, children }: { color: string; children: ReactNode }) {
     )
 }
 
-type Event = [message: string, time: string, icon: LucideIcon]
+export type Event = [message: string, time: string, icon: LucideIcon]
 
-function Timeline({ events }: { events: Event[] }) {
+export function Timeline({ events }: { events: Event[] }) {
     return (
         <Card title="Timeline" icon={Activity}>
             {events.map(([message, time, Icon], i) => (
@@ -133,7 +133,7 @@ function Timeline({ events }: { events: Event[] }) {
 }
 
 /* The order page: header, status, whatever is passed in, and the bar at the bottom. */
-function OrderPage({
+export function OrderPage({
     time,
     status,
     color,
@@ -153,7 +153,7 @@ function OrderPage({
     alert?: ReactNode
     secondary: LucideIcon
     secondaryLabel: string
-    primary: string
+    primary?: string
     pressed?: boolean
     toast?: string
     onPrimary?: () => void
@@ -192,13 +192,13 @@ function OrderPage({
             </Card>
             {children}
             <div className="absolute inset-x-0 bottom-0 flex gap-2.5 border-t border-black/[0.08] bg-white px-4 pb-7 pt-3 font-bold">
-                <span className="flex h-[46px] items-center gap-1.5 rounded-[12px] border border-black/[0.08] px-4">
+                <span className={cn("flex h-[46px] items-center justify-center gap-1.5 rounded-[12px] border border-black/[0.08] px-4", !primary && "flex-1")}>
                     <Secondary className="h-[18px] w-[18px]" /> {secondaryLabel}
                 </span>
-                <Tap onClick={onPrimary} className={cn("relative grid h-[46px] flex-1 place-items-center rounded-[12px] bg-[#2B7FFF] text-white transition duration-150", pressed && "scale-[0.97] opacity-80")}>
+                {primary && <Tap onClick={onPrimary} className={cn("relative grid h-[46px] flex-1 place-items-center rounded-[12px] bg-[#2B7FFF] text-white transition duration-150", pressed && "scale-[0.97] opacity-80")}>
                     {primary}
                     {onPrimary && <span className="demo-next" />}
-                </Tap>
+                </Tap>}
                 <span className="absolute bottom-2 left-1/2 h-1 w-24 -translate-x-1/2 rounded-full bg-black/60" />
             </div>
             {toast && (
@@ -284,7 +284,7 @@ export function OrderDetails({ confirmed, toast, messaging, onConfirm, onBack }:
     )
 }
 
-function Chat({ answered }: { answered: boolean }) {
+export function Chat({ answered }: { answered: boolean }) {
     return (
         <AppScreen className="bg-[#efeae2] text-[15px]">
             <div className="bg-white">
@@ -327,21 +327,23 @@ function Chat({ answered }: { answered: boolean }) {
     )
 }
 
-export function LockScreen({ beat }: { beat: number }) {
+const refusal = { time: "16:12", date: "Tue, Dec 15", title: "Order #1042 was refused", body: "Hina Raza didn't pick up the call, as reported by TCS." }
+
+export function LockScreen({ beat, notice = refusal }: { beat: number; notice?: typeof refusal }) {
     return (
         <AppScreen className="bg-ink text-white">
             <Image src="/photos/lake.jpg" alt="" fill sizes="400px" className="object-cover" />
             <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.3),transparent_60%)]" />
-            <StatusBar time="16:12" className="text-white" />
-            <p className="relative mt-10 text-center text-[92px] font-semibold leading-[92px] tracking-[-2px]">16:12</p>
-            <p className="relative mt-2 text-center text-[17px] font-semibold">Tue, Dec 15</p>
+            <StatusBar time={notice.time} className="text-white" />
+            <p className="relative mt-10 text-center text-[92px] font-semibold leading-[92px] tracking-[-2px]">{notice.time}</p>
+            <p className="relative mt-2 text-center text-[17px] font-semibold">{notice.date}</p>
             {beat > 0 && (
                 <div className={cn("relative mx-3.5 mt-12 flex gap-3 rounded-[24px] bg-white/95 p-4 text-[#1B1B1B] transition duration-500 ease-out starting:-translate-y-8 starting:opacity-0", beat > 1 && "scale-[0.97]")}>
                     <AppIcon className="h-10 w-10 rounded-full" />
                     <span className="min-w-0 flex-1">
                         <span className="block text-[12px] leading-[16px] text-[#737373]">Seltrax · now</span>
-                        <span className="block text-[15px] font-bold leading-[20px]">Order #1042 was refused</span>
-                        <span className="mt-0.5 block text-[14px] leading-[19px] text-[#4b4b4b]">Hina Raza didn&apos;t pick up the call, as reported by TCS.</span>
+                        <span className="block text-[15px] font-bold leading-[20px]">{notice.title}</span>
+                        <span className="mt-0.5 block text-[14px] leading-[19px] text-[#4b4b4b]">{notice.body}</span>
                     </span>
                 </div>
             )}

@@ -62,11 +62,11 @@ export function AppDemo({ page, onPage, confirmed, onConfirm, stock }: { page: A
     )
 }
 
-function Square({ children }: { children: ReactNode }) {
+export function Square({ children }: { children: ReactNode }) {
     return <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[11px] border border-black/[0.08] bg-white">{children}</span>
 }
 
-function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {
+export function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {
     return (
         <button type="button" aria-pressed={active} onClick={onClick} className={cn("h-[30px] shrink-0 rounded-full border px-3.5 text-[13px] font-bold", active ? "border-[#2B7FFF] bg-[#2B7FFF] text-white" : "border-black/[0.08] bg-white")}>
             {children}

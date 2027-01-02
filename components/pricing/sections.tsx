@@ -10,6 +10,7 @@ import { REGISTER_URL } from "@/lib/config"
 import { Alerts, Checkout, Courier } from "@/components/home/bento"
 import { HomeNavbar } from "@/components/home/navbar"
 import { DEMO_URL } from "@/components/home/nav-data"
+import { Wires } from "@/components/home/wires"
 import { ButtonLink, Container, Face, Photo, Reveal, SectionBadge, h2Class, leadClass, sectionClass } from "@/components/home/ui"
 
 /* Billing: Rs 1,999/month billed monthly, or Rs 1,349/month billed yearly. */
@@ -136,7 +137,7 @@ function PricingHero({ billing, onBilling, designs }: { billing: Billing; onBill
 
                 <div className="mt-10 grid grid-cols-1 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_64px_370px_64px_minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_104px_390px_104px_minmax(0,1fr)]">
                     <Parts items={left} className="order-3 max-lg:mt-2 lg:order-none" />
-                    <Wires count={left.length} side="left" />
+                    <Wires count={left.length} rows="left" />
                     <div className="order-1 rounded-[26px] border border-ink bg-white p-6 shadow-float sm:p-7 lg:order-none">
                         <div className="flex items-center justify-between gap-3">
                             <span className="grid h-11 w-11 place-items-center rounded-[13px] bg-[#292929]">
@@ -177,7 +178,7 @@ function PricingHero({ billing, onBilling, designs }: { billing: Billing; onBill
                         </ul>
                     </div>
                     <span aria-hidden className="order-2 mx-auto h-9 w-[1.5px] bg-ink lg:hidden" />
-                    <Wires count={right.length} side="right" />
+                    <Wires count={right.length} rows="right" />
                     <Parts items={right} className="order-4 max-lg:mt-2 lg:order-none" />
                 </div>
             </Container>
@@ -200,22 +201,6 @@ function Parts({ items, className }: { items: Part[]; className?: string }) {
                 </li>
             ))}
         </ul>
-    )
-}
-
-/* Lines from each part to the middle of the plan, with a pulse running along them. */
-function Wires({ count, side }: { count: number; side: "left" | "right" }) {
-    const mid = count * 50
-    const path = (i: number) => (side === "left" ? `M0 ${i * 100 + 50}C60 ${i * 100 + 50} 40 ${mid} 100 ${mid}` : `M100 ${i * 100 + 50}C40 ${i * 100 + 50} 60 ${mid} 0 ${mid}`)
-    return (
-        <svg aria-hidden viewBox={`0 0 100 ${count * 100}`} preserveAspectRatio="none" fill="none" className="hidden h-full w-full lg:block">
-            {Array.from({ length: count }, (_, i) => (
-                <React.Fragment key={i}>
-                    <path d={path(i)} stroke="#cfd2d8" strokeWidth="1.3" vectorEffect="non-scaling-stroke" />
-                    <path d={path(i)} className="wire-pulse" style={{ animationDelay: `${i * 0.55 + (side === "right" ? 0.28 : 0)}s` }} stroke="#242424" strokeWidth="2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-                </React.Fragment>
-            ))}
-        </svg>
     )
 }
 
@@ -247,10 +232,10 @@ const stops: { title: string; desc: string; uses: [string, string][]; art: (desi
         art: () => <Alerts />,
     },
     {
-        title: "The parcel arrives, and the cash adds up",
-        desc: "See what was delivered, and what the courier still has to pay you.",
+        title: "The parcel arrives, and you see what you made",
+        desc: "Analytics takes off the cost of the product and shows the profit on each order.",
         uses: [["Analytics", "/analytics"], ["Integrations", "/integrations"]],
-        art: () => <Cash />,
+        art: () => <Profit />,
     },
 ]
 
@@ -305,7 +290,7 @@ function OneOrder({ design }: { design?: string }) {
     )
 }
 
-function Cash() {
+function Profit() {
     return (
         <div className="w-full max-w-[290px] rounded-[14px] border border-line bg-white shadow-key">
             <p className="flex items-center gap-2.5 px-3 py-3 font-medium">
@@ -315,10 +300,10 @@ function Cash() {
                 Order #1042 delivered <span className="ml-auto text-ink-subtle">Lahore</span>
             </p>
             <p className="flex justify-between border-t border-line px-3 py-2.5 text-ink-subtle">
-                Cash collected by TCS <b className="font-semibold text-ink">Rs 4,999</b>
+                Sold for <b className="font-semibold text-ink">Rs 4,999</b>
             </p>
             <p className="flex justify-between border-t border-line px-3 py-2.5 text-ink-subtle">
-                To be paid to you <b className="font-semibold text-ink">Rs 179,600</b>
+                Your profit <b className="font-semibold text-[#0F7A44]">Rs 2,199</b>
             </p>
         </div>
     )

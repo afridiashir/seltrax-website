@@ -129,7 +129,7 @@ export const sitePages: SitePage[] = [
     {
         path: "/analytics",
         title: "Analytics",
-        summary: "Sales, conversion, delivered rate and returns by city and courier.",
+        summary: "Live visitors, traffic, sales, returns and the profit on every order.",
         group: "Manage",
         priority: 0.8,
         changeFrequency: "monthly",
