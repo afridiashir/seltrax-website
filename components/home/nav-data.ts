@@ -16,6 +16,7 @@ import {
     Scale,
     ShieldCheck,
     Smartphone,
+    Sparkles,
     Trophy,
     Truck,
     Users,
@@ -47,7 +48,7 @@ export const NAV: NavItem[] = [
             { title: "Compare", desc: "Seltrax next to Shopify and WooCommerce.", href: "/compare", icon: Scale, image: "/photos/desk.jpg" },
             { title: "Move your shop", desc: "Bring your products, customers and orders.", href: "/migrate", icon: ArrowLeftRight, image: "/photos/parcels.jpg" },
         ],
-        news: { title: "Connect your store with any AI", href: "/#connect-ai" },
+        news: { title: "Run your store with AI", href: "/ai" },
     },
     {
         label: "Product",
@@ -88,6 +89,7 @@ export const NAV: NavItem[] = [
                 links: [
                     { title: "Migrate from Shopify / Woo", desc: "Bring products, customers, orders and SEO across — no downtime.", href: "/migrate", icon: ArrowLeftRight },
                     { title: "Integrations", desc: "Couriers, Meta and TikTok pixels, Google Analytics, WhatsApp and more.", href: "/integrations", icon: PlugZap },
+                    { title: "Run your store with AI", desc: "Ask Claude to change your pages, products and prices.", href: "/ai", icon: Sparkles },
                     { title: "Launch in minutes", desc: "No hosting, theme or plugins — sign up, add a product, publish.", href: "/launch", icon: Rocket },
                 ],
             },

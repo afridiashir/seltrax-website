@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import Image from "next/image"
+import Link from "next/link"
 import { ArrowUp, Check, CircleCheck, Copy, Zap } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { REGISTER_URL } from "@/lib/config"
@@ -100,7 +101,11 @@ export function ConnectAI() {
                         </div>
                         <p className="min-h-[126px] break-words px-[18px] py-[17px] text-[13.5px] leading-[19px]">{text}</p>
                     </div>
-                    <p className="mt-3 max-w-[438px] text-[12.5px] leading-[18px] text-ink-subtle">Works with any AI app that accepts custom connectors (MCP). Some of them ask for a paid plan.</p>
+                    <p className="mt-3 max-w-[438px] text-[12.5px] leading-[18px] text-ink-subtle">Works with any AI app that accepts custom connectors (MCP). Some of them ask for a paid plan.{" "}
+                        <Link href="/ai" className="font-medium text-ink underline underline-offset-4 hover:no-underline">
+                            See what it can do
+                        </Link>
+                    </p>
                     <div className="mt-6 flex flex-wrap gap-2">
                         <ButtonLink href={REGISTER_URL}>Create your store</ButtonLink>
                         <ButtonLink href={DEMO_URL} external light>

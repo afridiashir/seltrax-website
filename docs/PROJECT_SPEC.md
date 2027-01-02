@@ -70,7 +70,7 @@ app/
   fonts/                  Cal Sans and Nunito with their licences; the two .ttf files are only for the share image
   page.tsx                Homepage
   (products)/             Route group (no URL segment) for product/feature pages
-    analytics/ cash-on-delivery/ checkout/ courier-dispatch/ designs/
+    ai/ analytics/ cash-on-delivery/ checkout/ courier-dispatch/ designs/
     integrations/ integrations/[slug]/ launch/ migrate/ mobile-app/
     mobile-first/ orders/ page-builder/ page-speed/ staff-accounts/
   about/ blog/ case-studies/ compare/ help/ help/[slug]/ pricing/ reviews/
@@ -191,6 +191,7 @@ Mega menus open when a mouse hovers and close 160 ms after it leaves. A tap or t
 | `/page-speed` | Faster load times | Load race in the hero; revenue Calculator |
 | `/page-builder` | Build any page from sections | LiveBuilder |
 | `/cash-on-delivery` | Cash on delivery, start to finish | CODHero (working Board: an order moves New → To ship → On the way → Delivered → Paid) → Ask (the customer's answer wired to order, stock, courier) → BookAll (bulk booking) → Follows (courier status; refusal alerts marked coming soon) → Collect (cash still to collect per courier) → CODFAQ. Copies the admin's orders list |
+| `/ai` | Run your store with AI (the Claude connector) | AIHero (pick a request in a sample Claude chat, wired to a store that changes) → Lands (what each request makes in the admin; what Claude can't reach) → PutBack (restore a design backup; prices stay) → Connect (three joined steps) → AIFAQ. Claims follow the tools in the product's `apps/api/src/modules/mcp` |
 | `/courier-dispatch` | TCS / Leopards / M&P booking | Dispatch console; LabelPreview; Tracking timeline |
 | `/checkout` | One-page, phone-first checkout | FieldConfigurator (required/optional/hidden) |
 | `/orders` | COD-staged order inbox | OrdersInbox |

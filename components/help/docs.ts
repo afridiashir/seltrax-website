@@ -30,7 +30,7 @@ export const sections: { key: string; title: string; articles: string[] }[] = [
     { key: "start", title: "Getting started", articles: ["welcome", "create-your-store", "add-your-first-product", "choose-a-design", "publish-your-store"] },
     { key: "selling", title: "Selling & orders", articles: ["set-up-cash-on-delivery", "customise-checkout-fields", "manage-orders", "confirm-orders"] },
     { key: "shipping", title: "Shipping", articles: ["connect-a-courier", "book-couriers-and-print-labels", "tracking-and-returns"] },
-    { key: "store", title: "Store & design", articles: ["page-builder-basics", "connect-your-domain"] },
+    { key: "store", title: "Store & design", articles: ["page-builder-basics", "connect-your-domain", "connect-claude"] },
     { key: "growth", title: "Growth", articles: ["analytics-overview", "connect-marketing-tools", "connect-tiktok"] },
     { key: "account", title: "Team & account", articles: ["add-staff-accounts", "use-the-mobile-app", "migrate-your-store"] },
 ]
@@ -107,6 +107,23 @@ export const articles: Article[] = [
             { type: "note", tone: "tip", text: "You can keep using the free store address, or connect your own domain at any time." },
         ],
         related: { label: "Connect your domain", href: "/help/connect-your-domain" },
+    },
+    {
+        slug: "connect-claude",
+        title: "Connect your store to Claude",
+        summary: "Add Seltrax as a connector in Claude, then ask for changes in your own words.",
+        minutes: 3,
+        body: [
+            { type: "p", text: "Once connected, Claude can change your pages, design and menus, and add or edit products and collections. It can't see your orders, customers, couriers, billing or settings." },
+            { type: "h2", text: "Connect it" },
+            { type: "steps", items: ["In Claude, open Settings → Connectors and choose Add custom connector.", "Name it Seltrax and paste https://api.seltrax.com/mcp", "Choose Connect and sign in to Seltrax.", "Pick the store and choose Allow access. Only the store's owner and admins can do this."] },
+            { type: "note", tone: "warn", text: "Changes to your live pages and products show on your store straight away. A deleted product can't be brought back." },
+            { type: "h2", text: "Put a design back" },
+            { type: "p", text: "A copy of your design is saved before Claude's first design change in each session. To go back to it, open Website and choose Restore a previous design. Products and prices aren't part of the copy." },
+            { type: "h2", text: "Disconnect" },
+            { type: "p", text: "Open Settings → Connected apps and choose Disconnect. Claude loses access to the store at once." },
+        ],
+        related: { label: "Run your store with AI", href: "/ai" },
     },
     {
         slug: "set-up-cash-on-delivery",

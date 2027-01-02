@@ -2,14 +2,15 @@
 
 import * as React from "react"
 import Image from "next/image"
-import { AnimatePresence, motion } from "framer-motion"
+import { motion } from "framer-motion"
 import { Boxes, ChartNoAxesColumn, Check, ClipboardList, MapPinned, Printer, Truck, Undo2 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { REGISTER_URL } from "@/lib/config"
 import { rs } from "@/components/analytics/chart"
 import { HomeNavbar } from "@/components/home/navbar"
-import { ButtonLink, Container, Reveal, SectionBadge, h2Class, leadClass, sectionClass } from "@/components/home/ui"
+import { ButtonLink, Container, Reveal, leadClass, sectionClass } from "@/components/home/ui"
 import { Wires } from "@/components/home/wires"
+import { FAQ, Heading, Results, Stem, Swap, type Tone } from "@/components/home/connected"
 import { Board } from "./board"
 
 /* ---- Hero ---------------------------------------------------------------- */
@@ -21,9 +22,9 @@ export function CODHero() {
             <Container className="pb-8 pt-12 sm:pt-16 lg:pt-[84px]">
                 <div className="text-center">
                     <h1 className="text-[clamp(31px,9.2vw,56px)] leading-[1.06] lg:text-[68px]">
-                        From &ldquo;yes, send it&rdquo;
+                        Built for
                         <br />
-                        to cash in hand.
+                        cash on delivery.
                     </h1>
                     <p className={cn(leadClass, "mx-auto mt-4 max-w-[620px] text-balance")}>Confirm the order, book the courier, follow the parcel and see what&apos;s left to collect. One screen, no courier portals.</p>
                     <div className="mt-6 flex flex-wrap justify-center gap-2">
@@ -38,59 +39,6 @@ export function CODHero() {
                 </div>
             </Container>
         </section>
-    )
-}
-
-/* ---- Small shared pieces --------------------------------------------------- */
-
-function Heading({ badge, lines, children }: { badge: string; lines: [string, string]; children?: React.ReactNode }) {
-    return (
-        <Reveal>
-            <SectionBadge>{badge}</SectionBadge>
-            <h2 className={h2Class}>
-                {lines[0]}
-                <br />
-                {lines[1]}
-            </h2>
-            {children && <p className={cn(leadClass, "mx-auto mt-4 max-w-[620px] text-balance text-center")}>{children}</p>}
-        </Reveal>
-    )
-}
-
-const Stem = () => <span aria-hidden className="mx-auto h-8 w-[2px] bg-ink lg:hidden" />
-
-/* Text that slides when it changes. */
-function Swap({ id, className, children }: { id: string; className?: string; children: React.ReactNode }) {
-    return (
-        <AnimatePresence mode="popLayout" initial={false}>
-            <motion.span key={id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.2 }} className={cn("block", className)}>
-                {children}
-            </motion.span>
-        </AnimatePresence>
-    )
-}
-
-type Tone = "good" | "bad" | "wait"
-const tones: Record<Tone, string> = { good: "text-[#0b6b3a]", bad: "text-[#c0362c]", wait: "text-[#a35b00]" }
-
-function Results({ items }: { items: { icon: React.ElementType; name: string; value: string; note: string; tone: Tone }[] }) {
-    return (
-        <ul className="grid auto-rows-fr grid-cols-1 gap-2 lg:gap-0">
-            {items.map((r) => (
-                <li key={r.name} className="lg:py-[6px]">
-                    <div className="flex h-full min-h-[112px] items-center gap-4 rounded-[20px] border border-line bg-white px-5 py-4 shadow-key sm:px-6">
-                        <r.icon className="h-6 w-6 shrink-0" strokeWidth={1.7} aria-hidden />
-                        <div className="min-w-0 flex-1" aria-live="polite">
-                            <p className="text-[14px] leading-[19px] text-ink-subtle">{r.name}</p>
-                            <Swap id={r.value}>
-                                <b className={cn("block text-[19px] font-semibold leading-[26px]", tones[r.tone])}>{r.value}</b>
-                                <span className="block text-[14px] leading-[19px] text-ink-subtle">{r.note}</span>
-                            </Swap>
-                        </div>
-                    </div>
-                </li>
-            ))}
-        </ul>
     )
 }
 
@@ -423,35 +371,5 @@ const faqs = [
 ]
 
 export function CODFAQ() {
-    const [open, setOpen] = React.useState<number | null>(0)
-    return (
-        <Container>
-            <section className="pb-16 lg:pb-24">
-                <Reveal className="mx-auto max-w-[760px]">
-                    <SectionBadge>FAQ</SectionBadge>
-                    <h2 className={h2Class}>Questions about cash on delivery</h2>
-                    <ul className="mt-8 rounded-2xl border border-line bg-white px-5 shadow-card lg:px-7">
-                        {faqs.map((f, i) => {
-                            const on = open === i
-                            return (
-                                <li key={f.q} className={cn(i > 0 && "border-t border-line-soft")}>
-                                    <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : i)} className="flex w-full items-start gap-3 py-4 text-left text-[15px] font-medium transition-colors hover:text-ink-muted">
-                                        <span className="flex-1">{f.q}</span>
-                                        <span aria-hidden className="mt-0.5 text-[18px] leading-none text-ink-subtle transition-transform" style={{ transform: on ? "rotate(45deg)" : "none" }}>+</span>
-                                    </button>
-                                    <AnimatePresence initial={false}>
-                                        {on && (
-                                            <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25 }} className="overflow-hidden">
-                                                <p className="pb-5 pr-6 text-[15px] leading-relaxed text-ink-muted">{f.a}</p>
-                                            </motion.div>
-                                        )}
-                                    </AnimatePresence>
-                                </li>
-                            )
-                        })}
-                    </ul>
-                </Reveal>
-            </section>
-        </Container>
-    )
+    return <FAQ title="Questions about cash on delivery" items={faqs} />
 }

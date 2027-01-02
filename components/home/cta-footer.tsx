@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Banknote, BarChart3, LayoutTemplate, Package, Palette, PlugZap, ShieldCheck, Smartphone, Truck, Users, type LucideIcon } from "lucide-react"
+import { Banknote, BarChart3, LayoutTemplate, Package, Palette, PlugZap, ShieldCheck, Smartphone, Sparkles, Truck, Users, type LucideIcon } from "lucide-react"
 import { LOGIN_URL, REGISTER_URL } from "@/lib/config"
 import { cn } from "@/lib/utils"
 import { DEMO_URL } from "./nav-data"
@@ -22,6 +22,7 @@ const columns: { title: string; links: FooterLink[] }[][] = [
                 { name: "Staff accounts", href: "/staff-accounts", icon: Users },
                 { name: "Mobile app", href: "/mobile-app", icon: Smartphone },
                 { name: "Integrations", href: "/integrations", icon: PlugZap },
+                { name: "Run it with AI", href: "/ai", icon: Sparkles },
             ],
         },
     ],

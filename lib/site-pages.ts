@@ -52,6 +52,14 @@ export const sitePages: SitePage[] = [
         changeFrequency: "monthly",
     },
     {
+        path: "/ai",
+        title: "Run your store with AI",
+        summary: "Connect your store to Claude and ask for changes to pages, products, prices and menus.",
+        group: "Grow",
+        priority: 0.8,
+        changeFrequency: "monthly",
+    },
+    {
         path: "/launch",
         title: "Launch in minutes",
         summary: "No hosting, theme or plugins — sign up, add a product, publish.",
