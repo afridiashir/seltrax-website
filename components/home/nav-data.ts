@@ -19,6 +19,7 @@ import {
     Sparkles,
     Trophy,
     Truck,
+    Undo2,
     Users,
     Activity,
     type LucideIcon,
@@ -29,8 +30,8 @@ export const DEMO_URL = "https://calendar.app.google/gBGzD46JoktRZFa78"
 
 export type NavLink = { title: string; desc: string; href: string; icon: LucideIcon; external?: boolean }
 export type NavGroup = { label: string; blurb: string; links: NavLink[] }
-/* A card in the first menu: a large one with a drawing (`art`), or a smaller one with a photo. */
-export type NavCard = NavLink & { art?: "orders" | "app"; image?: string; isNew?: boolean }
+/* A card in the first menu: a large one with a drawing (`art`), or a smaller one with a photo, which can have a `phone` in front. */
+export type NavCard = NavLink & { art?: "orders" | "ai"; image?: string; phone?: string; isNew?: boolean }
 export type NavItem =
     | { label: string; kind: "cards"; cards: NavCard[]; news: { title: string; href: string } }
     | { label: string; kind: "mega"; groups: NavGroup[]; cta: { title: string; desc: string; href: string; label: string } }
@@ -43,12 +44,12 @@ export const NAV: NavItem[] = [
         kind: "cards",
         cards: [
             { title: "Cash on delivery", desc: "Confirm the order, book the courier and see what's left to collect.", href: "/cash-on-delivery", icon: Banknote, art: "orders" },
-            { title: "Mobile app", desc: "Your orders and sales on your Android phone.", href: "/mobile-app", icon: Smartphone, art: "app" },
-            { title: "Ready-made designs", desc: "Pick a design for what you sell.", href: "/designs", icon: Palette, image: "/photos/shop.jpg", isNew: true },
-            { title: "Compare", desc: "Seltrax next to Shopify and WooCommerce.", href: "/compare", icon: Scale, image: "/photos/desk.jpg" },
-            { title: "Move your shop", desc: "Bring your products, customers and orders.", href: "/migrate", icon: ArrowLeftRight, image: "/photos/parcels.jpg" },
+            { title: "Run your store with AI", desc: "Ask Claude to change a page, a price or a menu.", href: "/ai", icon: Sparkles, art: "ai", isNew: true },
+            { title: "Win back lost orders", desc: "Send the cart to people who left at checkout.", href: "/win-back", icon: Undo2, image: "/photos/shawl.jpg", isNew: true },
+            { title: "Your real profit", desc: "What's left on every order after costs.", href: "/analytics", icon: BarChart3, image: "/photos/desk.jpg" },
+            { title: "Mobile app", desc: "Your orders and sales on your Android phone.", href: "/mobile-app", icon: Smartphone, image: "/photos/lake.jpg", phone: "/screens/app-home.webp" },
         ],
-        news: { title: "Run your store with AI", href: "/ai" },
+        news: { title: "Pick a ready-made design for what you sell", href: "/designs" },
     },
     {
         label: "Product",
@@ -71,6 +72,7 @@ export const NAV: NavItem[] = [
                     { title: "Cash on Delivery", desc: "Confirm, book the courier, follow the parcel and see what's left to collect.", href: "/cash-on-delivery", icon: Banknote },
                     { title: "Courier dispatch", desc: "Book TCS, Leopards and M&P from the order, labels, pickup and tracking.", href: "/courier-dispatch", icon: Truck },
                     { title: "Checkout", desc: "One page, phone-first — require, make optional or hide any field.", href: "/checkout", icon: ShieldCheck },
+                    { title: "Win back lost orders", desc: "See who left at checkout and send them their cart on WhatsApp.", href: "/win-back", icon: Undo2 },
                     { title: "Orders", desc: "One inbox in COD stages — bulk actions, customer history, automation.", href: "/orders", icon: Package },
                 ],
             },

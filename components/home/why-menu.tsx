@@ -3,8 +3,9 @@ import Image from "next/image"
 import { ArrowRight, Check, Search, Zap } from "lucide-react"
 import { cn } from "@/lib/utils"
 import type { NavCard, NavItem } from "./nav-data"
+import { KurtaArt } from "./product-art"
 
-const arts: Record<NonNullable<NavCard["art"]>, () => ReactNode> = { orders: OrdersArt, app: AppArt }
+const arts: Record<NonNullable<NavCard["art"]>, () => ReactNode> = { orders: OrdersArt, ai: AIArt }
 
 /* The first menu: two large cards, three smaller ones and a line of news. */
 export function CardsPanel({ item, onNavigate }: { item: Extract<NavItem, { kind: "cards" }>; onNavigate: () => void }) {
@@ -19,6 +20,11 @@ export function CardsPanel({ item, onNavigate }: { item: Extract<NavItem, { kind
                                 <span aria-hidden className={cn("relative block overflow-hidden rounded-[12px] bg-[#f1f2f4]", card.art ? "h-[126px]" : "h-[112px] shadow-key")}>
                                     {Art && <Art />}
                                     {card.image && <Image src={card.image} alt="" fill sizes="230px" className="object-cover" />}
+                                    {card.phone && (
+                                        <span className="absolute left-1/2 top-3.5 block h-[200px] w-[96px] -translate-x-1/2 overflow-hidden rounded-[16px] border-[3px] border-black bg-white">
+                                            <Image src={card.phone} alt="" width={90} height={195} className="h-auto w-full" />
+                                        </span>
+                                    )}
                                 </span>
                                 <span className="mt-3 flex items-center gap-2 text-[14px] font-medium leading-[18px]">
                                     {card.title}
@@ -86,42 +92,35 @@ function OrdersArt() {
     )
 }
 
-const orders = [
-    ["Order #1042", "Hina Raza", "Rs 4,999"],
-    ["Order #1041", "Usman Tariq", "Rs 4,450"],
-]
-
-/* The mobile app: its home screen, a notification and the latest orders. */
-function AppArt() {
+/* A request to Claude, and the shop it changed. */
+function AIArt() {
     return (
-        <span className="absolute inset-0 text-[7.5px]">
-            <span className="absolute left-4 top-2.5 block h-[300px] w-[132px] overflow-hidden rounded-[21px] border-[4px] border-black bg-white">
-                <Image src="/screens/app-home.webp" alt="" width={124} height={269} className="h-auto w-full" />
-            </span>
-            <span className="absolute left-[162px] right-4 top-3 flex items-center gap-2 rounded-[10px] bg-white p-1.5 shadow-key">
-                <span className="grid h-5 w-5 shrink-0 place-items-center rounded-[6px] bg-[#E6F4FE]">
-                    <Zap className="h-2.5 w-2.5" color="#2F5FDF" fill="#2F5FDF" />
-                </span>
-                <span className="min-w-0 flex-1 leading-[10px]">
-                    <span className="flex justify-between gap-1">
-                        <b className="truncate font-semibold">New order</b>
-                        <span className="text-[6.5px] text-ink-subtle">now</span>
+        <span className="absolute inset-0 text-[8px]">
+            <span className="absolute left-4 top-4 w-[148px] rounded-[10px] bg-white p-2 leading-[11px] shadow-key">
+                <span className="flex items-center gap-1.5">
+                    <Image src="/integrations/marks/claude.svg" alt="" width={12} height={12} />
+                    <b className="font-semibold">Claude</b>
+                    <span className="ml-auto flex items-center gap-1 text-[7px] text-ink-subtle">
+                        <span className="h-1 w-1 rounded-full bg-[#0F9D58]" /> Connected
                     </span>
-                    <span className="block truncate text-[7px] text-ink-subtle">Order #1042, Rs 4,999</span>
                 </span>
+                <span className="ml-auto mt-2 block w-fit rounded-[7px] rounded-br-[2px] bg-sunken px-2 py-1">Add a winter sale banner.</span>
+                <span className="mt-2 flex items-center gap-1 text-ink-subtle">
+                    <Check className="h-2 w-2 text-[#0b6b3a]" strokeWidth={4} /> Saved your design
+                </span>
+                <span className="mt-1 block">Done. It&apos;s live on your store.</span>
             </span>
-            <span className="absolute left-[162px] right-4 top-[50px] rounded-[10px] bg-white px-2 pb-1 pt-1.5 leading-[10px] shadow-key">
-                <b className="font-semibold">Latest orders</b>
-                {orders.map(([no, name, total]) => (
-                    <span key={no} className="mt-1 flex items-center gap-1.5 border-t border-line-soft pt-1">
-                        <span className="h-[18px] w-[1.5px] shrink-0 rounded-full bg-[#2B7FFF]" />
-                        <span className="min-w-0 flex-1">
-                            <b className="block truncate font-semibold">{no}</b>
-                            <span className="block truncate text-[6.5px] text-ink-subtle">{name}</span>
+            <span className="absolute left-[164px] top-[56px] h-[1.5px] w-[22px] bg-ink" />
+            <span className="absolute left-[186px] right-[-14px] top-4 block h-[150px] overflow-hidden rounded-[9px] bg-white shadow-key">
+                <span className="block bg-[#84344A] py-[3px] text-center text-[7.5px] font-medium text-white">Winter sale, 20% off</span>
+                <span className="block px-2.5 py-1.5 font-semibold">Mehr Studio</span>
+                <span className="grid grid-cols-2 gap-1.5 px-2.5">
+                    {(["maroon", "indigo"] as const).map((t) => (
+                        <span key={t} className="block rounded-[6px] bg-[#f4f2ef] py-1">
+                            <KurtaArt tone={t} className="mx-auto h-[52px]" />
                         </span>
-                        <span className="shrink-0 text-[7px]">{total}</span>
-                    </span>
-                ))}
+                    ))}
+                </span>
             </span>
         </span>
     )

@@ -110,6 +110,14 @@ export const sitePages: SitePage[] = [
         changeFrequency: "monthly",
     },
     {
+        path: "/win-back",
+        title: "Win back lost orders",
+        summary: "See who left at checkout and send them their cart on WhatsApp, ready to order.",
+        group: "Selling",
+        priority: 0.8,
+        changeFrequency: "monthly",
+    },
+    {
         path: "/courier-dispatch",
         title: "Courier dispatch",
         summary: "Book TCS, Leopards and M&P from the order, with labels, pickup and tracking.",

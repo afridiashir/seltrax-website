@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Banknote, BarChart3, LayoutTemplate, Package, Palette, PlugZap, ShieldCheck, Smartphone, Sparkles, Truck, Users, type LucideIcon } from "lucide-react"
+import { Banknote, BarChart3, LayoutTemplate, Package, Palette, PlugZap, ShieldCheck, Smartphone, Sparkles, Truck, Undo2, Users, type LucideIcon } from "lucide-react"
 import { LOGIN_URL, REGISTER_URL } from "@/lib/config"
 import { cn } from "@/lib/utils"
 import { DEMO_URL } from "./nav-data"
@@ -18,6 +18,7 @@ const columns: { title: string; links: FooterLink[] }[][] = [
                 { name: "Orders", href: "/orders", icon: Package },
                 { name: "Cash on Delivery", href: "/cash-on-delivery", icon: Banknote },
                 { name: "Courier dispatch", href: "/courier-dispatch", icon: Truck },
+                { name: "Win back orders", href: "/win-back", icon: Undo2 },
                 { name: "Analytics", href: "/analytics", icon: BarChart3 },
                 { name: "Staff accounts", href: "/staff-accounts", icon: Users },
                 { name: "Mobile app", href: "/mobile-app", icon: Smartphone },

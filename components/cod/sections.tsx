@@ -3,7 +3,7 @@
 import * as React from "react"
 import Image from "next/image"
 import { motion } from "framer-motion"
-import { Boxes, ChartNoAxesColumn, Check, ClipboardList, MapPinned, Printer, Truck, Undo2 } from "lucide-react"
+import { Boxes, ChartNoAxesColumn, Check, ClipboardList, Eye, MapPinned, PackageCheck, Printer, ShoppingCart, Truck, Undo2 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { REGISTER_URL } from "@/lib/config"
 import { rs } from "@/components/analytics/chart"
@@ -354,6 +354,66 @@ export function Collect() {
                     </div>
                 </Reveal>
                 <p className="mx-auto mt-5 max-w-[640px] text-balance text-center text-[14px] leading-[20px] text-ink-subtle">The courier pays you directly, and Seltrax takes no cut. You mark an order as paid when the money reaches you.</p>
+            </Container>
+        </section>
+    )
+}
+
+/* ---- The ads hear about it ------------------------------------------------------ */
+
+const Mark = (src: string) =>
+    function PixelMark() {
+        return <Image src={`/integrations/marks/${src}`} alt="" width={28} height={28} className="h-7 w-7 shrink-0 object-contain" />
+    }
+const pixels = [
+    { icon: Mark("meta.svg"), name: "Meta (Facebook, Instagram)" },
+    { icon: Mark("tiktok.svg"), name: "TikTok" },
+    { icon: Mark("google-analytics.svg"), name: "Google Analytics" },
+]
+/* Event names as the store's pixel scripts send them: Meta, TikTok, Google Analytics. */
+const shopper: { icon: React.ElementType; does: string; note: string; events: [string, string, string] }[] = [
+    { icon: Eye, does: "Looks at the shawl", note: "Winter shawl, Rs 4,999", events: ["ViewContent", "ViewContent", "view_item"] },
+    { icon: ShoppingCart, does: "Adds it to the cart", note: "Winter shawl, Rs 4,999", events: ["AddToCart", "AddToCart", "add_to_cart"] },
+    { icon: ClipboardList, does: "Starts checkout", note: "1 item, Rs 4,999", events: ["InitiateCheckout", "InitiateCheckout", "begin_checkout"] },
+    { icon: Check, does: "Places the order", note: "Cash on delivery, Rs 4,999", events: ["Purchase", "CompletePayment", "purchase"] },
+    // Still being built in the product (January 2027): put its real event names here once it ships.
+    { icon: PackageCheck, does: "Takes or refuses the parcel", note: "Delivered, or on its way back", events: ["Delivered or returned", "Delivered or returned", "Delivered or returned"] },
+]
+
+export function Pixels() {
+    const [i, setI] = React.useState(3)
+    const now = shopper[i]
+    return (
+        <section className={cn(sectionClass, "pt-0 sm:pt-0 lg:pt-0")}>
+            <Container>
+                <Heading badge="Advertise" lines={["Your ads learn", "from your orders."]}>
+                    Connect your pixels once. Seltrax tells them what each shopper does, so your ads can look for more people who order.
+                </Heading>
+                <Reveal delay={0.08} className="mt-9 grid grid-cols-1 lg:mt-[50px] lg:grid-cols-[430px_110px_minmax(0,1fr)]">
+                    <div className="self-center rounded-[26px] border border-ink bg-white p-4 shadow-float sm:p-5">
+                        <p className="px-1.5 pb-4">
+                            <b className="block text-[16px] font-semibold leading-[21px]">A shopper on your store</b>
+                            <span className="text-[13px] text-ink-subtle">Came from one of your ads</span>
+                        </p>
+                        <div role="group" aria-label="What the shopper does" className="space-y-2">
+                            {shopper.map((s, k) => (
+                                <button key={s.does} type="button" aria-pressed={k === i} onClick={() => setI(k)} className={cn("flex w-full items-center gap-3 rounded-[16px] border px-3.5 py-3 text-left transition-colors", k === i ? "border-ink bg-surface" : "border-line hover:border-[#a9adb6]")}>
+                                    <span className={cn("grid h-9 w-9 shrink-0 place-items-center rounded-full transition-colors", k === i ? "bg-ink text-white" : "bg-sunken")}>
+                                        <s.icon className="h-4 w-4" aria-hidden />
+                                    </span>
+                                    <span className="min-w-0 flex-1">
+                                        <b className="block text-[15px] font-semibold leading-[20px]">{s.does}</b>
+                                        <span className="block text-[13px] leading-[18px] text-ink-subtle">{s.note}</span>
+                                    </span>
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+                    <Wires key={i} count={3} rows="right" out />
+                    <Stem />
+                    <Results items={pixels.map((p, k) => ({ ...p, value: now.events[k], note: "With the product and its price", tone: "good" }))} />
+                </Reveal>
+                <p className="mx-auto mt-5 max-w-[640px] text-balance text-center text-[14px] leading-[20px] text-ink-subtle">Delivered and returned parcels count too, so your ads can look for people who accept their parcels.</p>
             </Container>
         </section>
     )

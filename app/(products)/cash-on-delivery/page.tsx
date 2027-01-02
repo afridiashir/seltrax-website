@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Ask, BookAll, CODFAQ, CODHero, Collect, Follows } from "@/components/cod/sections";
+import { Ask, BookAll, CODFAQ, CODHero, Collect, Follows, Pixels } from "@/components/cod/sections";
 import { CTAFooter } from "@/components/home/cta-footer";
 
 export const metadata: Metadata = {
@@ -17,6 +17,7 @@ export default function CashOnDeliveryPage() {
       <BookAll />
       <Follows />
       <Collect />
+      <Pixels />
       <CODFAQ />
       <CTAFooter />
     </main>
