@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { CostCompare, Roles, StaffComparison, StaffDetails, StaffFAQ, StaffHero, StaffSpec, TeamBuilder } from "@/components/staff/sections";
+import { Joins, Leaves, Levels, RoleMaker, StaffFAQ, StaffHero } from "@/components/staff/sections";
 import { CTAFooter } from "@/components/home/cta-footer";
 
 export const metadata: Metadata = {
-  title: "Staff Accounts — unlimited, and free | Seltrax",
+  title: "Staff accounts: a login for everyone on your team | Seltrax",
   description:
-    "Add your whole team at no extra cost. Unlimited staff accounts with role presets, per-area permissions, hidden revenue, an activity log and instant access removal — all inside Rs 1,999/month.",
+    "Give each person their own login, choose which parts of your store they can open, and remove them in one click. Unlimited staff accounts, included in the Seltrax plan.",
   alternates: { canonical: "/staff-accounts" },
 };
 
@@ -13,12 +13,10 @@ export default function StaffAccountsPage() {
   return (
     <main className="min-h-screen bg-canvas text-ink">
       <StaffHero />
-      <TeamBuilder />
-      <CostCompare />
-      <Roles />
-      <StaffDetails />
-      <StaffSpec />
-      <StaffComparison />
+      <RoleMaker />
+      <Joins />
+      <Leaves />
+      <Levels />
       <StaffFAQ />
       <CTAFooter />
     </main>

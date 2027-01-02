@@ -41,7 +41,7 @@ export const NAV: NavItem[] = [
         label: "Why Seltrax",
         kind: "cards",
         cards: [
-            { title: "Cash on delivery", desc: "Confirm the order, book the courier and track the cash, all in one place.", href: "/cash-on-delivery", icon: Banknote, art: "orders" },
+            { title: "Cash on delivery", desc: "Confirm the order, book the courier and see what's left to collect.", href: "/cash-on-delivery", icon: Banknote, art: "orders" },
             { title: "Mobile app", desc: "Your orders and sales on your Android phone.", href: "/mobile-app", icon: Smartphone, art: "app" },
             { title: "Ready-made designs", desc: "Pick a design for what you sell.", href: "/designs", icon: Palette, image: "/photos/shop.jpg", isNew: true },
             { title: "Compare", desc: "Seltrax next to Shopify and WooCommerce.", href: "/compare", icon: Scale, image: "/photos/desk.jpg" },
@@ -67,7 +67,7 @@ export const NAV: NavItem[] = [
                 label: "Selling",
                 blurb: "Built for how Pakistan buys — cash on delivery first.",
                 links: [
-                    { title: "Cash on Delivery", desc: "Confirmation, courier booking, tracking, returns and remittance — built in.", href: "/cash-on-delivery", icon: Banknote },
+                    { title: "Cash on Delivery", desc: "Confirm, book the courier, follow the parcel and see what's left to collect.", href: "/cash-on-delivery", icon: Banknote },
                     { title: "Courier dispatch", desc: "Book TCS, Leopards and M&P from the order, labels, pickup and tracking.", href: "/courier-dispatch", icon: Truck },
                     { title: "Checkout", desc: "One page, phone-first — require, make optional or hide any field.", href: "/checkout", icon: ShieldCheck },
                     { title: "Orders", desc: "One inbox in COD stages — bulk actions, customer history, automation.", href: "/orders", icon: Package },
@@ -78,7 +78,7 @@ export const NAV: NavItem[] = [
                 blurb: "Run the business from the dashboard — or your phone.",
                 links: [
                     { title: "Analytics", desc: "Live visitors, sales, returns and the profit on every order.", href: "/analytics", icon: BarChart3 },
-                    { title: "Staff accounts", desc: "Unlimited team logins with per-area permissions — at no extra cost.", href: "/staff-accounts", icon: Users },
+                    { title: "Staff accounts", desc: "A login for each person, open only to the areas you choose. No limit, no extra cost.", href: "/staff-accounts", icon: Users },
                     { title: "Mobile app", desc: "Live sales and orders wherever you are.", href: "/mobile-app", icon: Smartphone },
                 ],
             },

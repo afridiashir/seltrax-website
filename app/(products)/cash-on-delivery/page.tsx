@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { CODComparison, CODFAQ, CODHero, Defences, Flow, Reconciliation, WhyCOD } from "@/components/cod/sections";
+import { Ask, BookAll, CODFAQ, CODHero, Collect, Follows } from "@/components/cod/sections";
 import { CTAFooter } from "@/components/home/cta-footer";
 
 export const metadata: Metadata = {
-  title: "Cash on Delivery, done properly — Seltrax",
+  title: "Cash on delivery, from confirmation to cash | Seltrax",
   description:
-    "COD built in, not bolted on: phone-first checkout, confirmation before dispatch, one-click TCS / Leopards / M&P booking, tracking, returns handling and remittance reconciliation.",
+    "Confirm orders on WhatsApp, book TCS, Leopards, M&P and more in one go, follow every parcel, and see which delivered orders you still have to be paid for.",
   alternates: { canonical: "/cash-on-delivery" },
 };
 
@@ -13,11 +13,10 @@ export default function CashOnDeliveryPage() {
   return (
     <main className="min-h-screen bg-canvas text-ink">
       <CODHero />
-      <WhyCOD />
-      <Flow />
-      <Defences />
-      <Reconciliation />
-      <CODComparison />
+      <Ask />
+      <BookAll />
+      <Follows />
+      <Collect />
       <CODFAQ />
       <CTAFooter />
     </main>

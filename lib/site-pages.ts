@@ -96,7 +96,7 @@ export const sitePages: SitePage[] = [
     {
         path: "/cash-on-delivery",
         title: "Cash on delivery",
-        summary: "Confirmation, courier booking, tracking, returns and remittance — built in.",
+        summary: "Confirm orders, book couriers in one go, follow every parcel and see what's left to collect.",
         group: "Selling",
         priority: 0.8,
         changeFrequency: "monthly",
@@ -137,7 +137,7 @@ export const sitePages: SitePage[] = [
     {
         path: "/staff-accounts",
         title: "Staff accounts",
-        summary: "Unlimited team logins with per-area permissions — at no extra cost.",
+        summary: "A login for each person, open only to the areas you choose. No limit, no extra cost.",
         group: "Manage",
         priority: 0.8,
         changeFrequency: "monthly",

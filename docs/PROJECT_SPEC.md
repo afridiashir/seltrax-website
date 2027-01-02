@@ -190,12 +190,12 @@ Mega menus open when a mouse hovers and close 160 ms after it leaves. A tap or t
 | `/mobile-first` | 360px-first storefronts | DeviceSimulator |
 | `/page-speed` | Faster load times | Load race in the hero; revenue Calculator |
 | `/page-builder` | Build any page from sections | LiveBuilder |
-| `/cash-on-delivery` | COD order lifecycle | Lifecycle hero; Reconciliation board |
+| `/cash-on-delivery` | Cash on delivery, start to finish | CODHero (working Board: an order moves New → To ship → On the way → Delivered → Paid) → Ask (the customer's answer wired to order, stock, courier) → BookAll (bulk booking) → Follows (courier status; refusal alerts marked coming soon) → Collect (cash still to collect per courier) → CODFAQ. Copies the admin's orders list |
 | `/courier-dispatch` | TCS / Leopards / M&P booking | Dispatch console; LabelPreview; Tracking timeline |
 | `/checkout` | One-page, phone-first checkout | FieldConfigurator (required/optional/hidden) |
 | `/orders` | COD-staged order inbox | OrdersInbox |
 | `/analytics` | Live View, Traffic, dashboard and reports, as they are in the admin | AnalyticsHero (interactive Dashboard; a picked figure lights up its source) → OneOrder (order #1042 through Live View, Traffic, dashboard, reports) → IfItComesBack (delivered/returned switch wired to 4 figures) → Reports (all 29, `reports-data.ts`) → OnYourPhone → AnalyticsFAQ |
-| `/staff-accounts` | Unlimited staff, per-area permissions | TeamBuilder; per-seat CostCompare |
+| `/staff-accounts` | Unlimited staff, roles made of areas | StaffHero (pick a person, see their admin; locked pages show the real no-access note) → RoleMaker (ticks wired to two people with the role) → Joins (new or existing account) → Leaves → Levels (owner, admin, staff) → StaffFAQ. `components/staff/admin-view.tsx` copies the admin's areas and sidebar rules; Point of sale is left out on purpose |
 | `/mobile-app` | Android app | AppHero (working phone wired to 8 parts) → OneOrder (order #1042, the phone follows the scroll) → InStep (stock stepper wired to store, dashboard and team) → AppMore → GetApp (3 steps, Play Store QR) → AppFAQ. Screens in `components/mobile-app/screens.tsx` copy the real app with sample data |
 | `/migrate` | Move from Shopify/WooCommerce | Migration Wizard; CostAfter |
 | `/launch` | Go live in minutes | LaunchSimulator |

@@ -488,8 +488,7 @@ const details: Detail[] = [
         intro: "Packers see what to pack, the owner sees the money, and nobody shares a login. The same inbox is in the mobile app.",
         specs: [
             { k: "Staff roles", v: "Per-person permissions" },
-            { k: "Restrict", v: "Hide totals from packers, e.g." },
-            { k: "Audit", v: "Every action attributed to a person" },
+            { k: "Restrict", v: "Orders without your reports, e.g." },
             { k: "Notifications", v: "New order, confirmation, delivery" },
             { k: "Mobile app", v: "Full inbox and actions on Android" },
         ],
@@ -674,7 +673,7 @@ export function OrdersComparison() {
 
 const faqs = [
     { q: "Can I edit an order after it's placed?", a: "Yes, until it's dispatched — change items, quantities, address or phone, add a discount or a delivery fee. Every edit is recorded in the order's history with who made it." },
-    { q: "Can my packing staff see orders without seeing revenue?", a: "Yes. Staff accounts have their own permissions, so you can let someone confirm, pack and dispatch orders without seeing totals or reports." },
+    { q: "Can my packing staff see orders without seeing revenue?", a: "Yes. Staff accounts have their own permissions, so you can let someone confirm, pack and dispatch orders without opening your dashboard or reports. They still see the amount on each order." },
     { q: "What happens to a returned order?", a: "It moves to Returned, the items go back into stock, and the customer's refusal count goes up — so their next order is flagged before you ship it." },
     { q: "Can I create an order manually, e.g. from a WhatsApp chat?", a: "Yes. Create an order from the dashboard or the mobile app, pick the products, enter the customer — it then flows through the same stages as a website order." },
     { q: "Can I export orders?", a: "Any view or selection exports to CSV, with the courier, consignment number and cash status included." },

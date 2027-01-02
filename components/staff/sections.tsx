@@ -1,675 +1,481 @@
 "use client"
 
 import * as React from "react"
-import Link from "next/link"
 import { AnimatePresence, motion } from "framer-motion"
-import {
-    ArrowUpRight,
-    BarChart3,
-    Banknote,
-    Check,
-    ClipboardList,
-    Eye,
-    EyeOff,
-    History,
-    KeyRound,
-    Megaphone,
-    Minus,
-    Package,
-    Plus,
-    RotateCcw,
-    Settings,
-    ShieldCheck,
-    Smartphone,
-    Trash2,
-    Truck,
-    UserCog,
-    UserPlus,
-    Users,
-    Wallet,
-    X,
-} from "lucide-react"
+import { Check, KeyRound, Lock, Mail, Minus, Monitor, Smartphone, Store, Undo2 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { REGISTER_URL } from "@/lib/config"
+import { BrowserWindow } from "@/components/home/browser-window"
 import { HomeNavbar } from "@/components/home/navbar"
-import { HeroBackdrop, ACCENT, Container, Face, Reveal, Display, h2Class, shadow, SectionBadge } from "@/components/home/ui"
+import { ButtonLink, Container, Face, Reveal, SectionBadge, h2Class, leadClass, sectionClass } from "@/components/home/ui"
+import { Wires } from "@/components/home/wires"
+import { AdminView, areas, canOpen, landingFor, pageAt, sidebarFor, type Access, type Area } from "./admin-view"
 
-const DEMO_URL = "https://calendar.app.google/gBGzD46JoktRZFa78"
-const ease = [0.22, 1, 0.36, 1] as const
-const float = (delay: number) => ({
-    initial: { opacity: 0, y: 24 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.7, delay, ease },
-})
+/* ---- Hero: pick a person, see their admin -------------------------------- */
 
-/* ---- Hero ------------------------------------------------------------------ */
+const face = (name: string) => `/photos/team/${name.toLowerCase()}.jpg`
 
-const heroTeam = ["/photos/team/zainab.jpg", "/photos/team/danish.jpg", "/photos/team/sana.jpg", "/photos/team/rashid.jpg", "/photos/team/amna.jpg"]
+const team: { name: string; role: string; does: string; access: Access }[] = [
+    { name: "You", role: "Owner", does: "Everything", access: null },
+    { name: "Danish", role: "Packing", does: "Packs and ships", access: ["orders"] },
+    { name: "Amna", role: "Order manager", does: "Confirms orders, talks to customers", access: ["home", "orders", "customers"] },
+    { name: "Zainab", role: "Catalogue manager", does: "Adds products, counts stock", access: ["products", "inventory", "content"] },
+    { name: "Sana", role: "Marketing", does: "Runs offers and the store's look", access: ["discounts", "content", "online_store", "analytics"] },
+]
+
+/* Pages people ask about first. */
+const doors = ["/home", "/orders", "/products", "/customers", "/website", "/coupons", "/analytics", "/integrations", "/settings", "/settings/users", "/settings/billing"]
+
+function Avatar({ name, size }: { name: string; size: number }) {
+    return name === "You" ? (
+        <span className="grid shrink-0 place-items-center rounded-full bg-ink text-[12px] font-semibold text-white" style={{ width: size, height: size }}>
+            You
+        </span>
+    ) : (
+        <Face src={face(name)} size={size} />
+    )
+}
 
 export function StaffHero() {
+    const [who, setWho] = React.useState(1)
+    const [url, setUrl] = React.useState("/orders")
+    const person = team[who]
+    const closed = doors.filter((d) => !canOpen(person.access, d))
+
+    const pick = (i: number, button: HTMLElement) => {
+        // On a phone the row scrolls sideways: bring the whole button in.
+        button.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" })
+        setWho(i)
+        setUrl(landingFor(team[i].access))
+    }
+
     return (
-        <section className="relative">
-            <HeroBackdrop />
-            <div className="relative z-30">
-                <HomeNavbar />
-                <Container className="pb-10 pt-10 text-center lg:pb-14 lg:pt-16">
-                    <motion.span {...float(0)} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-[11px] font-medium text-ink-soft lg:text-[12px]">
-                        <Users className="h-3 w-3" style={{ color: ACCENT }} />
-                        Staff accounts
-                    </motion.span>
-                    <motion.h1 {...float(0.05)} className="mx-auto mt-4 max-w-[860px] text-[36px] font-semibold leading-[1.08] tracking-[-0.01em] sm:text-[50px] lg:text-[64px]">
-                        Add your whole team.
+        <section>
+            <HomeNavbar />
+            <Container className="pb-8 pt-12 sm:pt-16 lg:pt-[84px]">
+                <div className="text-center">
+                    <h1 className="text-[clamp(31px,9.2vw,56px)] leading-[1.06] lg:text-[68px]">
+                        One store.
                         <br />
-                        <Display>Not one rupee more.</Display>
-                    </motion.h1>
-                    <motion.p {...float(0.1)} className="mx-auto mt-4 max-w-[580px] text-[14px] leading-relaxed text-ink-soft lg:text-[15px]">
-                        Packers, support, a manager, your marketing freelancer — give every person their own login with exactly
-                        the access they need. No per-seat pricing, no staff limit, no upgrade to add the fifth person. It&apos;s all
-                        inside the same Rs 1,999 a month.
-                    </motion.p>
-                    <motion.div {...float(0.15)} className="mt-6 flex flex-wrap items-center justify-center gap-2">
-                        <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-lg bg-ink px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-black shadow-button">
-                            Start free trial <ArrowUpRight className="h-3.5 w-3.5" />
-                        </Link>
-                        <a href="#team" className="inline-flex items-center gap-1 rounded-lg border border-line-strong bg-white px-4 py-2.5 text-[14px] font-medium transition-colors hover:bg-surface lg:px-5">
-                            Build your team
-                        </a>
-                    </motion.div>
-                    <motion.div {...float(0.2)} className="mt-8 flex flex-col items-center gap-3">
-                        <div className="flex -space-x-2.5">
-                            {heroTeam.map((src) => (
-                                <Face key={src} src={src} size={40} className="ring-[3px]" />
-                            ))}
-                            <span className="grid h-10 w-10 place-items-center rounded-full bg-ink text-[11px] font-semibold text-white ring-[3px] ring-white">+∞</span>
-                        </div>
-                        <div className="grid grid-cols-3 gap-6 text-center">
-                            {[
-                                ["∞", "staff accounts"],
-                                ["Rs 0", "per extra person"],
-                                ["1", "login each, no sharing"],
-                            ].map(([n, l]) => (
-                                <div key={l}>
-                                    <Display className="block text-[30px] leading-none lg:text-[40px]">{n}</Display>
-                                    <p className="mt-1 text-[10px] text-ink-muted lg:text-[12px]">{l}</p>
-                                </div>
-                            ))}
-                        </div>
-                    </motion.div>
-                </Container>
-            </div>
+                        A login for everyone.
+                    </h1>
+                    <p className={cn(leadClass, "mx-auto mt-4 max-w-[640px] text-balance")}>Each person signs in as themselves and sees only the work you gave them. Add as many people as you like, the price stays the same.</p>
+                    <div className="mt-6 flex flex-wrap justify-center gap-2">
+                        <ButtonLink href={REGISTER_URL}>Create your store</ButtonLink>
+                        <ButtonLink href="#roles" light>
+                            Make a role
+                        </ButtonLink>
+                    </div>
+                </div>
+
+                <div className="mt-10 grid grid-cols-1 lg:mt-14 lg:grid-cols-[286px_64px_minmax(0,1fr)] xl:grid-cols-[310px_90px_minmax(0,1fr)]">
+                    <ul aria-label="Your team" className="max-lg:-mx-4 max-lg:flex max-lg:gap-2 max-lg:overflow-x-auto max-lg:px-4 max-lg:pb-4 max-lg:[scrollbar-width:none] sm:max-lg:mx-0 sm:max-lg:flex-wrap sm:max-lg:justify-center sm:max-lg:px-0 lg:grid lg:auto-rows-fr">
+                        {team.map((p, i) => (
+                            <li key={p.name} className="flex shrink-0 items-center">
+                                <button type="button" aria-pressed={i === who} onClick={(e) => pick(i, e.currentTarget)} className={cn("flex w-full items-center gap-3 border bg-white text-left transition-colors max-lg:rounded-full max-lg:py-1.5 max-lg:pl-1.5 max-lg:pr-4 lg:rounded-[18px] lg:p-3.5 lg:shadow-key", i === who ? "border-ink" : "border-line hover:border-[#a9adb6]")}>
+                                    <Avatar name={p.name} size={44} />
+                                    <span className="min-w-0">
+                                        <span className="block text-[15px] font-semibold leading-[20px] lg:text-[16px] lg:leading-[22px]">{p.name}</span>
+                                        <span className="block whitespace-nowrap text-[13px] leading-[17px] text-ink-subtle lg:hidden">{p.role}</span>
+                                        <span className="hidden text-[13px] leading-[17px] text-ink-subtle lg:block">{p.does}</span>
+                                    </span>
+                                </button>
+                            </li>
+                        ))}
+                    </ul>
+                    <Wires count={team.length} rows="left" picked={who} />
+                    <div className="min-w-0">
+                        <BrowserWindow title={`${pageAt(url).title} - Seltrax`} address={`admin.seltrax.com${url}`} className="h-[500px] sm:h-[592px]">
+                            <AdminView access={person.access} url={url} onOpen={setUrl} />
+                        </BrowserWindow>
+                    </div>
+                </div>
+
+                <div className="mt-5 lg:pl-[350px] xl:pl-[400px]">
+                    <p aria-live="polite" className="text-[14px] leading-[20px] text-ink-subtle max-lg:text-center">
+                        {closed.length ? (
+                            <>
+                                <b className="font-semibold text-ink">{person.name}</b> ({person.role}) doesn&apos;t see these in the sidebar. Try opening one anyway:
+                            </>
+                        ) : (
+                            "You see everything. Pick someone from your team to see their side."
+                        )}
+                    </p>
+                    <ul className="mt-2.5 flex flex-wrap gap-1.5 max-lg:justify-center lg:min-h-[74px] lg:content-start">
+                        {closed.map((d) => (
+                            <li key={d}>
+                                <button type="button" aria-pressed={d === url} onClick={() => setUrl(d)} className={cn("inline-flex h-[33px] items-center gap-1.5 rounded-[9px] border px-3 text-[13px] font-medium transition-colors", d === url ? "border-ink bg-ink text-white" : "border-line bg-white text-ink-soft hover:border-[#a9adb6]")}>
+                                    <Lock className="h-3 w-3" aria-hidden /> {pageAt(d).title}
+                                </button>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </Container>
         </section>
     )
 }
 
-/* ---- Permissions model ----------------------------------------------------- */
+/* ---- One role, everyone who has it --------------------------------------- */
 
-type Level = "none" | "view" | "edit"
-type AreaKey = "orders" | "dispatch" | "products" | "customers" | "analytics" | "payouts" | "marketing" | "design" | "settings"
-const areas: { key: AreaKey; label: string; icon: React.ElementType; hint: string }[] = [
-    { key: "orders", label: "Orders", icon: ClipboardList, hint: "See, confirm, edit and cancel orders" },
-    { key: "dispatch", label: "Dispatch", icon: Truck, hint: "Book couriers, print labels, mark returns" },
-    { key: "products", label: "Products & stock", icon: Package, hint: "Add products, prices, variants, stock" },
-    { key: "customers", label: "Customers", icon: Users, hint: "Customer details and order history" },
-    { key: "analytics", label: "Analytics & revenue", icon: BarChart3, hint: "Sales totals, reports, exports" },
-    { key: "payouts", label: "Cash & remittances", icon: Wallet, hint: "Courier cash, remittances, fees" },
-    { key: "marketing", label: "Marketing", icon: Megaphone, hint: "Discount codes, pixels, campaigns" },
-    { key: "design", label: "Store design", icon: Eye, hint: "Page builder, designs, menus" },
-    { key: "settings", label: "Settings & billing", icon: Settings, hint: "Payments, domains, staff, plan" },
+const presets: { name: string; areas: Area[] }[] = [
+    { name: "Order manager", areas: ["home", "orders", "customers"] },
+    { name: "Catalogue manager", areas: ["products", "inventory", "content"] },
+    { name: "Marketing", areas: ["discounts", "content", "online_store", "analytics"] },
 ]
 
-type RoleKey = "manager" | "packer" | "support" | "marketing" | "custom"
-const presets: Record<Exclude<RoleKey, "custom">, { label: string; icon: React.ElementType; perms: Record<AreaKey, Level> }> = {
-    manager: { label: "Manager", icon: UserCog, perms: { orders: "edit", dispatch: "edit", products: "edit", customers: "edit", analytics: "view", payouts: "view", marketing: "edit", design: "edit", settings: "none" } },
-    packer: { label: "Packer", icon: Package, perms: { orders: "view", dispatch: "edit", products: "view", customers: "none", analytics: "none", payouts: "none", marketing: "none", design: "none", settings: "none" } },
-    support: { label: "Support", icon: ShieldCheck, perms: { orders: "edit", dispatch: "view", products: "view", customers: "edit", analytics: "none", payouts: "none", marketing: "none", design: "none", settings: "none" } },
-    marketing: { label: "Marketing", icon: Megaphone, perms: { orders: "none", dispatch: "none", products: "view", customers: "none", analytics: "view", payouts: "none", marketing: "edit", design: "edit", settings: "none" } },
-}
-
-type Member = { id: number; name: string; photo: string; role: RoleKey; perms: Record<AreaKey, Level> }
-const people = [
-    { name: "Hamza Iqbal", photo: "/photos/team/danish.jpg" },
-    { name: "Sana Malik", photo: "/photos/team/sana.jpg" },
-    { name: "Bilal Ahmed", photo: "/photos/team/rashid.jpg" },
-    { name: "Hira Malik", photo: "/photos/team/amna.jpg" },
-    { name: "Zainab Raza", photo: "/photos/team/zainab.jpg" },
-]
-const seedTeam: Member[] = [
-    { id: 1, ...people[0], role: "manager", perms: { ...presets.manager.perms } },
-    { id: 2, ...people[1], role: "packer", perms: { ...presets.packer.perms } },
-    { id: 3, ...people[2], role: "support", perms: { ...presets.support.perms } },
-]
-const cycle: Record<Level, Level> = { none: "view", view: "edit", edit: "none" }
-const levelStyle: Record<Level, string> = {
-    none: "bg-sunken text-ink-subtle",
-    view: "bg-[#E8F0FF] text-[#1D5FCC]",
-    edit: "bg-ink text-white",
-}
-const levelIcon: Record<Level, React.ElementType> = { none: EyeOff, view: Eye, edit: Check }
-
-let nextMemberId = 10
-
-export function TeamBuilder() {
-    const [team, setTeam] = React.useState<Member[]>(seedTeam)
-    const [active, setActive] = React.useState<number>(2)
-    const [newRole, setNewRole] = React.useState<Exclude<RoleKey, "custom">>("packer")
-    const member = team.find((m) => m.id === active) ?? team[0] ?? null
-
-    const add = () => {
-        const used = new Set(team.map((m) => m.name))
-        const p = people.find((x) => !used.has(x.name)) ?? people[team.length % people.length]
-        const name = used.has(p.name) ? `${p.name.split(" ")[0]} (${team.length + 1})` : p.name
-        const m: Member = { id: nextMemberId++, name, photo: p.photo, role: newRole, perms: { ...presets[newRole].perms } }
-        setTeam((t) => [...t, m])
-        setActive(m.id)
-    }
-    const remove = (id: number) => {
-        setTeam((t) => {
-            const next = t.filter((m) => m.id !== id)
-            if (active === id && next[0]) setActive(next[0].id)
-            return next
-        })
-    }
-    const applyPreset = (id: number, role: Exclude<RoleKey, "custom">) =>
-        setTeam((t) => t.map((m) => (m.id === id ? { ...m, role, perms: { ...presets[role].perms } } : m)))
-    const toggle = (id: number, area: AreaKey) =>
-        setTeam((t) => t.map((m) => (m.id === id ? { ...m, role: "custom", perms: { ...m.perms, [area]: cycle[m.perms[area]] } } : m)))
-    const reset = () => {
-        setTeam(seedTeam)
-        setActive(2)
-    }
-    const seats = team.length + 1 // + owner
+export function RoleMaker() {
+    const [name, setName] = React.useState(presets[0].name)
+    const [on, setOn] = React.useState<Area[]>(presets[0].areas)
+    const toggle = (key: Area) => setOn((list) => (list.includes(key) ? list.filter((k) => k !== key) : [...list, key]))
+    const items = sidebarFor(on)
 
     return (
-        <Container>
-            <section id="team" className="scroll-mt-6 pb-6 pt-8 lg:pt-12">
+        <section id="roles" className={cn(sectionClass, "scroll-mt-10")}>
+            <Container>
                 <Reveal>
-                    <SectionBadge>Try it</SectionBadge>
-                    <h2 className={h2Class}>Build your team, set their access</h2>
-                    <p className="mx-auto mt-3 max-w-[560px] text-center text-[11px] text-ink-muted lg:text-[13px]">
-                        Add people with a role, then click any permission to cycle it between <b>No access</b>, <b>View</b> and <b>Edit</b>. Watch the bill.
-                    </p>
+                    <SectionBadge>Roles</SectionBadge>
+                    <h2 className={h2Class}>
+                        Tick it once.
+                        <br />
+                        The whole role gets it.
+                    </h2>
+                    <p className={cn(leadClass, "mx-auto mt-4 max-w-[620px] text-balance text-center")}>A role is a list of areas. Change it, and everyone who has it gets the change straight away.</p>
                 </Reveal>
-
-                <Reveal className="mt-8 lg:mt-10">
-                    <div className={`grid grid-cols-1 gap-3 rounded-2xl border border-line bg-surface p-3 md:grid-cols-[260px_minmax(0,1fr)] lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-4 lg:p-4 ${shadow}`}>
-                        {/* Team list */}
-                        <div className="flex flex-col rounded-xl border border-line-soft bg-surface p-3">
-                            <div className="flex items-center justify-between px-1">
-                                <p className="text-[13px] font-semibold text-ink-subtle">Team · {seats} people</p>
-                                <button type="button" onClick={reset} className="inline-flex items-center gap-1 rounded-lg border border-line-strong px-2 py-0.5 text-[9.5px] font-medium hover:bg-sunken"><RotateCcw className="h-2.5 w-2.5" /> Reset</button>
-                            </div>
-
-                            <ul className="mt-2 space-y-1">
-                                <li className="flex items-center gap-2.5 rounded-lg px-2 py-2 text-[11px] lg:text-[12px]">
-                                    <span className="grid h-8 w-8 place-items-center rounded-full bg-ink text-[10px] font-semibold text-white">You</span>
-                                    <span className="min-w-0 flex-1"><span className="block font-medium">Store owner</span><span className="block text-[10px] text-ink-subtle">Full access</span></span>
-                                    <KeyRound className="h-3.5 w-3.5 text-ink-subtle" />
-                                </li>
-                                <AnimatePresence initial={false}>
-                                    {team.map((m) => {
-                                        const role = m.role === "custom" ? "Custom" : presets[m.role].label
-                                        return (
-                                            <motion.li
-                                                key={m.id}
-                                                layout
-                                                initial={{ opacity: 0, height: 0 }}
-                                                animate={{ opacity: 1, height: "auto" }}
-                                                exit={{ opacity: 0, height: 0 }}
-                                                transition={{ duration: 0.22, ease }}
-                                                className="overflow-hidden"
-                                            >
-                                                <div
-                                                    role="button"
-                                                    tabIndex={0}
-                                                    onClick={() => setActive(m.id)}
-                                                    onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setActive(m.id)}
-                                                    className={cn("group flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-2 text-[11px] transition-colors lg:text-[12px]", active === m.id ? "bg-sunken" : "hover:bg-surface")}
-                                                >
-                                                    <Face src={m.photo} size={32} />
-                                                    <span className="min-w-0 flex-1">
-                                                        <span className="block truncate font-medium">{m.name}</span>
-                                                        <span className="block text-[10px] text-ink-subtle">{role}</span>
-                                                    </span>
-                                                    <button type="button" aria-label={`Remove ${m.name}`} onClick={(e) => { e.stopPropagation(); remove(m.id) }} className="grid h-6 w-6 place-items-center rounded-md text-ink-subtle opacity-0 transition-opacity hover:bg-white hover:text-[#B42318] group-hover:opacity-100">
-                                                        <Trash2 className="h-3 w-3" />
-                                                    </button>
-                                                </div>
-                                            </motion.li>
-                                        )
-                                    })}
-                                </AnimatePresence>
-                            </ul>
-
-                            <div className="mt-3 rounded-lg border border-dashed border-line-strong p-2.5">
-                                <p className="text-[10px] text-ink-subtle">Invite someone as</p>
-                                <div className="mt-1.5 flex flex-wrap gap-1">
-                                    {(Object.keys(presets) as Exclude<RoleKey, "custom">[]).map((r) => (
-                                        <button key={r} type="button" aria-pressed={newRole === r} onClick={() => setNewRole(r)} className={cn("rounded-full px-2.5 py-1 text-[10px] font-medium", newRole === r ? "bg-ink text-white" : "bg-sunken text-ink-muted hover:text-ink")}>
-                                            {presets[r].label}
-                                        </button>
-                                    ))}
-                                </div>
-                                <button type="button" onClick={add} className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-lg bg-ink py-2 text-[14px] font-medium text-white hover:bg-black">
-                                    <UserPlus className="h-3.5 w-3.5" /> Add team member
+                <Reveal delay={0.08} className="mt-9 grid grid-cols-1 lg:mt-[50px] lg:grid-cols-[minmax(0,1fr)_90px_340px]">
+                    <div className="rounded-[26px] border border-ink bg-white p-4 shadow-float sm:p-6">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="mr-1 text-[14px] text-ink-subtle">Start from</span>
+                            {presets.map((p) => (
+                                <button
+                                    key={p.name}
+                                    type="button"
+                                    aria-pressed={p.name === name}
+                                    onClick={() => {
+                                        setName(p.name)
+                                        setOn(p.areas)
+                                    }}
+                                    className={cn("h-9 rounded-full border px-3.5 text-[13px] font-medium transition-colors", p.name === name ? "border-ink bg-ink text-white" : "border-line hover:bg-surface")}
+                                >
+                                    {p.name}
                                 </button>
-                            </div>
-
-                            {/* The bill */}
-                            <div className="mt-auto pt-3">
-                                <div className="rounded-xl p-3 text-white" style={{ background: ACCENT }}>
-                                    <p className="text-[10px] text-white/70">Extra cost for {team.length} staff {team.length === 1 ? "account" : "accounts"}</p>
-                                    <AnimatePresence mode="popLayout" initial={false}>
-                                        <motion.p key={team.length} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18 }} className="text-[26px] font-semibold tabular-nums tracking-[-0.02em]">
-                                            Rs 0
-                                        </motion.p>
-                                    </AnimatePresence>
-                                    <p className="text-[9.5px] text-white/70">Your plan stays Rs 1,999/month — for {seats} people or {seats * 10}.</p>
-                                </div>
-                            </div>
+                            ))}
                         </div>
-
-                        {/* Permission grid */}
-                        <div className="min-w-0 rounded-xl border border-line-soft bg-surface p-3 lg:p-4">
-                            <AnimatePresence mode="wait" initial={false}>
-                                {member ? (
-                                    <motion.div key={member.id} initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -6 }} transition={{ duration: 0.2, ease }}>
-                                        <div className="flex flex-wrap items-center justify-between gap-3">
-                                            <div className="flex items-center gap-2.5">
-                                                <Face src={member.photo} size={40} />
-                                                <div>
-                                                    <p className="text-[14px] font-semibold lg:text-[16px]">{member.name}</p>
-                                                    <p className="text-[10px] text-ink-subtle lg:text-[11px]">Own login · signs in on web and the Android app</p>
-                                                </div>
-                                            </div>
-                                            <div className="flex flex-wrap gap-1">
-                                                {(Object.keys(presets) as Exclude<RoleKey, "custom">[]).map((r) => {
-                                                    const P = presets[r]
-                                                    return (
-                                                        <button key={r} type="button" aria-pressed={member.role === r} onClick={() => applyPreset(member.id, r)} className={cn("inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-medium lg:text-[11px]", member.role === r ? "bg-ink text-white" : "bg-sunken text-ink-muted hover:text-ink")}>
-                                                            <P.icon className="h-3 w-3" /> {P.label}
-                                                        </button>
-                                                    )
-                                                })}
-                                                {member.role === "custom" && <span className="inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-medium text-white lg:text-[11px]" style={{ background: ACCENT }}>Custom</span>}
-                                            </div>
+                        <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                            {areas.map((a) => {
+                                const ticked = on.includes(a.key)
+                                return (
+                                    <label key={a.key} className={cn("flex cursor-pointer items-start gap-3 rounded-[12px] border px-3.5 py-3 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ink", ticked ? "border-[#5851ea]/50 bg-[#f4f3ff]" : "border-line hover:bg-surface")}>
+                                        <input type="checkbox" className="sr-only" checked={ticked} onChange={() => toggle(a.key)} />
+                                        <span aria-hidden className={cn("mt-0.5 grid h-[18px] w-[18px] shrink-0 place-items-center rounded-[5px] border", ticked ? "border-[#5851ea] bg-[#5851ea] text-white" : "border-[#a9adb6] bg-white")}>
+                                            {ticked && <Check className="h-3 w-3" strokeWidth={3.2} />}
+                                        </span>
+                                        <span>
+                                            <b className="block text-[15px] font-semibold leading-[20px]">{a.label}</b>
+                                            <span className="block text-[13px] leading-[17px] text-ink-subtle">{a.desc}</span>
+                                        </span>
+                                    </label>
+                                )
+                            })}
+                            <p className="flex items-center px-3.5 py-3 text-[13px] leading-[18px] text-ink-subtle">Staff, billing and domains are never part of a role.</p>
+                        </div>
+                    </div>
+                    <Wires key={on.join()} count={2} rows="right" out />
+                    <span aria-hidden className="mx-auto h-8 w-[2px] bg-ink lg:hidden" />
+                    <ul className="grid auto-rows-fr grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1 lg:gap-0">
+                        {["Amna", "Rashid"].map((person) => (
+                            <li key={person} className="lg:py-[6px]">
+                                <div className="h-full rounded-[20px] border border-line bg-white p-4 shadow-key">
+                                    <div className="flex items-center gap-3">
+                                        <Face src={face(person)} size={40} />
+                                        <div>
+                                            <p className="text-[16px] font-semibold leading-[21px]">{person}</p>
+                                            <p className="text-[13px] leading-[17px] text-ink-subtle">{name}</p>
                                         </div>
-
-                                        <ul className="mt-4 divide-y divide-line-soft rounded-xl border border-line-soft">
-                                            {areas.map((a) => {
-                                                const lvl = member.perms[a.key]
-                                                const L = levelIcon[lvl]
-                                                return (
-                                                    <li key={a.key} className="flex items-center gap-3 px-3 py-2.5">
-                                                        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-sunken"><a.icon className="h-4 w-4 text-ink-soft" /></span>
-                                                        <span className="min-w-0 flex-1">
-                                                            <span className="block text-[11.5px] font-medium lg:text-[13px]">{a.label}</span>
-                                                            <span className="block truncate text-[10px] text-ink-subtle lg:text-[11px]">{a.hint}</span>
-                                                        </span>
-                                                        <button type="button" onClick={() => toggle(member.id, a.key)} aria-label={`${a.label}: ${lvl}. Click to change.`} className={cn("inline-flex w-[92px] items-center justify-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-semibold transition-colors lg:w-[104px] lg:text-[11px]", levelStyle[lvl])}>
-                                                            <L className="h-3 w-3" /> {lvl === "none" ? "No access" : lvl === "view" ? "View" : "Edit"}
-                                                        </button>
-                                                    </li>
-                                                )
-                                            })}
-                                        </ul>
-
-                                        <p className="mt-3 text-[14px] leading-relaxed text-ink-subtle lg:text-[15px]">
-                                            {member.perms.analytics === "none" && member.perms.payouts === "none"
-                                                ? `${member.name.split(" ")[0]} works with orders but never sees your revenue, totals or cash.`
-                                                : member.perms.settings === "edit"
-                                                    ? `${member.name.split(" ")[0]} can change settings — keep that for people you'd trust with the store.`
-                                                    : `${member.name.split(" ")[0]} can see revenue figures but can't change settings, billing or other staff.`}
-                                        </p>
-                                    </motion.div>
-                                ) : (
-                                    <p className="py-16 text-center text-[11px] text-ink-subtle">Add a team member to set their access.</p>
-                                )}
-                            </AnimatePresence>
-                        </div>
-                    </div>
-                </Reveal>
-            </section>
-        </Container>
-    )
-}
-
-/* ---- Per-seat vs Seltrax cost ---------------------------------------------- */
-
-export function CostCompare() {
-    const [staff, setStaff] = React.useState(6)
-    const [seat, setSeat] = React.useState(1500)
-    const perSeatMonthly = staff * seat
-    const yearly = perSeatMonthly * 12
-
-    return (
-        <Container>
-            <section className="pb-6 pt-14 lg:pt-24">
-                <Reveal>
-                    <SectionBadge>The seat tax</SectionBadge>
-                    <h2 className={h2Class}>What per-person pricing costs you</h2>
-                    <p className="mx-auto mt-4 max-w-[600px] text-center text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">
-                        Many tools cap staff by plan or charge for each extra login — so growing the team means paying more for the same
-                        store. Set your own numbers below.
-                    </p>
-                </Reveal>
-                <Reveal className="mt-8 lg:mt-12">
-                    <div className="grid grid-cols-1 gap-4 rounded-2xl border border-line bg-white p-5 md:grid-cols-2 lg:gap-8 lg:p-8">
-                        <div className="space-y-6">
-                            <label className="block">
-                                <span className="flex items-center justify-between text-[11px] lg:text-[13px]">
-                                    <span className="text-ink-muted">Staff on your team</span>
-                                    <span className="font-semibold tabular-nums">{staff}</span>
-                                </span>
-                                <div className="mt-2 flex items-center gap-2">
-                                    <button type="button" aria-label="Fewer staff" onClick={() => setStaff((s) => Math.max(1, s - 1))} className="grid h-7 w-7 place-items-center rounded-full bg-white ring-1 ring-line hover:bg-sunken"><Minus className="h-3 w-3" /></button>
-                                    <input type="range" min={1} max={30} value={staff} onChange={(e) => setStaff(Number(e.target.value))} className="h-1.5 w-full cursor-pointer" style={{ accentColor: "#242424" }} />
-                                    <button type="button" aria-label="More staff" onClick={() => setStaff((s) => Math.min(30, s + 1))} className="grid h-7 w-7 place-items-center rounded-full bg-white ring-1 ring-line hover:bg-sunken"><Plus className="h-3 w-3" /></button>
-                                </div>
-                            </label>
-                            <label className="block">
-                                <span className="flex items-center justify-between text-[11px] lg:text-[13px]">
-                                    <span className="text-ink-muted">A per-seat tool&apos;s price, per person / month</span>
-                                    <span className="font-semibold tabular-nums">Rs {seat.toLocaleString()}</span>
-                                </span>
-                                <input type="range" min={500} max={5000} step={100} value={seat} onChange={(e) => setSeat(Number(e.target.value))} className="mt-2 h-1.5 w-full cursor-pointer" style={{ accentColor: "#242424" }} />
-                            </label>
-                            <div className="flex -space-x-2">
-                                {Array.from({ length: Math.min(staff, 14) }).map((_, i) => (
-                                    <motion.span key={i} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ duration: 0.18 }}>
-                                        <Face src={heroTeam[i % heroTeam.length]} size={30} />
-                                    </motion.span>
-                                ))}
-                                {staff > 14 && <span className="grid h-[30px] w-[30px] place-items-center rounded-full bg-ink text-[9px] font-semibold text-white ring-2 ring-white">+{staff - 14}</span>}
-                            </div>
-                        </div>
-                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                            <div className="rounded-xl border border-line-soft bg-surface p-4 lg:p-5">
-                                <p className="text-[10px] text-ink-subtle lg:text-[11px]">Per-seat pricing</p>
-                                <AnimatePresence mode="popLayout" initial={false}>
-                                    <motion.p key={perSeatMonthly} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18 }} className="mt-1 text-[24px] font-semibold tabular-nums tracking-[-0.02em] line-through decoration-[#B42318]/60 lg:text-[30px]">
-                                        Rs {perSeatMonthly.toLocaleString()}
-                                    </motion.p>
-                                </AnimatePresence>
-                                <p className="text-[10px] text-ink-subtle">extra every month · Rs {yearly.toLocaleString()} a year</p>
-                            </div>
-                            <div className="rounded-xl p-4 text-white lg:p-5" style={{ background: ACCENT }}>
-                                <p className="text-[10px] text-white/70 lg:text-[11px]">Seltrax</p>
-                                <p className="mt-1 text-[24px] font-semibold tracking-[-0.02em] lg:text-[30px]">Rs 0</p>
-                                <p className="text-[10px] text-white/70">extra, for {staff} people or {staff * 5}</p>
-                            </div>
-                            <div className="rounded-xl bg-ink p-4 text-white sm:col-span-2 lg:p-5">
-                                <p className="text-[10px] text-white/60">Kept in your business every year</p>
-                                <AnimatePresence mode="popLayout" initial={false}>
-                                    <motion.p key={yearly} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18 }} className="mt-1 text-[28px] font-semibold tabular-nums tracking-[-0.02em] lg:text-[36px]">
-                                        Rs {yearly.toLocaleString()}
-                                    </motion.p>
-                                </AnimatePresence>
-                                <p className="text-[10px] text-white/60">That&apos;s {Math.max(1, Math.round(yearly / 1999))} months of your whole Seltrax plan.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <p className="mt-3 text-center text-[10px] text-ink-subtle lg:text-[11px]">The per-seat price is yours to set — it&apos;s an illustration, not a quote for any specific platform.</p>
-                </Reveal>
-            </section>
-        </Container>
-    )
-}
-
-/* ---- Roles ----------------------------------------------------------------- */
-
-const roleCards: { key: Exclude<RoleKey, "custom">; who: string }[] = [
-    { key: "manager", who: "Runs the day-to-day. Everything except billing, settings and other staff." },
-    { key: "packer", who: "Sees what to pack and books couriers. Never sees revenue, customers or cash." },
-    { key: "support", who: "Answers customers, confirms and edits orders. No revenue, no settings." },
-    { key: "marketing", who: "Discount codes, pixels, page builder and the reports that matter for campaigns." },
-]
-
-export function Roles() {
-    return (
-        <Container>
-            <section className="pb-6 pt-14 lg:pt-24">
-                <Reveal>
-                    <SectionBadge>Start from a role</SectionBadge>
-                    <h2 className={h2Class}>Presets for the people you hire</h2>
-                    <p className="mx-auto mt-4 max-w-[560px] text-center text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">
-                        Pick a preset when you invite someone, then adjust any permission. Save your own custom roles for the next hire.
-                    </p>
-                </Reveal>
-                <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-4">
-                    {roleCards.map((r, i) => {
-                        const P = presets[r.key]
-                        return (
-                            <Reveal key={r.key} delay={i * 0.06}>
-                                <div className="flex h-full flex-col rounded-2xl border border-line bg-white p-5">
-                                    <span className="grid h-9 w-9 place-items-center rounded-lg bg-ink text-white"><P.icon className="h-4 w-4" /></span>
-                                    <p className="mt-4 text-[14px] font-semibold lg:text-[16px]">{P.label}</p>
-                                    <p className="mt-1 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">{r.who}</p>
-                                    <ul className="mt-4 space-y-1.5 border-t border-line pt-3">
-                                        {areas.map((a) => {
-                                            const lvl = P.perms[a.key]
-                                            return (
-                                                <li key={a.key} className="flex items-center justify-between text-[10px] lg:text-[11px]">
-                                                    <span className={cn(lvl === "none" ? "text-ink-faint" : "text-ink-soft")}>{a.label}</span>
-                                                    <span className={cn("rounded-full px-1.5 py-px text-[9px] font-semibold", levelStyle[lvl])}>{lvl === "none" ? "—" : lvl === "view" ? "View" : "Edit"}</span>
-                                                </li>
-                                            )
-                                        })}
+                                    </div>
+                                    <p className="mt-3.5 border-t border-line pt-3 text-[13px] text-ink-subtle">In {person}&apos;s sidebar</p>
+                                    <ul className="mt-2 flex min-h-[106px] flex-wrap content-start gap-1.5">
+                                        <AnimatePresence mode="popLayout" initial={false}>
+                                            {items.map((item) => (
+                                                <motion.li key={item.title} layout initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.85 }} transition={{ duration: 0.2 }} className="inline-flex h-[30px] items-center gap-1.5 rounded-[8px] bg-sunken px-2.5 text-[13px] font-medium">
+                                                    <item.icon className="h-3.5 w-3.5" aria-hidden /> {item.title}
+                                                </motion.li>
+                                            ))}
+                                        </AnimatePresence>
+                                        {items.length === 0 && <li className="text-[13px] text-[#8a5300]">No access to anything yet</li>}
                                     </ul>
                                 </div>
-                            </Reveal>
-                        )
-                    })}
-                </div>
-            </section>
-        </Container>
+                            </li>
+                        ))}
+                    </ul>
+                </Reveal>
+            </Container>
+        </section>
     )
 }
 
-/* ---- In depth ---------------------------------------------------------------- */
+/* ---- From an email to the first day -------------------------------------- */
 
-type Detail = { icon: React.ElementType; kicker: string; title: string; intro: string; specs: { k: string; v: string }[] }
-const details: Detail[] = [
-    {
-        icon: UserPlus, kicker: "Inviting", title: "Add someone in under a minute",
-        intro: "Enter their phone or email, pick a role, send. They set their own password — you never share yours again.",
-        specs: [
-            { k: "Invite by", v: "Email or phone number" },
-            { k: "Role", v: "Preset or custom" },
-            { k: "Password", v: "Set by the staff member" },
-            { k: "Limit", v: "None — invite as many as you need" },
-            { k: "Cost", v: "Rs 0 per person" },
-        ],
-    },
-    {
-        icon: KeyRound, kicker: "Permissions", title: "No access, view, or edit — per area",
-        intro: "Nine areas of the store, three levels each. Give a packer dispatch without revenue, or a freelancer the page builder without customers.",
-        specs: [
-            { k: "Areas", v: "Orders · dispatch · products · customers · analytics · cash · marketing · design · settings" },
-            { k: "Levels", v: "No access · view · edit" },
-            { k: "Revenue", v: "Hidden unless granted" },
-            { k: "Custom roles", v: "Save and reuse" },
-            { k: "Changes", v: "Apply instantly, no re-login" },
-        ],
-    },
-    {
-        icon: History, kicker: "Activity log", title: "Who did what, and when",
-        intro: "Every confirm, edit, dispatch, refund and settings change is recorded against the person who did it.",
-        specs: [
-            { k: "Recorded", v: "Order, product, stock & settings changes" },
-            { k: "Detail", v: "Person · action · before / after · time" },
-            { k: "On the order", v: "History shows the staff member" },
-            { k: "Filter", v: "By person, area or date" },
-        ],
-    },
-    {
-        icon: ShieldCheck, kicker: "Security", title: "Access you can take back instantly",
-        intro: "When someone leaves, remove them and they're signed out everywhere — web and app — in the same second.",
-        specs: [
-            { k: "Remove", v: "Revokes access immediately" },
-            { k: "Sessions", v: "Signed out on all devices" },
-            { k: "Suspend", v: "Pause access without deleting" },
-            { k: "Owner", v: "Only the owner manages billing & staff" },
-            { k: "Your password", v: "Never shared" },
-        ],
-    },
-    {
-        icon: Smartphone, kicker: "Mobile", title: "Your team works from their phones too",
-        intro: "Staff sign in to the Android app with their own login and see only what their role allows.",
-        specs: [
-            { k: "App", v: "Same login, same permissions" },
-            { k: "Packers", v: "Orders to pack, dispatch on the go" },
-            { k: "Notifications", v: "Only for areas they can access" },
-            { k: "Removal", v: "Signs them out of the app too" },
-        ],
-    },
-]
+const slip = "w-full rounded-[14px] border border-line bg-white p-3.5 text-left text-[13px] leading-[18px] shadow-key"
 
-export function StaffDetails() {
+function AddForm() {
     return (
-        <Container>
-            <section className="pb-6 pt-14 lg:pt-24">
+        <div className={slip}>
+            <p className="text-[14px] font-semibold">Add staff</p>
+            <p className="mt-2.5 text-[12px] text-ink-subtle">Email</p>
+            <p className="mt-1 flex h-9 items-center rounded-[8px] border border-line px-2.5">rashid@example.com</p>
+            <p className="mt-2.5 text-[12px] text-ink-subtle">Role</p>
+            <p className="mt-1 flex h-9 items-center rounded-[8px] border border-line px-2.5">Order manager</p>
+            <p className="mt-3 grid h-9 place-items-center rounded-[8px] bg-[#5851ea] font-medium text-white">Add staff</p>
+        </div>
+    )
+}
+
+function Email({ title, body, button }: { title: string; body: string; button: string }) {
+    return (
+        <div className={slip}>
+            <p className="flex items-center gap-2 text-[12px] text-ink-subtle">
+                <Mail className="h-4 w-4" aria-hidden /> From Seltrax
+            </p>
+            <p className="mt-3 text-[16px] font-semibold leading-[21px]">{title}</p>
+            <p className="mt-1.5 text-ink-subtle">{body}</p>
+            <p className="mt-3.5 grid h-9 place-items-center rounded-[8px] bg-ink font-medium text-white">{button}</p>
+        </div>
+    )
+}
+
+function Joined() {
+    return (
+        <div className={slip}>
+            <p className="text-[12px] text-ink-subtle">Rashid&apos;s stores</p>
+            <p className="mt-2 flex items-center gap-2.5 rounded-[10px] bg-[#f4f3ff] p-2.5">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[9px] bg-[#5851ea] text-white">
+                    <Store className="h-4 w-4" aria-hidden />
+                </span>
+                <span className="min-w-0 flex-1">
+                    <b className="block text-[14px] font-semibold">Mehr Studio</b>
+                    <span className="text-ink-subtle">Order manager</span>
+                </span>
+                <Check className="h-4 w-4 text-[#5851ea]" strokeWidth={2.6} aria-hidden />
+            </p>
+            <p className="mt-2.5 flex items-center gap-3 rounded-[10px] border border-line p-2.5">
+                <Face src={face("Rashid")} size={32} />
+                <span>Signed in as Rashid</span>
+            </p>
+        </div>
+    )
+}
+
+const joining = {
+    fresh: {
+        label: "New to Seltrax",
+        steps: [
+            { title: "You type an email", desc: "And choose the role they'll have.", art: <AddForm /> },
+            { title: "They get an invite", desc: "It's open for 14 days and only works with their email.", art: <Email title="Join Mehr Studio on Seltrax" body="You've been invited to help run Mehr Studio." button="Create your account" /> },
+            { title: "Your store is waiting", desc: "They choose their own password and confirm the email. The store is already there.", art: <Joined /> },
+        ],
+    },
+    member: {
+        label: "Already on Seltrax",
+        steps: [
+            { title: "You type an email", desc: "And choose the role they'll have.", art: <AddForm /> },
+            { title: "They're in right away", desc: "No invite to accept. An email tells them they've been added.", art: <Email title="You're on the team at Mehr Studio" body="You've been added as staff on Mehr Studio." button="Sign in" /> },
+            { title: "One more store in the list", desc: "They keep the login they have and switch to your store.", art: <Joined /> },
+        ],
+    },
+}
+type Joining = keyof typeof joining
+
+export function Joins() {
+    const [kind, setKind] = React.useState<Joining>("fresh")
+    const { steps } = joining[kind]
+    return (
+        <section className={cn(sectionClass, "pt-0 sm:pt-0 lg:pt-0")}>
+            <Container>
                 <Reveal>
-                    <SectionBadge>In depth</SectionBadge>
-                    <h2 className={h2Class}>How staff accounts work</h2>
+                    <SectionBadge>Joining</SectionBadge>
+                    <h2 className={h2Class}>
+                        Type an email.
+                        <br />
+                        They&apos;re on the team.
+                    </h2>
+                    <div role="group" aria-label="The new person" className="mx-auto mt-6 grid w-full max-w-[360px] grid-cols-2 rounded-[13px] bg-sunken p-1">
+                        {(Object.keys(joining) as Joining[]).map((k) => (
+                            <button key={k} type="button" aria-pressed={k === kind} onClick={() => setKind(k)} className={cn("relative h-10 rounded-[10px] text-[14px] font-medium", k === kind ? "text-ink" : "text-ink-subtle hover:text-ink")}>
+                                {k === kind && <motion.span layoutId="staff-joining" className="absolute inset-0 rounded-[10px] bg-white shadow-key" transition={{ duration: 0.25 }} />}
+                                <span className="relative">{joining[k].label}</span>
+                            </button>
+                        ))}
+                    </div>
                 </Reveal>
-                <div className="mt-10 space-y-6 lg:mt-14 lg:space-y-8">
-                    {details.map((d, i) => (
-                        <Reveal key={d.title} delay={0.04}>
-                            <article className={cn("grid grid-cols-1 gap-6 rounded-2xl border border-line bg-white p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-10 lg:p-8", i % 2 === 1 && "md:[&>*:first-child]:order-2")}>
-                                <div>
-                                    <span className="grid h-9 w-9 place-items-center rounded-lg bg-ink text-white"><d.icon className="h-4 w-4" /></span>
-                                    <p className="mt-4 text-[13px] font-semibold text-ink-subtle">{d.kicker}</p>
-                                    <h3 className="mt-1 text-[20px] font-semibold leading-tight tracking-[-0.02em] lg:text-[26px]">{d.title}</h3>
-                                    <p className="mt-3 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">{d.intro}</p>
+                <Reveal delay={0.08} className="relative mt-9 lg:mt-[46px]">
+                    <span aria-hidden className="absolute left-[16.66%] right-[16.66%] top-[17px] hidden h-[2px] -translate-y-1/2 bg-ink lg:block" />
+                    <ol className="grid grid-cols-1 gap-8 lg:grid-cols-3 lg:gap-5">
+                        {steps.map((s, i) => (
+                            <li key={i} className="relative">
+                                <span aria-hidden className="relative mx-auto grid h-[34px] w-[34px] place-items-center rounded-full bg-ink text-[14px] font-semibold text-white ring-[6px] ring-canvas">{i + 1}</span>
+                                <div key={kind} className="mt-4 grid h-[300px] place-items-center rounded-[24px] bg-sunken px-5 motion-safe:animate-[card-in_0.3s_ease-out]">
+                                    <div className="w-full max-w-[280px]">{s.art}</div>
                                 </div>
-                                <dl className="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
-                                    {d.specs.map((s) => (
-                                        <div key={s.k} className="flex items-baseline justify-between gap-3 border-b border-line py-2.5 text-[11px] lg:text-[12.5px]">
-                                            <dt className="shrink-0 text-ink-subtle">{s.k}</dt>
-                                            <dd className="text-right font-medium">{s.v}</dd>
-                                        </div>
+                                <h3 className="mt-4 text-center text-[20px] leading-[26px]">{s.title}</h3>
+                                <p className="mx-auto mt-1 max-w-[320px] text-balance text-center text-[15px] leading-[21px] text-ink-subtle">{s.desc}</p>
+                            </li>
+                        ))}
+                    </ol>
+                </Reveal>
+            </Container>
+        </section>
+    )
+}
+
+/* ---- Someone leaves --------------------------------------------------------- */
+
+export function Leaves() {
+    const [gone, setGone] = React.useState(false)
+    const places = [
+        { icon: Monitor, name: "Danish's computer", on: "Orders are open", off: "Your store won't open", bad: gone },
+        { icon: Smartphone, name: "Danish's phone", on: "Orders are open", off: "Your store won't open", bad: gone },
+        { icon: KeyRound, name: "Your password", on: "Danish never had it", off: "Nothing to change", bad: false },
+    ]
+    return (
+        <section className={cn(sectionClass, "pt-0 sm:pt-0 lg:pt-0")}>
+            <Container>
+                <Reveal>
+                    <SectionBadge>Leaving</SectionBadge>
+                    <h2 className={h2Class}>
+                        Someone leaves.
+                        <br />
+                        Nothing else changes.
+                    </h2>
+                    <p className={cn(leadClass, "mx-auto mt-4 max-w-[600px] text-balance text-center")}>Remove them, and their access to your store ends at once. Everyone else carries on.</p>
+                </Reveal>
+                <Reveal delay={0.08} className="mt-9 grid grid-cols-1 lg:mt-[50px] lg:grid-cols-[400px_110px_minmax(0,1fr)]">
+                    <div className="self-center rounded-[26px] border border-ink bg-white p-5 shadow-float sm:p-6">
+                        <div className={cn("flex items-center gap-3.5 transition-opacity", gone && "opacity-50")}>
+                            <Face src={face("Danish")} size={60} className={cn(gone && "grayscale")} />
+                            <div>
+                                <p className="text-[19px] font-semibold leading-[26px]">Danish</p>
+                                <p className="text-[14px] text-ink-subtle">{gone ? "Not on your staff" : "Packing"}</p>
+                            </div>
+                        </div>
+                        <p className="mt-5 min-h-[66px] border-t border-line pt-4 text-[14px] leading-[20px] text-ink-subtle">{gone ? "Removed from your staff. Danish's own Seltrax account stays, without your store in it." : "Packs and ships your orders, with a login of their own."}</p>
+                        <button type="button" onClick={() => setGone((g) => !g)} className={cn("mt-3 inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-[11px] text-[15px] font-medium transition-colors", gone ? "border border-line bg-white shadow-key hover:bg-surface" : "bg-[#c0362c] text-white hover:bg-[#a82d24]")}>
+                            {gone ? (
+                                <>
+                                    <Undo2 className="h-4 w-4" aria-hidden /> Add Danish again
+                                </>
+                            ) : (
+                                "Remove from store"
+                            )}
+                        </button>
+                    </div>
+                    <Wires key={String(gone)} count={places.length} rows="right" out />
+                    <span aria-hidden className="mx-auto h-8 w-[2px] bg-ink lg:hidden" />
+                    <ul className="grid auto-rows-fr grid-cols-1 gap-2 lg:gap-0">
+                        {places.map((p) => (
+                            <li key={p.name} className="lg:py-[6px]">
+                                <div className="flex h-full min-h-[104px] items-center gap-4 rounded-[20px] border border-line bg-white px-5 py-4 shadow-key sm:px-6">
+                                    <p.icon className="h-6 w-6 shrink-0" strokeWidth={1.7} aria-hidden />
+                                    <div className="min-w-0 flex-1" aria-live="polite">
+                                        <p className="text-[17px] font-semibold leading-[23px]">{p.name}</p>
+                                        <p className="text-[15px] leading-[21px] text-ink-subtle">{gone ? p.off : p.on}</p>
+                                    </div>
+                                    <span className={cn("grid h-9 w-9 shrink-0 place-items-center rounded-full transition-colors", p.bad ? "bg-[#fdecea] text-[#c0362c]" : "bg-[#e7f6ec] text-[#0b6b3a]")}>{p.bad ? <Lock className="h-4 w-4" aria-hidden /> : <Check className="h-4 w-4" strokeWidth={2.6} aria-hidden />}</span>
+                                </div>
+                            </li>
+                        ))}
+                    </ul>
+                </Reveal>
+            </Container>
+        </section>
+    )
+}
+
+/* ---- Owner, admin, staff --------------------------------------------------- */
+
+const levels: [what: string, owner: boolean, admin: boolean, staff: boolean | string][] = [
+    ["Work in the store every day", true, true, "The areas you tick"],
+    ["Delete products and customers", true, true, false],
+    ["Download your customer list", true, true, false],
+    ["Add staff and make roles", true, true, false],
+    ["Make someone an admin", true, false, false],
+    ["Connect couriers and payment gateways", true, false, false],
+    ["Plan, billing and domains", true, false, false],
+]
+
+function Mark({ value }: { value: boolean | string }) {
+    if (typeof value === "string") return <span className="text-[13px] font-medium leading-[17px] sm:text-[15px]">{value}</span>
+    return value ? (
+        <>
+            <Check className="mx-auto h-5 w-5" strokeWidth={2.4} aria-hidden />
+            <span className="sr-only">Yes</span>
+        </>
+    ) : (
+        <>
+            <Minus className="mx-auto h-4 w-4 text-ink-faint" aria-hidden />
+            <span className="sr-only">No</span>
+        </>
+    )
+}
+
+export function Levels() {
+    return (
+        <section className={cn(sectionClass, "pt-0 sm:pt-0 lg:pt-0")}>
+            <Container>
+                <Reveal>
+                    <h2 className={h2Class}>Some things stay with you</h2>
+                    <p className={cn(leadClass, "mx-auto mt-4 max-w-[620px] text-balance text-center")}>Even when someone can open Products or Customers, these stay out of their reach.</p>
+                </Reveal>
+                <Reveal delay={0.08} className="mx-auto mt-9 max-w-[940px] overflow-hidden rounded-[28px] border border-line lg:mt-[50px]">
+                    <table className="w-full table-fixed border-collapse text-[14px] sm:text-[16px]">
+                        <thead>
+                            <tr className="bg-surface text-[14px] sm:text-[17px]">
+                                <th className="w-[40%] px-4 py-4 text-left sm:px-7">
+                                    <span className="sr-only">What they can do</span>
+                                </th>
+                                {["Owner", "Admin", "Staff"].map((l) => (
+                                    <th key={l} scope="col" className="px-1 py-4 font-semibold">
+                                        {l}
+                                    </th>
+                                ))}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {levels.map(([what, ...who]) => (
+                                <tr key={what} className="border-t border-line">
+                                    <th scope="row" className="px-4 py-4 text-left font-medium leading-[20px] sm:px-7">
+                                        {what}
+                                    </th>
+                                    {who.map((v, i) => (
+                                        <td key={i} className="px-1 py-4 text-center">
+                                            <Mark value={v} />
+                                        </td>
                                     ))}
-                                </dl>
-                            </article>
-                        </Reveal>
-                    ))}
-                </div>
-            </section>
-        </Container>
-    )
-}
-
-/* ---- Spec + comparison + FAQ ------------------------------------------------- */
-
-const sheet = [
-    ["Staff accounts", "Unlimited"],
-    ["Cost per staff account", "Rs 0 — included in Rs 1,999/month"],
-    ["Role presets", "Manager · Packer · Support · Marketing"],
-    ["Custom roles", "Yes, saved for reuse"],
-    ["Permission areas", "9"],
-    ["Levels per area", "No access · View · Edit"],
-    ["Hide revenue", "Yes, per person"],
-    ["Activity log", "Every change, per person"],
-    ["Revoke access", "Instant, all devices"],
-    ["Suspend", "Pause without deleting"],
-    ["Mobile app", "Own login, same permissions"],
-    ["Billing & staff management", "Owner only"],
-]
-
-export function StaffSpec() {
-    return (
-        <Container>
-            <section className="pb-6 pt-14 lg:pt-24">
-                <Reveal>
-                    <SectionBadge>Spec sheet</SectionBadge>
-                    <h2 className={h2Class}>Staff accounts, itemised</h2>
-                </Reveal>
-                <Reveal className="mt-8 lg:mt-12">
-                    <div className="overflow-hidden rounded-2xl border border-line bg-white">
-                        <table className="w-full border-collapse text-[11px] lg:text-[13px]">
-                            <tbody>
-                                {sheet.map(([k, v], i) => (
-                                    <tr key={k} className={i % 2 === 0 ? "bg-white" : "bg-surface"}>
-                                        <th scope="row" className="w-1/2 px-4 py-3 text-left font-medium text-ink-muted lg:px-6">{k}</th>
-                                        <td className="px-4 py-3 font-medium lg:px-6">{v}</td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
-                </Reveal>
-            </section>
-        </Container>
-    )
-}
-
-type Cell = "yes" | "no" | "partial"
-const rows: { row: string; s: Cell; sh: Cell; w: Cell }[] = [
-    { row: "Unlimited staff accounts", s: "yes", sh: "no", w: "partial" },
-    { row: "No extra cost per staff member", s: "yes", sh: "partial", w: "partial" },
-    { row: "Hide revenue from specific staff", s: "yes", sh: "yes", w: "no" },
-    { row: "Role presets built for COD teams (packer, support)", s: "yes", sh: "no", w: "no" },
-    { row: "Per-person activity log", s: "yes", sh: "partial", w: "no" },
-    { row: "Same permissions in the mobile app", s: "yes", sh: "yes", w: "partial" },
-    { row: "No plugin needed for granular roles", s: "yes", sh: "yes", w: "no" },
-]
-function CellIcon({ v }: { v: Cell }) {
-    if (v === "yes") return <span className="inline-grid h-6 w-6 place-items-center rounded-full text-white" style={{ background: ACCENT }}><Check className="h-3.5 w-3.5" /></span>
-    if (v === "partial") return <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-line text-ink-muted"><Minus className="h-3.5 w-3.5" /></span>
-    return <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-sunken text-ink-subtle"><X className="h-3.5 w-3.5" /></span>
-}
-
-export function StaffComparison() {
-    return (
-        <Container>
-            <section className="pb-6 pt-14 lg:pt-24">
-                <Reveal>
-                    <SectionBadge>Side by side</SectionBadge>
-                    <h2 className={h2Class}>Staff on Seltrax vs elsewhere</h2>
-                </Reveal>
-                <Reveal className="mt-8 lg:mt-12">
-                    <div className="overflow-x-auto rounded-2xl border border-line bg-white">
-                        <table className="w-full sm:min-w-[560px] border-collapse text-[11px] lg:text-[13px]">
-                            <thead>
-                                <tr className="border-b border-line bg-surface">
-                                    <th className="py-3 pl-4 pr-1.5 text-left font-medium text-ink-subtle sm:px-4 lg:px-6">Staff accounts</th>
-                                    <th className="px-1.5 py-3 text-center font-semibold sm:px-4 lg:px-6">Seltrax</th>
-                                    <th className="px-1.5 py-3 text-center font-medium text-ink-subtle sm:px-4 lg:px-6">Shopify</th>
-                                    <th className="px-1.5 py-3 text-center font-medium text-ink-subtle sm:px-4 lg:px-6">WooCommerce</th>
                                 </tr>
-                            </thead>
-                            <tbody>
-                                {rows.map((r) => (
-                                    <tr key={r.row} className="border-b border-line-soft last:border-b-0">
-                                        <td className="py-3 pl-4 pr-1.5 sm:px-4 lg:px-6">{r.row}</td>
-                                        <td className="px-1.5 py-3 text-center sm:px-4 lg:px-6"><CellIcon v={r.s} /></td>
-                                        <td className="px-1.5 py-3 text-center sm:px-4 lg:px-6"><CellIcon v={r.sh} /></td>
-                                        <td className="px-1.5 py-3 text-center sm:px-4 lg:px-6"><CellIcon v={r.w} /></td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
-                    <p className="mt-3 text-center text-[10px] text-ink-subtle lg:text-[11px]">Competitor plans and staff limits change — check their current pricing pages.</p>
+                            ))}
+                        </tbody>
+                    </table>
                 </Reveal>
-            </section>
-        </Container>
+            </Container>
+        </section>
     )
 }
+
+/* ---- FAQ ---------------------------------------------------------------------- */
 
 const faqs = [
-    { q: "Is there really no limit on staff accounts?", a: "No limit, and no charge. Add two people or twenty — the plan stays Rs 1,999 a month." },
-    { q: "Can a staff member see my sales and revenue?", a: "Only if you give them access to Analytics or Cash. Packers and support staff can work with orders all day without ever seeing a total." },
-    { q: "What happens when someone leaves?", a: "Remove them from Staff and they're signed out of the dashboard and the mobile app immediately. Their past actions stay in the activity log." },
-    { q: "Can I see who changed an order?", a: "Yes. Every change on an order — confirmation, edit, dispatch, cancellation — shows the staff member who made it, and the activity log lets you filter by person." },
-    { q: "Can staff use the mobile app?", a: "Yes, with their own login. They see exactly what their role allows, and nothing else." },
+    { q: "Does each person cost extra?", a: "No. Staff accounts are part of the one Seltrax plan, and there's no limit on how many people you add." },
+    { q: "Can my staff see my sales?", a: "Only if their role includes Home or Analytics. Someone with Orders still sees the amount on each order, because the courier has to collect it." },
+    { q: "Can I make my own roles?", a: "Yes. Start from a ready-made one or from nothing, give it a name such as Packing staff, and tick the areas it needs." },
+    { q: "Does it work in the mobile app too?", a: "Yes. They sign in to the Android app with the same login, and the same limits apply there." },
+    { q: "Can one person work on two stores?", a: "Yes. They use one login and switch between the stores. They can have a different role in each." },
 ]
 
 export function StaffFAQ() {
     const [open, setOpen] = React.useState<number | null>(0)
     return (
         <Container>
-            <section className="pb-16 pt-14 lg:pb-24 lg:pt-24">
+            <section className="pb-16 lg:pb-24">
                 <Reveal className="mx-auto max-w-[760px]">
                     <SectionBadge>FAQ</SectionBadge>
                     <h2 className={h2Class}>Questions about staff accounts</h2>
@@ -678,14 +484,14 @@ export function StaffFAQ() {
                             const on = open === i
                             return (
                                 <li key={f.q} className={cn(i > 0 && "border-t border-line-soft")}>
-                                    <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : i)} className="flex w-full items-start gap-3 py-3.5 text-left text-[12px] font-medium transition-colors hover:text-ink-muted lg:py-4 lg:text-[15px]">
+                                    <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : i)} className="flex w-full items-start gap-3 py-4 text-left text-[15px] font-medium transition-colors hover:text-ink-muted">
                                         <span className="flex-1">{f.q}</span>
-                                        <span className="mt-0.5 text-[14px] leading-none text-ink-subtle transition-transform lg:text-[18px]" style={{ transform: on ? "rotate(45deg)" : "none" }}>+</span>
+                                        <span aria-hidden className="mt-0.5 text-[18px] leading-none text-ink-subtle transition-transform" style={{ transform: on ? "rotate(45deg)" : "none" }}>+</span>
                                     </button>
                                     <AnimatePresence initial={false}>
                                         {on && (
                                             <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25 }} className="overflow-hidden">
-                                                <p className="pb-5 pr-6 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">{f.a}</p>
+                                                <p className="pb-5 pr-6 text-[15px] leading-relaxed text-ink-muted">{f.a}</p>
                                             </motion.div>
                                         )}
                                     </AnimatePresence>
@@ -693,17 +499,6 @@ export function StaffFAQ() {
                             )
                         })}
                     </ul>
-                    <div className="mt-8 flex flex-wrap justify-center gap-2">
-                        <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-lg bg-ink px-4 py-2 text-[14px] font-medium text-white transition-colors hover:bg-black shadow-button">
-                            Add your team free <ArrowUpRight className="h-3.5 w-3.5" />
-                        </Link>
-                        <Link href="/orders" className="inline-flex items-center gap-1 rounded-lg border border-line-strong px-4 py-2 text-[14px] font-medium transition-colors hover:bg-sunken bg-white">
-                            <ClipboardList className="h-3.5 w-3.5" /> Orders
-                        </Link>
-                        <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-[12px] font-medium text-ink-muted hover:text-ink">
-                            <Banknote className="h-3.5 w-3.5" /> Book a demo
-                        </a>
-                    </div>
                 </Reveal>
             </section>
         </Container>

@@ -1,570 +1,448 @@
 "use client"
 
 import * as React from "react"
-import Link from "next/link"
+import Image from "next/image"
 import { AnimatePresence, motion } from "framer-motion"
-import {
-    ArrowUpRight,
-    Banknote,
-    Bell,
-    Check,
-    ClipboardCheck,
-    Landmark,
-    MapPin,
-    Minus,
-    Package,
-    PackageCheck,
-    PackageX,
-    Pause,
-    Phone,
-    Play,
-    RotateCcw,
-    Scale,
-    ShieldAlert,
-    Smartphone,
-    Truck,
-    X,
-} from "lucide-react"
+import { Boxes, ChartNoAxesColumn, Check, ClipboardList, MapPinned, Printer, Truck, Undo2 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { REGISTER_URL } from "@/lib/config"
+import { rs } from "@/components/analytics/chart"
 import { HomeNavbar } from "@/components/home/navbar"
-import { HeroBackdrop, ACCENT, Container, Flag, Reveal, Display, h2Class, shadow, SectionBadge } from "@/components/home/ui"
+import { ButtonLink, Container, Reveal, SectionBadge, h2Class, leadClass, sectionClass } from "@/components/home/ui"
+import { Wires } from "@/components/home/wires"
+import { Board } from "./board"
 
-const DEMO_URL = "https://calendar.app.google/gBGzD46JoktRZFa78"
-const ease = [0.22, 1, 0.36, 1] as const
-const float = (delay: number) => ({
-    initial: { opacity: 0, y: 24 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.7, delay, ease },
-})
-const couriers = ["TCS", "Leopards", "M&P"] as const
-
-/* ---- Order lifecycle ------------------------------------------------------ */
-
-const stages = [
-    { key: "placed", label: "Order placed", icon: Smartphone, status: "New", note: "Hira ordered a Cotton Kurta — Rs 2,450, cash on delivery. Phone number captured at checkout.", pill: "COD · Rs 2,450" },
-    { key: "confirmed", label: "Confirmed", icon: Phone, status: "Confirmed", note: "Order confirmed with the customer before anything ships — the single biggest cut to fake orders.", pill: "Confirmed by phone" },
-    { key: "dispatched", label: "Dispatched", icon: Truck, status: "Dispatched", note: "Booked with Leopards in one click. The tracking number is saved on the order and sent to the customer.", pill: "Leopards · #004518-7742" },
-    { key: "delivered", label: "Delivered", icon: PackageCheck, status: "Delivered", note: "Delivered and Rs 2,450 collected at the door. The order flips to Delivered from the courier's update.", pill: "Rs 2,450 collected" },
-    { key: "remitted", label: "Cash remitted", icon: Landmark, status: "Remitted", note: "Leopards pays out the collected cash in their next remittance. It's matched to this order automatically.", pill: "Remitted · Rs 2,450" },
-]
+/* ---- Hero ---------------------------------------------------------------- */
 
 export function CODHero() {
     return (
-        <section className="relative">
-            <HeroBackdrop />
-            <div className="relative z-30">
-                <HomeNavbar />
-                <Container className="grid grid-cols-1 items-center gap-10 pb-12 pt-10 md:grid-cols-2 md:gap-8 lg:pb-20 lg:pt-16">
-                    <div className="text-center md:text-left">
-                        <motion.span {...float(0)} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-[11px] font-medium text-ink-soft lg:text-[12px]">
-                            <Banknote className="h-3 w-3" style={{ color: ACCENT }} />
-                            Cash on Delivery
-                        </motion.span>
-                        <motion.h1 {...float(0.05)} className="mt-4 text-[36px] font-semibold leading-[1.08] tracking-[-0.01em] sm:text-[50px] lg:text-[62px]">
-                            Cash on Delivery,
-                            <br />
-                            <Display>done properly</Display>
-                        </motion.h1>
-                        <motion.p {...float(0.1)} className="mx-auto mt-4 max-w-[440px] text-[14px] leading-relaxed text-ink-soft md:mx-0 lg:text-[15px]">
-                            In Pakistan the order isn&apos;t done when it&apos;s placed — it&apos;s done when the cash is in your account.
-                            Seltrax runs the whole journey: confirmation, courier booking, tracking, delivery, returns and the
-                            remittance that finally pays you. Built in, not bolted on.
-                        </motion.p>
-                        <motion.div {...float(0.15)} className="mt-6 flex flex-wrap items-center justify-center gap-2 md:justify-start">
-                            <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-lg bg-ink px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-black shadow-button">
-                                Start free trial <ArrowUpRight className="h-3.5 w-3.5" />
-                            </Link>
-                            <a href="#reconcile" className="inline-flex items-center gap-1 rounded-lg border border-line-strong bg-white px-4 py-2.5 text-[14px] font-medium transition-colors hover:bg-surface lg:px-5">
-                                See the reconciliation
-                            </a>
-                        </motion.div>
-                        <motion.ul {...float(0.2)} className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-1.5 text-[10px] text-ink-muted md:justify-start lg:text-[12px]">
-                            {["COD selected by default", "TCS · Leopards · M&P booking", "Tracking on every order", "Remittance matched automatically"].map((t) => (
-                                <li key={t} className="inline-flex items-center gap-1">
-                                    <Check className="h-3 w-3" style={{ color: ACCENT }} /> {t}
-                                </li>
-                            ))}
-                        </motion.ul>
+        <section>
+            <HomeNavbar />
+            <Container className="pb-8 pt-12 sm:pt-16 lg:pt-[84px]">
+                <div className="text-center">
+                    <h1 className="text-[clamp(31px,9.2vw,56px)] leading-[1.06] lg:text-[68px]">
+                        From &ldquo;yes, send it&rdquo;
+                        <br />
+                        to cash in hand.
+                    </h1>
+                    <p className={cn(leadClass, "mx-auto mt-4 max-w-[620px] text-balance")}>Confirm the order, book the courier, follow the parcel and see what&apos;s left to collect. One screen, no courier portals.</p>
+                    <div className="mt-6 flex flex-wrap justify-center gap-2">
+                        <ButtonLink href={REGISTER_URL}>Create your store</ButtonLink>
+                        <ButtonLink href="#confirm" light>
+                            See each step
+                        </ButtonLink>
                     </div>
-                    <motion.div {...float(0.2)}>
-                        <Lifecycle />
-                    </motion.div>
-                </Container>
-            </div>
+                </div>
+                <div className="mt-11 lg:mt-14">
+                    <Board />
+                </div>
+            </Container>
         </section>
     )
 }
 
-function Lifecycle() {
-    const [i, setI] = React.useState(0)
-    const [playing, setPlaying] = React.useState(true)
-    const s = stages[i]
+/* ---- Small shared pieces --------------------------------------------------- */
 
-    React.useEffect(() => {
-        if (!playing) return
-        const id = window.setTimeout(() => setI((x) => (x + 1) % stages.length), 2400)
-        return () => window.clearTimeout(id)
-    }, [i, playing])
-
+function Heading({ badge, lines, children }: { badge: string; lines: [string, string]; children?: React.ReactNode }) {
     return (
-        <div className={`mx-auto w-full max-w-[460px] rounded-2xl bg-white p-4 lg:p-5 ${shadow}`}>
-            <div className="flex items-center justify-between">
-                <p className="text-[11px] font-semibold lg:text-[13px]">One COD order, start to finish</p>
-                <button type="button" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause" : "Play"} className="grid h-7 w-7 place-items-center rounded-full border border-line-strong transition-colors hover:bg-sunken">
-                    {playing ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
-                </button>
-            </div>
+        <Reveal>
+            <SectionBadge>{badge}</SectionBadge>
+            <h2 className={h2Class}>
+                {lines[0]}
+                <br />
+                {lines[1]}
+            </h2>
+            {children && <p className={cn(leadClass, "mx-auto mt-4 max-w-[620px] text-balance text-center")}>{children}</p>}
+        </Reveal>
+    )
+}
 
-            {/* Stepper */}
-            <ol className="mt-4 flex items-center">
-                {stages.map((st, k) => {
-                    const done = k < i
-                    const on = k === i
-                    return (
-                        <li key={st.key} className="flex flex-1 items-center last:flex-none">
-                            <button
-                                type="button"
-                                onClick={() => { setI(k); setPlaying(false) }}
-                                aria-current={on ? "step" : undefined}
-                                aria-label={st.label}
-                                className={cn("grid h-8 w-8 shrink-0 place-items-center rounded-full border transition-colors", on ? "border-transparent text-white" : done ? "border-transparent bg-ink text-white" : "border-line-strong bg-white text-ink-subtle")}
-                                style={on ? { background: ACCENT } : undefined}
-                            >
-                                {done ? <Check className="h-3.5 w-3.5" /> : <st.icon className="h-3.5 w-3.5" />}
-                            </button>
-                            {k < stages.length - 1 && (
-                                <div className="mx-1 h-[2px] flex-1 overflow-hidden rounded-full bg-line-soft">
-                                    <motion.div className="h-full bg-ink" initial={false} animate={{ width: k < i ? "100%" : "0%" }} transition={{ duration: 0.4, ease }} />
-                                </div>
-                            )}
-                        </li>
-                    )
-                })}
-            </ol>
+const Stem = () => <span aria-hidden className="mx-auto h-8 w-[2px] bg-ink lg:hidden" />
 
-            {/* Order card */}
-            <AnimatePresence mode="wait" initial={false}>
-                <motion.div key={s.key} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25, ease }} className="mt-4 rounded-xl border border-line-soft bg-surface p-3.5">
-                    <div className="flex items-start justify-between gap-3">
-                        <div className="flex items-center gap-2.5">
-                            <Flag code="pk" size={26} />
-                            <div className="text-[10px] leading-tight lg:text-[12px]">
-                                <p className="font-semibold">Order-0032 · Hira Malik</p>
-                                <p className="text-ink-subtle">Cotton Kurta — Navy · Lahore</p>
-                            </div>
+/* Text that slides when it changes. */
+function Swap({ id, className, children }: { id: string; className?: string; children: React.ReactNode }) {
+    return (
+        <AnimatePresence mode="popLayout" initial={false}>
+            <motion.span key={id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.2 }} className={cn("block", className)}>
+                {children}
+            </motion.span>
+        </AnimatePresence>
+    )
+}
+
+type Tone = "good" | "bad" | "wait"
+const tones: Record<Tone, string> = { good: "text-[#0b6b3a]", bad: "text-[#c0362c]", wait: "text-[#a35b00]" }
+
+function Results({ items }: { items: { icon: React.ElementType; name: string; value: string; note: string; tone: Tone }[] }) {
+    return (
+        <ul className="grid auto-rows-fr grid-cols-1 gap-2 lg:gap-0">
+            {items.map((r) => (
+                <li key={r.name} className="lg:py-[6px]">
+                    <div className="flex h-full min-h-[112px] items-center gap-4 rounded-[20px] border border-line bg-white px-5 py-4 shadow-key sm:px-6">
+                        <r.icon className="h-6 w-6 shrink-0" strokeWidth={1.7} aria-hidden />
+                        <div className="min-w-0 flex-1" aria-live="polite">
+                            <p className="text-[14px] leading-[19px] text-ink-subtle">{r.name}</p>
+                            <Swap id={r.value}>
+                                <b className={cn("block text-[19px] font-semibold leading-[26px]", tones[r.tone])}>{r.value}</b>
+                                <span className="block text-[14px] leading-[19px] text-ink-subtle">{r.note}</span>
+                            </Swap>
                         </div>
-                        <span className="shrink-0 rounded-full px-2 py-0.5 text-[9px] font-semibold text-white lg:text-[10px]" style={{ background: i === stages.length - 1 ? "#0F9D58" : ACCENT }}>
-                            {s.status}
-                        </span>
                     </div>
-                    <p className="mt-3 text-[14px] leading-relaxed text-ink-soft lg:text-[15px]">{s.note}</p>
-                    <div className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-white px-2.5 py-1.5 text-[10px] font-medium ring-1 ring-line lg:text-[11px]">
-                        <s.icon className="h-3 w-3" style={{ color: ACCENT }} /> {s.pill}
-                    </div>
-                </motion.div>
-            </AnimatePresence>
-            <p className="mt-2.5 text-center text-[9px] text-ink-subtle lg:text-[10px]">
-                Step {i + 1} of {stages.length} · {s.label}
-            </p>
-        </div>
+                </li>
+            ))}
+        </ul>
     )
 }
 
-/* ---- Why COD-first ---------------------------------------------------- */
+/* ---- Ask before you ship --------------------------------------------------- */
 
-export function WhyCOD() {
-    return (
-        <Container>
-            <section className="pb-6 pt-14 lg:pt-24">
-                <Reveal>
-                    <SectionBadge>Built for how Pakistan buys</SectionBadge>
-                    <h2 className={h2Class}>COD is the default, not an add-on</h2>
-                    <p className="mx-auto mt-4 max-w-[640px] text-center text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">
-                        The overwhelming majority of online orders in Pakistan are paid at the door. Platforms built for card
-                        payments treat that as an edge case — a &ldquo;manual payment method&rdquo; with no courier, no tracking, no
-                        idea when the cash actually arrives. Seltrax starts from the door and works backwards.
-                    </p>
-                </Reveal>
-                <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:mt-14 lg:gap-6">
-                    {[
-                        { n: "1", l: "click to book a courier — TCS, Leopards or M&P", },
-                        { n: "0", l: "apps or plugins to make COD work" },
-                        { n: "100%", l: "of orders tracked from checkout to remittance" },
-                    ].map((p, k) => (
-                        <Reveal key={p.l} delay={k * 0.08}>
-                            <div className="h-full rounded-2xl border border-line bg-white p-6 text-center lg:p-8">
-                                <Display className="block text-[56px] leading-none tracking-[-0.02em] lg:text-[72px]">{p.n}</Display>
-                                <p className="mt-3 text-[14px] leading-relaxed text-ink-soft lg:text-[15px]">{p.l}</p>
-                            </div>
-                        </Reveal>
-                    ))}
-                </div>
-            </section>
-        </Container>
-    )
+type Reply = "yes" | "no" | "none"
+const replies: Record<Reply, { pick: string; text?: string; results: [string, string, Tone][] }> = {
+    yes: {
+        pick: "Yes",
+        text: "Yes, please send it.",
+        results: [["Confirmed", "It moves to To ship", "good"], ["Kept for Hina", "Nobody else can buy this one", "good"], ["Ready to book", "You ship what people really want", "good"]],
+    },
+    no: {
+        pick: "No",
+        text: "Sorry, I changed my mind.",
+        results: [["Cancelled", "Before it cost you anything", "bad"], ["Back on sale", "The shawl can be ordered again", "good"], ["Nothing booked", "No delivery charge, no return charge", "good"]],
+    },
+    none: {
+        pick: "No answer",
+        results: [["Still New", "After 2 days it's marked as waiting", "wait"], ["Kept for now", "Until you confirm or cancel", "wait"], ["Not booked", "Call from the order and ask again", "wait"]],
+    },
 }
-
-/* ---- The flow, stage by stage ------------------------------------------ */
-
-type Stage = { icon: React.ElementType; kicker: string; title: string; intro: string; specs: { k: string; v: string }[] }
-const flow: Stage[] = [
-    {
-        icon: Smartphone,
-        kicker: "1 · Checkout",
-        title: "Phone number first, COD selected",
-        intro: "The checkout is built around the door, not the card: four fields, cash on delivery pre-selected, and the customer's phone captured before anything else.",
-        specs: [
-            { k: "Fields", v: "Name · phone · city · address" },
-            { k: "Default payment", v: "Cash on Delivery" },
-            { k: "City", v: "Picker with courier coverage" },
-            { k: "Fees", v: "COD / delivery fee per city or flat" },
-            { k: "Order note", v: "Optional, shown to packer" },
-            { k: "Confirmation", v: "SMS / WhatsApp with order number" },
-        ],
-    },
-    {
-        icon: Phone,
-        kicker: "2 · Confirmation",
-        title: "Confirm before you ship",
-        intro: "Fake and impulse orders are the tax on COD. A confirmation step before dispatch — call, SMS or WhatsApp — is where most of it gets stopped.",
-        specs: [
-            { k: "Status", v: "New → Confirmed / Cancelled" },
-            { k: "Channels", v: "Call · SMS · WhatsApp link" },
-            { k: "One-tap", v: "Customer confirms from the message" },
-            { k: "Auto-cancel", v: "Unconfirmed after N hours (optional)" },
-            { k: "History", v: "Every attempt logged on the order" },
-        ],
-    },
-    {
-        icon: Truck,
-        kicker: "3 · Dispatch",
-        title: "Book the courier in a click",
-        intro: "Pick the courier, print the label, done. The consignment number is saved on the order and sent to the customer automatically.",
-        specs: [
-            { k: "Couriers", v: couriers.join(" · ") },
-            { k: "Booking", v: "From the order, one click" },
-            { k: "Label", v: "Printable with address & COD amount" },
-            { k: "Tracking no.", v: "Saved on the order, sent to customer" },
-            { k: "Bulk", v: "Dispatch a day's orders together" },
-            { k: "Status", v: "Confirmed → Dispatched" },
-        ],
-    },
-    {
-        icon: MapPin,
-        kicker: "4 · Tracking",
-        title: "Everyone knows where the parcel is",
-        intro: "The courier's scans update the order; the customer gets a tracking link; you see every order's stage on one screen instead of three courier portals.",
-        specs: [
-            { k: "Updates", v: "From courier scans, automatic" },
-            { k: "Customer", v: "Tracking link by SMS / WhatsApp" },
-            { k: "You", v: "Orders board by stage & courier" },
-            { k: "Alerts", v: "Stuck, attempted, refused" },
-            { k: "Mobile app", v: "Same board on your phone" },
-        ],
-    },
-    {
-        icon: PackageX,
-        kicker: "5 · Returns (RTO)",
-        title: "Refused parcels, handled",
-        intro: "Some parcels come back. Seltrax records the return, restocks the item, flags the customer, and keeps the cost visible so RTO never quietly eats your margin.",
-        specs: [
-            { k: "Status", v: "Delivered / Returned (RTO)" },
-            { k: "Stock", v: "Restocked on return" },
-            { k: "Customer", v: "Refusal count on their profile" },
-            { k: "Defence", v: "Confirm-first for flagged numbers" },
-            { k: "Reporting", v: "RTO rate by city, courier, product" },
-        ],
-    },
-    {
-        icon: Landmark,
-        kicker: "6 · Reconciliation",
-        title: "Know what's collected, what's pending, what's paid",
-        intro: "Couriers collect your cash and remit it later, in batches. Seltrax matches each remittance to orders, so you can see exactly what's still sitting with the courier.",
-        specs: [
-            { k: "Per order", v: "Collected · Pending · Remitted" },
-            { k: "Per courier", v: "Outstanding balance, live" },
-            { k: "Remittance", v: "Import / match statements" },
-            { k: "Deductions", v: "COD & delivery fees itemised" },
-            { k: "Export", v: "CSV for your accountant" },
-        ],
-    },
+const resultNames = [
+    { icon: ClipboardList, name: "The order" },
+    { icon: Boxes, name: "Your stock" },
+    { icon: Truck, name: "The courier" },
 ]
 
-export function Flow() {
+export function Ask() {
+    const [reply, setReply] = React.useState<Reply>("yes")
+    const r = replies[reply]
     return (
-        <Container>
-            <section className="pb-6 pt-14 lg:pt-24">
-                <Reveal>
-                    <SectionBadge>The whole journey</SectionBadge>
-                    <h2 className={h2Class}>From checkout to cash in the bank</h2>
-                </Reveal>
-                <div className="mt-10 space-y-6 lg:mt-14 lg:space-y-8">
-                    {flow.map((d, i) => (
-                        <Reveal key={d.title} delay={0.04}>
-                            <article className={cn("grid grid-cols-1 gap-6 rounded-2xl border border-line bg-white p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-10 lg:p-8", i % 2 === 1 && "md:[&>*:first-child]:order-2")}>
-                                <div>
-                                    <span className="grid h-9 w-9 place-items-center rounded-lg bg-ink text-white">
-                                        <d.icon className="h-4 w-4" />
-                                    </span>
-                                    <p className="mt-4 text-[13px] font-semibold text-ink-subtle">{d.kicker}</p>
-                                    <h3 className="mt-1 text-[20px] font-semibold leading-tight tracking-[-0.02em] lg:text-[26px]">{d.title}</h3>
-                                    <p className="mt-3 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">{d.intro}</p>
-                                </div>
-                                <dl className="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
-                                    {d.specs.map((s) => (
-                                        <div key={s.k} className="flex items-baseline justify-between gap-3 border-b border-line py-2.5 text-[11px] lg:text-[12.5px]">
-                                            <dt className="shrink-0 text-ink-subtle">{s.k}</dt>
-                                            <dd className="text-right font-medium">{s.v}</dd>
-                                        </div>
-                                    ))}
-                                </dl>
-                            </article>
-                        </Reveal>
-                    ))}
-                </div>
-            </section>
-        </Container>
-    )
-}
-
-/* ---- RTO / fake-order defences ---------------------------------------- */
-
-const defences = [
-    { icon: ClipboardCheck, title: "Confirm before dispatch", desc: "Nothing ships until the customer confirms — by call, or one tap on the SMS/WhatsApp link." },
-    { icon: ShieldAlert, title: "Repeat-refusal flags", desc: "Numbers that have refused before are flagged on every new order, so you can confirm harder or decline." },
-    { icon: MapPin, title: "Address & city checks", desc: "City picker limited to courier coverage; incomplete addresses are caught before booking." },
-    { icon: Bell, title: "Stuck-parcel alerts", desc: "Attempted deliveries and stalled parcels surface immediately, while a call can still save the order." },
-    { icon: Scale, title: "RTO reporting", desc: "Return rate by city, courier and product — find the pattern behind the losses." },
-    { icon: Banknote, title: "Fees, itemised", desc: "COD and return charges are recorded per order, so margin per delivered order is real, not guessed." },
-]
-
-export function Defences() {
-    return (
-        <Container>
-            <section className="pb-6 pt-14 lg:pt-24">
-                <Reveal>
-                    <SectionBadge>The COD tax</SectionBadge>
-                    <h2 className={h2Class}>Fewer fake orders, fewer returns</h2>
-                    <p className="mx-auto mt-4 max-w-[560px] text-center text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">
-                        Every refused parcel costs you the delivery both ways. These are the tools that keep that number down.
-                    </p>
-                </Reveal>
-                <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-4">
-                    {defences.map((f, i) => (
-                        <Reveal key={f.title} delay={i * 0.05}>
-                            <div className="h-full rounded-2xl border border-line bg-white p-5 transition-colors hover:bg-surface">
-                                <span className="grid h-9 w-9 place-items-center rounded-lg bg-ink text-white">
-                                    <f.icon className="h-4 w-4" />
-                                </span>
-                                <p className="mt-4 text-[13px] font-semibold lg:text-[15px]">{f.title}</p>
-                                <p className="mt-1 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">{f.desc}</p>
-                            </div>
-                        </Reveal>
-                    ))}
-                </div>
-            </section>
-        </Container>
-    )
-}
-
-/* ---- Reconciliation board (interactive) --------------------------------- */
-
-type Row = { id: string; customer: string; city: string; courier: (typeof couriers)[number]; amount: number; stage: "Dispatched" | "Delivered" | "Remitted" | "Returned" }
-const orders: Row[] = [
-    { id: "0028", customer: "Hamza Iqbal", city: "Karachi", courier: "TCS", amount: 4200, stage: "Remitted" },
-    { id: "0029", customer: "Sana Malik", city: "Lahore", courier: "Leopards", amount: 1800, stage: "Delivered" },
-    { id: "0030", customer: "Bilal Ahmed", city: "Islamabad", courier: "M&P", amount: 2950, stage: "Dispatched" },
-    { id: "0031", customer: "Mariam Khan", city: "Faisalabad", courier: "TCS", amount: 2450, stage: "Returned" },
-    { id: "0032", customer: "Hira Malik", city: "Lahore", courier: "Leopards", amount: 2450, stage: "Delivered" },
-    { id: "0033", customer: "Usman Tariq", city: "Multan", courier: "M&P", amount: 5700, stage: "Delivered" },
-    { id: "0034", customer: "Zainab Raza", city: "Karachi", courier: "TCS", amount: 3200, stage: "Remitted" },
-    { id: "0035", customer: "Omar Farooq", city: "Peshawar", courier: "Leopards", amount: 1500, stage: "Dispatched" },
-]
-const stageStyle: Record<Row["stage"], string> = {
-    Dispatched: "bg-sunken text-ink-muted",
-    Delivered: "bg-[#E8F0FF] text-[#1D5FCC]",
-    Remitted: "bg-[#E6F4EC] text-[#0F7A44]",
-    Returned: "bg-[#FDECEC] text-[#B42318]",
-}
-const rs = (n: number) => `Rs ${n.toLocaleString("en-PK")}`
-
-export function Reconciliation() {
-    const [courier, setCourier] = React.useState<"All" | (typeof couriers)[number]>("All")
-    const rows = orders.filter((o) => courier === "All" || o.courier === courier)
-    const sum = (st: Row["stage"]) => rows.filter((o) => o.stage === st).reduce((a, o) => a + o.amount, 0)
-    const inTransit = sum("Dispatched")
-    const collected = sum("Delivered")
-    const remitted = sum("Remitted")
-    const returned = rows.filter((o) => o.stage === "Returned").length
-
-    return (
-        <Container>
-            <section id="reconcile" className="scroll-mt-6 pb-6 pt-14 lg:pt-24">
-                <Reveal>
-                    <SectionBadge>Where&apos;s my money?</SectionBadge>
-                    <h2 className={h2Class}>The reconciliation board</h2>
-                    <p className="mx-auto mt-4 max-w-[560px] text-center text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">
-                        Every COD order in one place, with the cash&apos;s real location: still with the parcel, collected at the door, or paid out
-                        to you. Filter by courier to see what each one still owes.
-                    </p>
-                </Reveal>
-
-                <Reveal className="mt-8 lg:mt-12">
-                    <div className="rounded-2xl border border-line bg-white p-3 lg:p-4">
-                        <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-                            <div role="tablist" className="flex rounded-full bg-white p-1 ring-1 ring-line">
-                                {(["All", ...couriers] as const).map((c) => (
-                                    <button key={c} role="tab" aria-selected={courier === c} onClick={() => setCourier(c)} className={cn("relative rounded-full px-3 py-1 text-[10px] font-medium lg:text-[12px]", courier === c ? "text-white" : "text-ink-muted hover:text-ink")}>
-                                        {courier === c && <motion.span layoutId="courier-pill" className="absolute inset-0 rounded-lg bg-ink" transition={{ duration: 0.2, ease }} />}
-                                        <span className="relative">{c}</span>
+        <section id="confirm" className={cn(sectionClass, "scroll-mt-10")}>
+            <Container>
+                <Heading badge="Confirm" lines={["Ask first.", "Ship second."]}>
+                    Every order has a WhatsApp button, with the customer&apos;s name and order number already typed.
+                </Heading>
+                <Reveal delay={0.08} className="mt-9 grid grid-cols-1 lg:mt-[50px] lg:grid-cols-[430px_110px_minmax(0,1fr)]">
+                    <div className="self-center overflow-hidden rounded-[26px] border border-ink bg-white shadow-float">
+                        <p className="flex items-center gap-3 border-b border-line px-5 py-4">
+                            <Image src="/integrations/marks/whatsapp.svg" alt="" width={28} height={28} />
+                            <span>
+                                <b className="block text-[16px] font-semibold leading-[21px]">Hina Raza</b>
+                                <span className="text-[13px] text-ink-subtle">Order #1042, her first</span>
+                            </span>
+                        </p>
+                        <div className="flex h-[190px] flex-col gap-2.5 bg-[#efeae2] p-4 text-[15px] leading-[21px]">
+                            <p className="ml-auto max-w-[86%] rounded-[13px] rounded-tr-[3px] bg-[#d9fdd3] px-3.5 py-2.5">Hi Hina, this is Mehr Studio about your order #1042. Shall we send it to Gulberg, Lahore?</p>
+                            <Swap id={reply}>
+                                {r.text ? <span className="inline-block max-w-[86%] rounded-[13px] rounded-tl-[3px] bg-white px-3.5 py-2.5">{r.text}</span> : <span className="block pt-3 text-center text-[13px] text-[#667781]">No reply yet</span>}
+                            </Swap>
+                        </div>
+                        <div className="p-4">
+                            <p className="mb-2 text-center text-[13px] text-ink-subtle">What does she say?</p>
+                            <div role="group" aria-label="Hina's answer" className="grid grid-cols-3 rounded-[13px] bg-sunken p-1">
+                                {(Object.keys(replies) as Reply[]).map((k) => (
+                                    <button key={k} type="button" aria-pressed={k === reply} onClick={() => setReply(k)} className={cn("relative h-10 rounded-[10px] text-[14px] font-medium", k === reply ? "text-ink" : "text-ink-subtle hover:text-ink")}>
+                                        {k === reply && <motion.span layoutId="cod-reply" className="absolute inset-0 rounded-[10px] bg-white shadow-key" transition={{ duration: 0.25 }} />}
+                                        <span className="relative">{replies[k].pick}</span>
                                     </button>
                                 ))}
                             </div>
-                            <p className="text-[10px] text-ink-subtle lg:text-[12px]">{rows.length} orders · this week</p>
-                        </div>
-
-                        <div className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-3">
-                            {[
-                                { l: "With the courier", v: rs(inTransit), sub: "dispatched, not yet delivered" },
-                                { l: "Collected at the door", v: rs(collected), sub: "delivered, awaiting remittance", hot: true },
-                                { l: "Paid out to you", v: rs(remitted), sub: "remitted & matched" },
-                                { l: "Returned (RTO)", v: String(returned), sub: "parcels back, restocked" },
-                            ].map((s) => (
-                                <div key={s.l} className={cn("rounded-xl p-3 lg:p-4", s.hot ? "text-white" : "bg-white")} style={s.hot ? { background: ACCENT } : undefined}>
-                                    <p className={cn("text-[9px] lg:text-[11px]", s.hot ? "text-white/70" : "text-ink-subtle")}>{s.l}</p>
-                                    <AnimatePresence mode="popLayout" initial={false}>
-                                        <motion.p key={s.v} initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -5 }} transition={{ duration: 0.18 }} className="mt-0.5 text-[18px] font-semibold tabular-nums tracking-[-0.02em] lg:text-[24px]">
-                                            {s.v}
-                                        </motion.p>
-                                    </AnimatePresence>
-                                    <p className={cn("text-[8.5px] lg:text-[10px]", s.hot ? "text-white/70" : "text-ink-subtle")}>{s.sub}</p>
-                                </div>
-                            ))}
-                        </div>
-
-                        <div className="mt-3 overflow-x-auto rounded-xl bg-white">
-                            <table className="w-full min-w-[560px] border-collapse text-[10.5px] lg:text-[12.5px]">
-                                <thead>
-                                    <tr className="border-b border-line-soft text-left text-ink-subtle">
-                                        {["Order", "Customer", "City", "Courier", "COD amount", "Stage"].map((h) => (
-                                            <th key={h} className="px-3 py-2.5 font-medium lg:px-4">{h}</th>
-                                        ))}
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <AnimatePresence initial={false}>
-                                        {rows.map((o) => (
-                                            <motion.tr key={o.id} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }} className="border-b border-line-soft last:border-b-0">
-                                                <td className="px-3 py-2.5 font-medium lg:px-4">#{o.id}</td>
-                                                <td className="px-3 py-2.5 lg:px-4">{o.customer}</td>
-                                                <td className="px-3 py-2.5 text-ink-muted lg:px-4">{o.city}</td>
-                                                <td className="px-3 py-2.5 lg:px-4">{o.courier}</td>
-                                                <td className="px-3 py-2.5 tabular-nums lg:px-4">{rs(o.amount)}</td>
-                                                <td className="px-3 py-2.5 lg:px-4">
-                                                    <span className={cn("rounded-full px-2 py-0.5 text-[9px] font-semibold lg:text-[10px]", stageStyle[o.stage])}>{o.stage}</span>
-                                                </td>
-                                            </motion.tr>
-                                        ))}
-                                    </AnimatePresence>
-                                </tbody>
-                            </table>
                         </div>
                     </div>
+                    <Wires key={reply} count={3} rows="right" out />
+                    <Stem />
+                    <Results items={resultNames.map((n, i) => ({ ...n, value: r.results[i][0], note: r.results[i][1], tone: r.results[i][2] }))} />
                 </Reveal>
-            </section>
-        </Container>
+            </Container>
+        </section>
     )
 }
 
-/* ---- Comparison ------------------------------------------------------------ */
+/* ---- Book many at once ------------------------------------------------------- */
 
-type Cell = "yes" | "no" | "partial"
-const compareRows: { row: string; s: Cell; sh: Cell; w: Cell }[] = [
-    { row: "COD selected by default at checkout", s: "yes", sh: "partial", w: "partial" },
-    { row: "Phone-first, 4-field checkout", s: "yes", sh: "no", w: "no" },
-    { row: "Order confirmation step before dispatch", s: "yes", sh: "no", w: "no" },
-    { row: "Book TCS / Leopards / M&P from the order", s: "yes", sh: "no", w: "no" },
-    { row: "Tracking number saved & sent automatically", s: "yes", sh: "partial", w: "partial" },
-    { row: "Returns (RTO) recorded, stock restored", s: "yes", sh: "no", w: "partial" },
-    { row: "Remittance matched to orders", s: "yes", sh: "no", w: "no" },
-    { row: "No apps or plugins required for any of this", s: "yes", sh: "no", w: "no" },
+const couriers = [
+    { name: "TCS", logo: "tcs.webp", track: "779 4120 83" },
+    { name: "Leopards", logo: "leopards.webp", track: "LE 7730 21" },
+    { name: "M&P", logo: "mp.webp", track: "5 0264 11" },
+    { name: "Flaship", logo: "flaship.webp", track: "FS 9041 60" },
+    { name: "Barq Raftar", track: "BR 3318 47" },
+]
+const parcels = [
+    { no: "#1042", name: "Hina Raza", city: "Lahore", cash: 4999 },
+    { no: "#1041", name: "Usman Tariq", city: "Karachi", cash: 4450 },
+    { no: "#1040", name: "Maryam Shah", city: "Multan", cash: 2950 },
+    { no: "#1039", name: "Bilal Ahmed", city: "Faisalabad", cash: 0 },
+    { no: "#1038", name: "Sadia Khan", city: "Peshawar", cash: 3600 },
 ]
 
-function CellIcon({ v }: { v: Cell }) {
-    if (v === "yes") return <span className="inline-grid h-6 w-6 place-items-center rounded-full text-white" style={{ background: ACCENT }}><Check className="h-3.5 w-3.5" /></span>
-    if (v === "partial") return <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-line text-ink-muted"><Minus className="h-3.5 w-3.5" /></span>
-    return <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-sunken text-ink-subtle"><X className="h-3.5 w-3.5" /></span>
-}
+export function BookAll() {
+    const [courier, setCourier] = React.useState(0)
+    const [off, setOff] = React.useState<string[]>([])
+    const [booked, setBooked] = React.useState(0)
+    const [busy, setBusy] = React.useState(false)
+    const ready = parcels.filter((p) => !off.includes(p.no))
+    const done = !busy && booked > 0
+    const { name, track } = couriers[courier]
 
-export function CODComparison() {
+    // One parcel after another, as the real page does it.
+    React.useEffect(() => {
+        if (!busy) return
+        const timer = window.setTimeout(() => {
+            setBooked(booked + 1)
+            if (booked + 1 >= ready.length) setBusy(false)
+        }, 420)
+        return () => window.clearTimeout(timer)
+    }, [busy, booked, ready.length])
+
+    const choose = (i: number) => {
+        setCourier(i)
+        setBooked(0)
+        setBusy(false)
+    }
+
     return (
-        <Container>
-            <section className="pb-6 pt-14 lg:pt-24">
-                <Reveal>
-                    <SectionBadge>Side by side</SectionBadge>
-                    <h2 className={h2Class}>COD on Seltrax vs elsewhere</h2>
-                </Reveal>
-                <Reveal className="mt-8 lg:mt-12">
-                    <div className="overflow-x-auto rounded-2xl border border-line bg-white">
-                        <table className="w-full sm:min-w-[560px] border-collapse text-[11px] lg:text-[13px]">
-                            <thead>
-                                <tr className="border-b border-line bg-surface">
-                                    <th className="py-3 pl-4 pr-1.5 text-left font-medium text-ink-subtle sm:px-4 lg:px-6">Cash on Delivery</th>
-                                    <th className="px-1.5 py-3 text-center font-semibold sm:px-4 lg:px-6">Seltrax</th>
-                                    <th className="px-1.5 py-3 text-center font-medium text-ink-subtle sm:px-4 lg:px-6">Shopify</th>
-                                    <th className="px-1.5 py-3 text-center font-medium text-ink-subtle sm:px-4 lg:px-6">WooCommerce</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {compareRows.map((r) => (
-                                    <tr key={r.row} className="border-b border-line-soft last:border-b-0">
-                                        <td className="py-3 pl-4 pr-1.5 sm:px-4 lg:px-6">{r.row}</td>
-                                        <td className="px-1.5 py-3 text-center sm:px-4 lg:px-6"><CellIcon v={r.s} /></td>
-                                        <td className="px-1.5 py-3 text-center sm:px-4 lg:px-6"><CellIcon v={r.sh} /></td>
-                                        <td className="px-1.5 py-3 text-center sm:px-4 lg:px-6"><CellIcon v={r.w} /></td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
+        <section className={cn(sectionClass, "pt-0 sm:pt-0 lg:pt-0")}>
+            <Container>
+                <Heading badge="Book" lines={["Today's parcels,", "booked in one go."]}>
+                    Tick the orders and pick a courier. Seltrax fills in the addresses and the cash, and brings back the tracking numbers.
+                </Heading>
+                <Reveal delay={0.08} className="mt-9 grid grid-cols-1 lg:mt-[50px] lg:grid-cols-[230px_90px_minmax(0,1fr)]">
+                    <ul aria-label="Courier" className="max-lg:-mx-4 max-lg:flex max-lg:gap-2 max-lg:overflow-x-auto max-lg:px-4 max-lg:pb-4 max-lg:[scrollbar-width:none] sm:max-lg:mx-0 sm:max-lg:flex-wrap sm:max-lg:justify-center lg:grid lg:auto-rows-fr">
+                        {couriers.map((c, i) => (
+                            <li key={c.name} className="flex shrink-0 items-center">
+                                <button type="button" aria-pressed={i === courier} onClick={() => choose(i)} className={cn("flex w-full items-center gap-3 rounded-[16px] border bg-white px-4 py-3 text-[15px] font-semibold shadow-key transition-colors lg:h-[66px]", i === courier ? "border-ink" : "border-line hover:border-[#a9adb6]")}>
+                                    <span className="grid h-8 w-10 shrink-0 place-items-center">{c.logo ? <Image src={`/integrations/marks/${c.logo}`} alt="" width={40} height={26} className="max-h-[26px] w-auto max-w-[40px] object-contain" /> : <Truck className="h-5 w-5" aria-hidden />}</span>
+                                    {c.name}
+                                </button>
+                            </li>
+                        ))}
+                    </ul>
+                    <Wires count={couriers.length} rows="left" picked={courier} />
+                    <div className="flex flex-col overflow-hidden rounded-[26px] border border-ink bg-white shadow-float">
+                        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-4 sm:px-6">
+                            <div>
+                                <p className="text-[18px] font-semibold leading-[24px]">Book with courier</p>
+                                <p className="text-[14px] text-ink-subtle">
+                                    {ready.length} {ready.length === 1 ? "order" : "orders"} with {name}
+                                </p>
+                            </div>
+                            {done ? (
+                                <span className="inline-flex h-10 items-center gap-2 rounded-[10px] border border-line px-4 text-[14px] font-semibold shadow-key">
+                                    <Printer className="h-4 w-4" aria-hidden /> Print {booked} airway {booked === 1 ? "bill" : "bills"}
+                                </span>
+                            ) : (
+                                <button type="button" disabled={busy || ready.length === 0} onClick={() => setBusy(true)} className="inline-flex h-10 items-center gap-2 rounded-[10px] bg-[#5851ea] px-4 text-[14px] font-semibold text-white transition-colors hover:bg-[#4a43d6] disabled:opacity-60">
+                                    <Truck className="h-4 w-4" aria-hidden /> {busy ? "Booking…" : `Book ${ready.length} ${ready.length === 1 ? "order" : "orders"}`}
+                                </button>
+                            )}
+                        </div>
+                        <ul className="grid flex-1 auto-rows-fr text-[14px]">
+                            {parcels.map((p) => {
+                                const on = !off.includes(p.no)
+                                const turn = ready.indexOf(p)
+                                const has = on && turn < booked
+                                return (
+                                    <li key={p.no} className="border-b border-line-soft last:border-b-0">
+                                        <label className={cn("flex h-full min-h-[64px] cursor-pointer items-center gap-3 px-4 py-2.5 transition-colors has-[:focus-visible]:bg-surface sm:px-6", !on && "opacity-50")}>
+                                            <input
+                                                type="checkbox"
+                                                className="sr-only"
+                                                checked={on}
+                                                disabled={busy || done}
+                                                onChange={() => setOff((list) => (on ? [...list, p.no] : list.filter((n) => n !== p.no)))}
+                                            />
+                                            <span aria-hidden className={cn("grid h-[19px] w-[19px] shrink-0 place-items-center rounded-[5px] border", on ? "border-[#5851ea] bg-[#5851ea] text-white" : "border-[#a9adb6]")}>
+                                                {on && <Check className="h-3 w-3" strokeWidth={3.2} />}
+                                            </span>
+                                            <span className="min-w-0 flex-1 leading-[19px]">
+                                                <b className="block truncate font-semibold">{p.name}</b>
+                                                <span className="block truncate text-[13px] text-ink-subtle">
+                                                    {p.no}, {p.city}
+                                                </span>
+                                            </span>
+                                            <span className="shrink-0 text-right leading-[19px]">
+                                                <b className="block font-semibold tabular-nums">{p.cash ? rs(p.cash) : "Prepaid"}</b>
+                                                <span className={cn("block text-[13px] tabular-nums", has ? "font-medium text-[#0b6b3a]" : "text-ink-subtle")}>{has ? `${track}${turn + 31}` : p.cash ? "to collect" : "nothing to collect"}</span>
+                                            </span>
+                                        </label>
+                                    </li>
+                                )
+                            })}
+                        </ul>
                     </div>
                 </Reveal>
-            </section>
-        </Container>
+                <p className="mt-5 text-balance text-center text-[14px] leading-[20px] text-ink-subtle">You use your own courier account, at your own rates. If you booked somewhere else, type the tracking number in yourself.</p>
+            </Container>
+        </section>
     )
 }
 
-/* ---- FAQ ------------------------------------------------------------------ */
+/* ---- The courier says it, the order follows --------------------------------- */
+
+const news: { says: string; at: string; results: [string, string, Tone][] }[] = [
+    { says: "Delivered", at: "Hina took the parcel and paid", results: [["Delivered", "Rs 4,999 waits under To collect", "good"], ["Shows Delivered", "On your store's tracking page", "good"], ["A delivered sale", "With the profit on it", "good"]] },
+    { says: "On its way back", at: "Nobody took the parcel", results: [["Returning", "It moves to Returns", "wait"], ["Shows it's coming back", "On your store's tracking page", "wait"], ["Still a sale for now", "Until the parcel is back with you", "wait"]] },
+    { says: "Returned to you", at: "The parcel is at your door", results: [["Returned", "Add the courier's charge, put it back in stock", "bad"], ["Shows Returned", "On your store's tracking page", "bad"], ["Taken off your sales", "With the return charge counted", "bad"]] },
+]
+const followers = [
+    { icon: ClipboardList, name: "Your order" },
+    { icon: MapPinned, name: "What the customer sees" },
+    { icon: ChartNoAxesColumn, name: "Your reports" },
+]
+
+export function Follows() {
+    const [i, setI] = React.useState(0)
+    return (
+        <section className={cn(sectionClass, "pt-0 sm:pt-0 lg:pt-0")}>
+            <Container>
+                <Heading badge="Follow" lines={["The courier updates it.", "So does your order."]}>
+                    Seltrax checks your booked parcels with the courier every couple of hours.
+                </Heading>
+                <Reveal delay={0.08} className="mt-9 grid grid-cols-1 lg:mt-[50px] lg:grid-cols-[400px_110px_minmax(0,1fr)]">
+                    <div className="self-center rounded-[26px] border border-ink bg-white p-4 shadow-float sm:p-5">
+                        <p className="flex items-center gap-3 px-1.5 pb-4">
+                            <Image src="/integrations/marks/tcs.webp" alt="" width={44} height={26} className="h-auto w-[44px]" />
+                            <span>
+                                <b className="block text-[16px] font-semibold leading-[21px]">TCS says</b>
+                                <span className="text-[13px] tabular-nums text-ink-subtle">779 4120 8365</span>
+                            </span>
+                        </p>
+                        <div role="group" aria-label="What the courier says" className="space-y-2">
+                            {news.map((n, k) => (
+                                <button key={n.says} type="button" aria-pressed={k === i} onClick={() => setI(k)} className={cn("flex w-full items-center gap-3 rounded-[16px] border px-4 py-3.5 text-left transition-colors", k === i ? "border-ink bg-surface" : "border-line hover:border-[#a9adb6]")}>
+                                    <span className={cn("grid h-9 w-9 shrink-0 place-items-center rounded-full transition-colors", k === i ? "bg-ink text-white" : "bg-sunken")}>{k === 0 ? <Check className="h-4 w-4" strokeWidth={2.6} aria-hidden /> : <Undo2 className="h-4 w-4" aria-hidden />}</span>
+                                    <span>
+                                        <b className="block text-[16px] font-semibold leading-[21px]">{n.says}</b>
+                                        <span className="block text-[14px] leading-[19px] text-ink-subtle">{n.at}</span>
+                                    </span>
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+                    <Wires key={i} count={3} rows="right" out />
+                    <Stem />
+                    <Results items={followers.map((f, k) => ({ ...f, value: news[i].results[k][0], note: news[i].results[k][1], tone: news[i].results[k][2] }))} />
+                </Reveal>
+                {/* Take this out when refusal alerts and reattempts ship. */}
+                <p className="mx-auto mt-6 flex max-w-[760px] flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-balance text-center text-[14px] leading-[20px] text-ink-subtle">
+                    <span className="rounded-[6px] bg-line px-2 py-0.5 text-[12px] font-medium text-ink-muted">Coming soon</span>
+                    An alert when a customer refuses, and another delivery attempt without leaving Seltrax.
+                </p>
+            </Container>
+        </section>
+    )
+}
+
+/* ---- What's left to collect --------------------------------------------------- */
+
+const owed = [
+    { no: "#1042", name: "Hina Raza", courier: 0, cash: 4999 },
+    { no: "#1031", name: "Saima Noor", courier: 0, cash: 4999 },
+    { no: "#1029", name: "Ahmed Jan", courier: 0, cash: 2750 },
+    { no: "#1028", name: "Junaid Butt", courier: 1, cash: 5200 },
+    { no: "#1026", name: "Zoya Mir", courier: 1, cash: 3100 },
+    { no: "#1033", name: "Kamran Ali", courier: 2, cash: 4450 },
+    { no: "#1024", name: "Fatima Zia", courier: 2, cash: 1950 },
+]
+
+export function Collect() {
+    const [courier, setCourier] = React.useState(0)
+    const [paid, setPaid] = React.useState<string[]>([])
+    const left = (c: number) => owed.filter((o) => o.courier === c && !paid.includes(o.no)).reduce((sum, o) => sum + o.cash, 0)
+    const total = left(courier)
+
+    return (
+        <section className={cn(sectionClass, "pt-0 sm:pt-0 lg:pt-0")}>
+            <Container>
+                <Heading badge="Collect" lines={["Delivered isn't paid.", "So you see both."]}>
+                    Filter your delivered orders by courier to see the cash that hasn&apos;t reached you yet.
+                </Heading>
+                <Reveal delay={0.08} className="mt-9 grid grid-cols-1 lg:mt-[50px] lg:grid-cols-[330px_100px_minmax(0,1fr)]">
+                    <ul aria-label="Courier" className="grid grid-cols-3 gap-2 max-lg:pb-3 lg:auto-rows-fr lg:grid-cols-1 lg:gap-0">
+                        {couriers.slice(0, 3).map((c, i) => (
+                            <li key={c.name} className="flex items-center">
+                                <button type="button" aria-pressed={i === courier} onClick={() => setCourier(i)} className={cn("flex w-full items-center gap-4 rounded-[18px] border bg-white px-3 py-3.5 text-left shadow-key transition-colors max-lg:flex-col max-lg:gap-1.5 max-lg:text-center lg:px-5 lg:py-5", i === courier ? "border-ink" : "border-line hover:border-[#a9adb6]")}>
+                                    <Image src={`/integrations/marks/${c.logo}`} alt="" width={48} height={30} className="h-[30px] w-[48px] object-contain" />
+                                    <span>
+                                        <b className="block text-[14px] font-semibold leading-[19px] lg:text-[17px] lg:leading-[23px]">{c.name}</b>
+                                        <span className={cn("block text-[13px] tabular-nums lg:text-[15px]", left(i) ? "text-[#a35b00]" : "text-[#0b6b3a]")}>{left(i) ? rs(left(i)) : "All paid"}</span>
+                                    </span>
+                                </button>
+                            </li>
+                        ))}
+                    </ul>
+                    <Wires count={3} rows="left" picked={courier} />
+                    <div className="rounded-[26px] border border-ink bg-white p-4 shadow-float sm:p-6">
+                        <p className="text-[14px] text-ink-subtle">Delivered by {couriers[courier].name}, still to collect</p>
+                        <p aria-live="polite" className="font-heading text-[42px] leading-[52px] tabular-nums sm:text-[52px] sm:leading-[62px]">
+                            <Swap id={`${courier}-${total}`}>{rs(total)}</Swap>
+                        </p>
+                        <ul className="mt-3 min-h-[186px] border-t border-line text-[15px]">
+                            {owed
+                                .filter((o) => o.courier === courier)
+                                .map((o) => {
+                                    const got = paid.includes(o.no)
+                                    return (
+                                        <li key={o.no} className="flex min-h-[62px] items-center gap-3 border-b border-line-soft last:border-b-0">
+                                            <span className="min-w-0 flex-1 leading-[19px]">
+                                                <b className="block truncate font-semibold">{o.name}</b>
+                                                <span className="block text-[13px] tabular-nums text-ink-subtle">
+                                                    {o.no}, {rs(o.cash)}
+                                                </span>
+                                            </span>
+                                            <button type="button" aria-pressed={got} onClick={() => setPaid((list) => (got ? list.filter((n) => n !== o.no) : [...list, o.no]))} className={cn("inline-flex h-9 w-[124px] shrink-0 items-center justify-center gap-1.5 rounded-[10px] text-[14px] font-medium transition-colors", got ? "bg-[#e7f6ec] text-[#0b6b3a]" : "border border-line shadow-key hover:bg-surface")}>
+                                                {got && <Check className="h-4 w-4" strokeWidth={2.6} aria-hidden />} {got ? "Paid" : "Mark as paid"}
+                                            </button>
+                                        </li>
+                                    )
+                                })}
+                        </ul>
+                    </div>
+                </Reveal>
+                <p className="mx-auto mt-5 max-w-[640px] text-balance text-center text-[14px] leading-[20px] text-ink-subtle">The courier pays you directly, and Seltrax takes no cut. You mark an order as paid when the money reaches you.</p>
+            </Container>
+        </section>
+    )
+}
+
+/* ---- FAQ ---------------------------------------------------------------------- */
 
 const faqs = [
-    { q: "Which couriers can I book from Seltrax?", a: `${couriers.join(", ")} today — booked from the order in one click, with the consignment number saved on the order and sent to the customer. Ask us if you use a courier that isn't listed.` },
-    { q: "Can I charge a COD fee or a delivery fee?", a: "Yes. Set a flat fee or a per-city fee for cash on delivery and for delivery itself. Both are shown at checkout and itemised on the order." },
-    { q: "How do I stop fake orders?", a: "Turn on the confirmation step: orders wait as New until the customer confirms by call or by tapping the link in their SMS/WhatsApp. Repeat refusers are flagged on their profile so you can decline or confirm harder. Unconfirmed orders can auto-cancel after a set time." },
-    { q: "How does reconciliation work?", a: "Each order carries its cash status — with the courier, collected, remitted. When a courier pays out, the remittance is matched to the delivered orders it covers, and anything still outstanding per courier is shown on the board. Export to CSV for your accountant." },
-    { q: "What about orders paid online?", a: "COD is the default, not the only option. Online payment methods can be enabled alongside it, and the same order board tracks both." },
+    { q: "Which couriers can I book with?", a: "TCS, Leopards, M&P, Flaship and Barq Raftar. You connect your own courier account once, on the Integrations page. With any other courier, type the tracking number in yourself." },
+    { q: "Do I have to confirm every order?", a: "No, it's your choice. Nothing goes to a courier until you book it, so you can confirm every order, only the first-time customers, or none." },
+    { q: "Does Seltrax collect the cash for me?", a: "No. Your courier collects it and pays you, the same as now. Seltrax tells the courier how much to collect, and shows you which delivered orders you haven't been paid for." },
+    { q: "Can customers pay online as well?", a: "Yes. You can offer cash on delivery, a bank deposit and online payments side by side. A paid order goes to the courier with nothing to collect." },
+    { q: "What happens when a parcel comes back?", a: "The order moves to Returns. Enter what the courier charged and choose whether the items go back in stock. The charge is taken off your profit." },
+    { q: "Does it cost extra?", a: "No. All of it is part of the one Seltrax plan. You pay your courier their own delivery rates." },
 ]
 
 export function CODFAQ() {
     const [open, setOpen] = React.useState<number | null>(0)
     return (
         <Container>
-            <section className="pb-16 pt-14 lg:pb-24 lg:pt-24">
+            <section className="pb-16 lg:pb-24">
                 <Reveal className="mx-auto max-w-[760px]">
                     <SectionBadge>FAQ</SectionBadge>
-                    <h2 className={h2Class}>Questions about Cash on Delivery</h2>
+                    <h2 className={h2Class}>Questions about cash on delivery</h2>
                     <ul className="mt-8 rounded-2xl border border-line bg-white px-5 shadow-card lg:px-7">
                         {faqs.map((f, i) => {
                             const on = open === i
                             return (
                                 <li key={f.q} className={cn(i > 0 && "border-t border-line-soft")}>
-                                    <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : i)} className="flex w-full items-start gap-3 py-3.5 text-left text-[12px] font-medium transition-colors hover:text-ink-muted lg:py-4 lg:text-[15px]">
+                                    <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : i)} className="flex w-full items-start gap-3 py-4 text-left text-[15px] font-medium transition-colors hover:text-ink-muted">
                                         <span className="flex-1">{f.q}</span>
-                                        <span className="mt-0.5 text-[14px] leading-none text-ink-subtle transition-transform lg:text-[18px]" style={{ transform: on ? "rotate(45deg)" : "none" }}>+</span>
+                                        <span aria-hidden className="mt-0.5 text-[18px] leading-none text-ink-subtle transition-transform" style={{ transform: on ? "rotate(45deg)" : "none" }}>+</span>
                                     </button>
                                     <AnimatePresence initial={false}>
                                         {on && (
                                             <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25 }} className="overflow-hidden">
-                                                <p className="pb-5 pr-6 text-[14px] leading-relaxed text-ink-muted lg:text-[15px]">{f.a}</p>
+                                                <p className="pb-5 pr-6 text-[15px] leading-relaxed text-ink-muted">{f.a}</p>
                                             </motion.div>
                                         )}
                                     </AnimatePresence>
@@ -572,17 +450,6 @@ export function CODFAQ() {
                             )
                         })}
                     </ul>
-                    <div className="mt-8 flex flex-wrap justify-center gap-2">
-                        <Link href={REGISTER_URL} className="inline-flex items-center gap-1 rounded-lg bg-ink px-4 py-2 text-[14px] font-medium text-white transition-colors hover:bg-black shadow-button">
-                            Start taking COD orders <ArrowUpRight className="h-3.5 w-3.5" />
-                        </Link>
-                        <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-line-strong px-4 py-2 text-[14px] font-medium transition-colors hover:bg-sunken bg-white">
-                            <Package className="h-3.5 w-3.5" /> Book a demo
-                        </a>
-                        <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-[12px] font-medium text-ink-muted hover:text-ink">
-                            <RotateCcw className="h-3.5 w-3.5" /> Replay the order journey
-                        </button>
-                    </div>
                 </Reveal>
             </section>
         </Container>
